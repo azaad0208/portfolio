@@ -4075,3 +4075,7 @@ html[data-theme="dark"] .ai-chip img[src*="chatgpt"] {
 html[data-theme="dark"] .about-content h2 span {
   color: #f2f2f2;
 }
+/* "Try me" hint is hidden for now. Delete this rule to show it again. */
+.theme-hint {
+  display: none !important;
+}
