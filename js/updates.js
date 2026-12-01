@@ -5,6 +5,14 @@
     // date: YYYY-MM-DD. Items from the last 15 days show a red dot on the bell.
     var PORTFOLIO_UPDATES = [
         {
+            title: "Hive case study added",
+            description: "Added the Hive case study, a free Figma plugin that builds, documents and audits design systems with AI. It is now first in My Work.",
+            date: "2026-12-02",
+            type: "Case Study",
+            link: "/work/hive.html",
+            cta: "View case study"
+        },
+        {
             title: "Theme, footer, and experience update",
             description: "Added dark and light footer closing scenes, a Try me hint on the theme switch, and a clearer animation chapter in Experience.",
             date: "2026-10-13",
