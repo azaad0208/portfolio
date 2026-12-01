@@ -18,7 +18,7 @@ const chipIcons = {
 const aiWorkItems = [
   {
     id: "hive",
-    title: "Hive AI design system engineer",
+    title: "Hive: An AI design system engineer",
     short:
       "A free, open-source Figma plugin that builds, documents and audits design systems with AI. Six tools tied to your file's real tokens, from components and tables to docs, audits and code export.",
     name: "Hive AI — Figma Design System Plugin",

@@ -431,17 +431,6 @@ html[data-theme="dark"] .work-btn:focus-visible {
   font-size: 1.35rem;
   line-height: 1.3;
 }
-.work-rules-head {
-  margin: 20px 0 8px;
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--highlight-text, var(--muted));
-}
-html[data-theme="dark"] .work-rules-head {
-  font-family: var(--body);
-}
 .work-example-label {
   display: block;
   margin-bottom: 2px;
@@ -839,3 +828,269 @@ html body.work-layout .work-step:not(:last-child)::after{content:"";position:abs
   html body.work-layout .work-step:not(:last-child)::after{top:auto;bottom:-34px;right:auto;left:50%;width:24px;height:26px;margin:0 0 0 -12px;transform:rotate(90deg)}
 }
 @media (max-width:575.98px){.work-prompts.work-points{gap:8px}.work-prompts.work-points li{padding:8px 14px}}
+
+/* 28. Where it is now: supporting text and clear space above the link */
+.work-tldr-card .work-tldr-support { margin: 14px 0 0; color: var(--muted); font-size: 15px; }
+.work-tldr-card .work-text-link { margin-top: 18px; }
+
+/* 30. Steppers use the same pattern as the FitOS flow: panel, neutral steps, solid start, outlined end */
+html body.work-layout .work-steps {
+  padding: 0;
+  margin: 24px 0 32px;
+  background: none;
+  border: 0;
+}
+html body.work-layout .work-step {
+  background: var(--elev);
+}
+html body.work-layout .work-step-start {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+html body.work-layout .work-step-start strong,
+html body.work-layout .work-step-start > span:last-child {
+  color: #fbf8f1;
+}
+html body.work-layout .work-step-start .work-step-n {
+  background: #fbf8f1;
+  border-color: #fbf8f1;
+  color: var(--accent);
+}
+html[data-theme="dark"] body.work-layout .work-step-start strong,
+html[data-theme="dark"] body.work-layout .work-step-start > span:last-child {
+  color: #10101b;
+}
+html[data-theme="dark"] body.work-layout .work-step-start .work-step-n {
+  background: #10101b;
+  border-color: #10101b;
+  color: var(--accent);
+}
+
+/* 31. One design system for both case studies (Hive is the reference) */
+/* Cards: same fill, same top bar, same padding, same text sizes */
+html body.work-layout .work-card:not(.work-ex),
+html body.work-layout .work-finding,
+html body.work-layout .work-solve {
+  position: relative;
+  padding: 18px 16px 16px;
+  border-radius: 0;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--line);
+  background: var(--elev);
+  color: var(--text);
+}
+html[data-theme="dark"] body.work-layout .work-card:not(.work-ex),
+html[data-theme="dark"] body.work-layout .work-finding,
+html[data-theme="dark"] body.work-layout .work-solve {
+  border-top-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 8%, var(--elev));
+}
+html body.work-layout .work-card:not(.work-ex) h3,
+html body.work-layout .work-card:not(.work-ex) h4,
+html body.work-layout .work-solve h4 {
+  margin: 0 0 6px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+}
+html body.work-layout .work-card:not(.work-ex) p,
+html body.work-layout .work-solve p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+html body.work-layout .work-solve p + p { margin-top: 8px; }
+html body.work-layout .work-solve a { color: var(--accent); }
+html body.work-layout .work-finding-num {
+  color: var(--accent);
+  font-size: 26px;
+  margin-bottom: 8px;
+}
+html body.work-layout .work-finding p {
+  font-size: 16px;
+  color: var(--text);
+}
+/* "FitOS response" cards: same card, softly tinted so they stand apart */
+html body.work-layout .work-solve {
+  background: color-mix(in srgb, var(--accent) 8%, var(--elev));
+  border-top-color: var(--accent);
+}
+/* Icon chips: same in both case studies, accent coloured in both themes */
+html body.work-layout .work-card-icon:not(:has(img)),
+html body.work-layout .work-solve .work-card-icon:not(:has(img)) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  margin: 0 0 12px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  color: var(--accent);
+}
+html body.work-layout .work-card-icon:not(:has(img)) svg {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  fill: none;
+}
+html[data-theme="dark"] body.work-layout .work-card-icon:not(:has(img)) {
+  border-radius: 0;
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+  color: var(--accent);
+}
+.work-subsection-head .work-card-icon { margin-bottom: 10px; }
+/* Tables: one fill for cells, a calmer one for the header and first column */
+html body.work-layout .work-table td,
+html[data-theme="dark"] body.work-layout .work-table td {
+  background: var(--elev);
+  color: var(--text);
+}
+html body.work-layout .work-table th,
+html[data-theme="dark"] body.work-layout .work-table th,
+html body.work-layout .work-table td:first-child,
+html[data-theme="dark"] body.work-layout .work-table td:first-child {
+  background: var(--bg-2);
+  color: var(--text);
+}
+html body.work-layout .work-table-wide th:last-child,
+html body.work-layout .work-table-wide td:last-child,
+html[data-theme="dark"] body.work-layout .work-table-wide th:last-child,
+html[data-theme="dark"] body.work-layout .work-table-wide td:last-child {
+  background: color-mix(in srgb, var(--accent) 12%, var(--bg-2));
+}
+html body.work-layout .work-table-wide td:last-child {
+  background: color-mix(in srgb, var(--accent) 10%, var(--elev));
+}
+/* Section text sizes */
+.work-section-lead,
+.work-prose .work-section-lead {
+  font-size: 16.5px;
+  line-height: 1.75;
+}
+.work-subsection-head h3 { font-size: 21.6px; }
+/* "Built-in rules" heading: one size everywhere */
+html body.work-layout .work-section .work-rules-head,
+html body.work-layout .work-prose .work-rules-head {
+  margin: 28px 0 10px;
+  font-size: 20px;
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text);
+}
+/* Links that sit on their own line stay accent coloured in both themes */
+html body.work-layout .work-text-link a,
+html[data-theme="dark"] body.work-layout .work-text-link a {
+  color: var(--accent);
+}
+/* Stakeholder diagram: a calm panel, not a black block */
+html body.work-layout .work-eco,
+html[data-theme="dark"] body.work-layout .work-eco {
+  background: var(--bg-2);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 0;
+}
+html body.work-layout .work-eco-root,
+html body.work-layout .work-eco-name,
+html[data-theme="dark"] body.work-layout .work-eco-root,
+html[data-theme="dark"] body.work-layout .work-eco-name {
+  color: var(--text);
+}
+html body.work-layout .work-eco-vline,
+html body.work-layout .work-eco-cols::before {
+  background: var(--accent);
+}
+/* "FitOS response" heading and pill read on the light card */
+html body.work-layout .work-solve h3,
+html body.work-layout .work-solve h4 {
+  font-family: var(--body);
+  font-size: 15px;
+  color: var(--text);
+}
+html body.work-layout .work-solve .work-pill-designed {
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  color: var(--text);
+}
+/* Calmer fills: light response cards keep the plain card fill; dark tables use the softer surface */
+html[data-theme="light"] body.work-layout .work-solve {
+  background: var(--elev);
+}
+html[data-theme="dark"] body.work-layout .work-table td {
+  background: var(--bg-2);
+}
+html[data-theme="dark"] body.work-layout .work-table th,
+html[data-theme="dark"] body.work-layout .work-table td:first-child {
+  background: var(--bg);
+}
+html[data-theme="dark"] body.work-layout .work-table-wide th:last-child {
+  background: color-mix(in srgb, var(--accent) 14%, var(--bg));
+}
+html[data-theme="dark"] body.work-layout .work-table-wide td:last-child {
+  background: color-mix(in srgb, var(--accent) 10%, var(--bg-2));
+}
+
+/* 32. TL;DR and status cards: same card style as the rest, readable text and chips */
+html body.work-layout .work-tldr-card,
+html body.work-layout .work-status-board article {
+  padding: 20px 18px 18px;
+  border-radius: 0;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--line);
+  background: var(--elev);
+  box-shadow: none;
+}
+html[data-theme="dark"] body.work-layout .work-tldr-card,
+html[data-theme="dark"] body.work-layout .work-status-board article {
+  border-top-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 8%, var(--elev));
+}
+html body.work-layout .work-tldr-kicker {
+  margin: 0 0 10px;
+  font-size: 12.5px;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+}
+html body.work-layout .work-tldr-card p:not(.work-tldr-kicker) {
+  color: var(--text);
+}
+html body.work-layout .work-tldr-path span,
+html[data-theme="dark"] body.work-layout .work-tldr-path span {
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  color: var(--text);
+  font-size: 12.5px;
+}
+html[data-theme="dark"] body.work-layout .work-tldr-path span { border-radius: 0; background: color-mix(in srgb, var(--accent) 18%, transparent); }
+html body.work-layout .work-status-list li,
+html[data-theme="dark"] body.work-layout .work-status-list li {
+  color: var(--text);
+  font-weight: 500;
+}
+html body.work-layout .work-status-board h4,
+html[data-theme="dark"] body.work-layout .work-status-board h4,
+html body.work-layout .work-status-board h3 {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+}
+html body.work-layout .work-status-board {
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+html body.work-layout .work-status-board .work-pill {
+  white-space: normal;
+}
+/* Status pills: clear text on a clear chip, in both themes */
+html body.work-layout .work-pill { border: 1px solid transparent; }
+html body.work-layout .work-pill-live { background: #e3f3e8; color: #0b6a2b; border-color: #b9dcc4; }
+html body.work-layout .work-pill-adoption { background: #fbefd2; color: #6b4300; border-color: #ecd39a; }
+html body.work-layout .work-pill-designed { background: #ebe7dc; color: #4a4a42; border-color: #d4cec0; }
+html body.work-layout .work-pill-validating { background: #ebe3f8; color: #4d3290; border-color: #cdbdea; }
+html[data-theme="dark"] body.work-layout .work-pill-live { background: #16351f; color: #9be3b0; border-color: #2c6a40; }
+html[data-theme="dark"] body.work-layout .work-pill-adoption { background: #3b2f10; color: #f0d48a; border-color: #7a621e; }
+html[data-theme="dark"] body.work-layout .work-pill-designed { background: #26263c; color: #d9d6e6; border-color: #4a4a6c; }
+html[data-theme="dark"] body.work-layout .work-pill-validating { background: #2d2347; color: #d6c6fb; border-color: #5b4a8c; }
