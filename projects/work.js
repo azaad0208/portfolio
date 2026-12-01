@@ -73,10 +73,10 @@
 
     var merged = aiItems.concat(projects);
     var order = [
+      "hive",
       "fitos",
       "deals",
       "wallicon",
-      "hive",
       "arcade",
       "quickbite",
       "vernac",

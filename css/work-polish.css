@@ -325,3 +325,517 @@ body.work-layout .work-tabs a:focus-visible {
     transition: none;
   }
 }
+
+/* 9. Hive case study: figures, video, lists, tool numbers and the GitHub button */
+.work-figure {
+  margin: 20px 0 24px;
+}
+.work-figure img,
+.work-figure video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  background: #0a0c14;
+}
+html:not([data-theme="dark"]) .work-figure img,
+html:not([data-theme="dark"]) .work-figure video {
+  border-radius: 12px;
+}
+html[data-theme="dark"] .work-figure img,
+html[data-theme="dark"] .work-figure video {
+  border-width: 2px;
+  box-shadow: 4px 4px 0 #12122a;
+}
+.work-figure figcaption {
+  margin-top: 10px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.work-bullets {
+  max-width: 72ch;
+  margin: 0 0 20px;
+  padding-left: 20px;
+}
+.work-bullets li {
+  margin-bottom: 8px;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--text);
+}
+.work-tool-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.6em;
+  height: 1.6em;
+  margin-right: 8px;
+  border: 2px solid var(--accent);
+  color: var(--accent);
+  font-size: 0.7em;
+  font-weight: 700;
+  border-radius: 999px;
+  vertical-align: middle;
+}
+html[data-theme="dark"] .work-tool-num {
+  border-radius: 0;
+}
+.work-cta-row {
+  margin: 20px 0 8px;
+}
+.work-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 24px;
+  background: var(--accent);
+  color: #fbf8f1;
+  border: 2px solid var(--accent);
+  border-radius: 999px;
+  font-weight: 700;
+  text-decoration: none;
+}
+html[data-theme="dark"] .work-btn {
+  color: #10101b;
+  border-radius: 0;
+  box-shadow: 4px 4px 0 #12122a;
+}
+.work-btn:hover,
+.work-btn:focus-visible {
+  color: #fbf8f1;
+  filter: brightness(1.12);
+  text-decoration: none;
+}
+html[data-theme="dark"] .work-btn:hover,
+html[data-theme="dark"] .work-btn:focus-visible {
+  color: #10101b;
+}
+
+/* 10. Hive case study, second pass: text link, rule headings, example cards */
+.work-text-link {
+  margin: 4px 0 18px;
+}
+.work-text-link a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.work-text-link a:hover,
+.work-text-link a:focus-visible {
+  text-decoration-thickness: 2px;
+}
+.work-section > h3 {
+  margin: 36px 0 10px;
+  font-size: 1.35rem;
+  line-height: 1.3;
+}
+.work-rules-head {
+  margin: 20px 0 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--highlight-text, var(--muted));
+}
+html[data-theme="dark"] .work-rules-head {
+  font-family: var(--body);
+}
+.work-example-label {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.work-card .work-example-label + * {
+  margin-top: 0;
+}
+
+/* 11. Hive case study, third pass: before and after blocks, code-style snippet */
+.work-ba {
+  margin-top: 28px;
+}
+.work-ba-title {
+  margin: 0 0 8px;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+.work-ba .work-figure {
+  margin-top: 12px;
+}
+.work-snippet {
+  display: block;
+  margin: 12px 0;
+  padding: 12px 14px;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--text);
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 13px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+html[data-theme="dark"] .work-snippet {
+  border-radius: 0;
+  border-width: 2px;
+}
+
+/* 12. Smaller looping clip (Hive: panel that steps aside) */
+.work-figure.work-video-sm {
+  max-width: 560px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* 13. Short copy: mini cards, problem/fix cards, short lead lines */
+.work-section-lead.work-short {
+  max-width: 62ch;
+  margin-bottom: 18px;
+}
+.work-mini-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px;
+  margin: 0 0 24px;
+  align-items: stretch;
+}
+.work-card.work-mini {
+  position: relative;
+  padding: 18px 16px 16px;
+  border-radius: 12px;
+  border-top: 3px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 6%, var(--elev, #f8f8f8));
+}
+.work-mini h3 {
+  font-size: 15px;
+  margin: 0 0 6px;
+}
+.work-mini p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+html[data-theme="dark"] .work-card.work-mini {
+  border-radius: 0;
+  background: color-mix(in srgb, var(--accent) 8%, var(--elev, #19192b));
+}
+.work-mini-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  margin-bottom: 10px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fbf8f1;
+  font-size: 13px;
+  font-weight: 700;
+}
+html[data-theme="dark"] .work-mini-num {
+  border-radius: 0;
+  color: #10101b;
+}
+.work-card.work-ex p {
+  margin: 0 0 12px;
+  font-size: 15px;
+  line-height: 1.55;
+}
+.work-ex-fix {
+  margin: 14px -4px 0 !important;
+  padding: 12px 14px;
+  border-left: 4px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  border-radius: 0 8px 8px 0;
+  font-weight: 600;
+  color: var(--text);
+}
+html[data-theme="dark"] .work-ex-fix {
+  border-radius: 0;
+}
+.work-ex-problem .work-example-label {
+  color: var(--muted);
+}
+.work-note {
+  max-width: 62ch;
+  margin: 8px 0 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+html[data-theme="dark"] body .work-card.work-mini {
+  border-top: 3px solid var(--accent);
+}
+html[data-theme="dark"] .work-ex-fix {
+  background: #10101b;
+}
+
+/* 14. Readability: stop phone browsers inflating long text, break copy into short parts */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+.work-prose {
+  max-width: none;
+  margin: 0 0 22px;
+}
+.work-prose .work-section-lead {
+  margin: 0 0 14px;
+  font-size: 16.5px;
+  line-height: 1.75;
+  max-width: none;
+  color: var(--muted);
+}
+.work-prose .work-section-lead:last-child {
+  margin-bottom: 0;
+}
+.work-prose strong {
+  color: var(--text);
+}
+@media (max-width: 575.98px) {
+  .work-prose .work-section-lead {
+    font-size: 16px;
+    line-height: 1.7;
+  }
+}
+
+.work-tldr-strip {
+  margin: 0 0 22px;
+  padding: 16px 18px;
+  border-left: 4px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  border-radius: 0 10px 10px 0;
+  font-size: 16.5px;
+  line-height: 1.65;
+  color: var(--text);
+}
+html[data-theme="dark"] .work-tldr-strip {
+  border-radius: 0;
+  background: #19192b;
+}
+.work-tldr-tag {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 2px 9px;
+  background: var(--accent);
+  color: #fbf8f1;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  border-radius: 999px;
+  vertical-align: 1px;
+}
+html[data-theme="dark"] .work-tldr-tag {
+  color: #10101b;
+  border-radius: 0;
+}
+.work-tldr-card p:not(.work-tldr-kicker) {
+  font-size: 15.5px;
+  line-height: 1.65;
+}
+.work-tldr-card strong {
+  color: var(--text);
+}
+
+/* 15. Card icons (Hive case study) */
+.work-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  margin-bottom: 12px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  color: var(--accent);
+}
+.work-ico svg {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  fill: none;
+}
+html[data-theme="dark"] .work-ico {
+  border-radius: 0;
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+/* 16. Highlighted prompt examples and column-type chips */
+.work-prompts,
+.work-types {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 20px;
+  padding: 0;
+  list-style: none;
+}
+.work-prompts li {
+  padding: 10px 16px;
+  border-left: 4px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.work-types li {
+  padding: 6px 14px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  color: var(--text);
+  font-size: 14.5px;
+  font-weight: 600;
+}
+html[data-theme="dark"] .work-types li {
+  border-radius: 0;
+}
+
+/* 17. Real plugin panel sheets: scroll sideways on small phones instead of shrinking the text */
+@media (max-width: 640px) {
+  .work-figure-panels {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .work-figure-panels img {
+    width: 720px;
+    max-width: none;
+  }
+}
+
+/* 18. Plugin screenshots follow the page theme */
+.work-figure img.work-img-dark { display: none; }
+.work-figure img.work-img-light { display: block; }
+html[data-theme="dark"] .work-figure img.work-img-dark { display: block; }
+html[data-theme="dark"] .work-figure img.work-img-light { display: none; }
+
+/* 19. Looping clips follow the page theme */
+.work-figure video.work-vid-dark { display: none; }
+.work-figure video.work-vid-light { display: block; }
+html[data-theme="dark"] .work-figure video.work-vid-dark { display: block; }
+html[data-theme="dark"] .work-figure video.work-vid-light { display: none; }
+
+/* 20. Featured problem and fix card */
+.work-card-grid-2 .work-ex-feature {
+  grid-column: 1 / -1;
+  border-top: 4px solid var(--accent);
+}
+.work-ex-tag {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 3px 10px;
+  background: var(--accent);
+  color: #fbf8f1;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+html[data-theme="dark"] .work-ex-tag { color: #10101b; }
+
+/* 21. One size for every clip, smaller tool images, sub headings */
+.work-figure.work-video-md {
+  max-width: 880px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.work-figure.work-figure-panels {
+  max-width: 760px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.work-sub-head {
+  margin: 28px 0 10px;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.work-bullets, .work-bullets li { max-width: none; }
+
+/* 22. Real Figma output collages */
+.work-figure.work-proof {
+  max-width: 960px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* 23. Small label above a collage */
+.work-sub-head2 {
+  margin: 26px 0 10px;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* 24. My role list inside the overview card */
+.work-role-list {
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+.work-role-list li {
+  position: relative;
+  padding-left: 18px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: inherit;
+}
+.work-role-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.work-role-list strong { font-weight: 700; }
+
+/* 25. Steppers: three aligned steps with a short line each, arrows between them. */
+html body.work-layout .work-steps{list-style:none;margin:22px 0 30px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px;counter-reset:none}
+html body.work-layout .work-step{position:relative;display:flex;flex-direction:column;gap:6px;padding:16px 18px;background:var(--bg-2);border:1.5px solid var(--line);border-radius:14px;min-width:0}
+html body.work-layout .work-step strong{font-size:16px;line-height:1.25;color:var(--text)}
+html body.work-layout .work-step>span:last-child{font-size:14px;line-height:1.5;color:var(--muted)}
+html body.work-layout .work-step-n{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--elev);border:1.5px solid var(--line);font-size:13px;font-weight:700;color:var(--text);margin-bottom:4px}
+html body.work-layout .work-step-start{border-color:var(--accent)}
+html body.work-layout .work-step-start .work-step-n{background:var(--accent);border-color:var(--accent);color:#fbf8f1}
+html body.work-layout .work-step-end{border-color:var(--accent);border-width:2px}
+html body.work-layout .work-step:not(:last-child)::after{content:"";position:absolute;top:50%;right:-31px;width:18px;height:18px;margin-top:-9px;border-top:2px solid var(--muted);border-right:2px solid var(--muted);transform:rotate(45deg) scale(.7);transform-origin:center}
+html body.work-layout .work-step:not(:last-child)::before{content:"";position:absolute;top:50%;right:-34px;width:24px;height:2px;margin-top:-1px;background:var(--muted)}
+html[data-theme="dark"] body.work-layout .work-step{border-radius:0;border-width:2px;box-shadow:3px 3px 0 #12122a}
+@media (max-width:767.98px){
+  html body.work-layout .work-steps{grid-template-columns:1fr;gap:34px}
+  html body.work-layout .work-step:not(:last-child)::before{top:auto;bottom:-31px;right:auto;left:30px;width:2px;height:22px;margin:0}
+  html body.work-layout .work-step:not(:last-child)::after{top:auto;bottom:-31px;right:auto;left:23px;margin:0;transform:rotate(135deg) scale(.7)}
+}
+
+/* 26. Highlighted key points (bar style, like the prompt examples) */
+.work-prompts.work-points li{flex:1 1 230px;display:flex;flex-direction:column;gap:2px;font-size:15.5px}
+.work-prompts.work-points li strong{font-weight:700;color:var(--text)}
+.work-prompts.work-points li span{font-size:13.5px;font-weight:400;line-height:1.4;color:var(--muted)}
+@media (max-width:575.98px){.work-prompts.work-points li{flex-basis:100%}}
+
+/* 27. Stepper arrows redrawn as one clean shape, and centred on phones */
+html body.work-layout .work-step:not(:last-child)::before{display:none}
+html body.work-layout .work-step:not(:last-child)::after{content:"";position:absolute;top:50%;right:-36px;left:auto;bottom:auto;width:28px;height:22px;margin:-11px 0 0;border:0;transform:none;background:var(--muted);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 22' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 11h21M16 3l8 8-8 8'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 22' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 11h21M16 3l8 8-8 8'/%3E%3C/svg%3E") center/contain no-repeat}
+@media (max-width:767.98px){
+  html body.work-layout .work-steps{gap:40px}
+  html body.work-layout .work-step{align-items:center;text-align:center}
+  html body.work-layout .work-step:not(:last-child)::after{top:auto;bottom:-34px;right:auto;left:50%;width:24px;height:26px;margin:0 0 0 -12px;transform:rotate(90deg)}
+}
+@media (max-width:575.98px){.work-prompts.work-points{gap:8px}.work-prompts.work-points li{padding:8px 14px}}
