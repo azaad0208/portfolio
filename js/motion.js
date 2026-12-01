@@ -240,13 +240,9 @@
       return;
     }
 
-    if (!isDarkTheme()) {
-      items.forEach(function (item) {
-        item.classList.add("is-active");
-      });
-      showJourneyStatic();
-      return;
-    }
+    var railStart = 0;
+    var railHeight = 0;
+    var trigger = null;
 
     function nodeCenter(item) {
       var node = item.querySelector(".journey-node");
@@ -258,10 +254,10 @@
       return nodeRect.top + nodeRect.height / 2 - listRect.top;
     }
 
-    var railStart = 0;
-    var railHeight = 0;
-
     function layoutRail() {
+      if (!isDarkTheme()) {
+        return;
+      }
       railStart = nodeCenter(items[0]);
       var last = nodeCenter(items[items.length - 1]);
       railHeight = Math.max(0, last - railStart);
@@ -275,31 +271,50 @@
       });
     }
 
-    var flipFrom = isMobile() ? { rotationX: -78, y: 18 } : { rotationY: 82, x: 18 };
-    var flipTo = isMobile() ? { rotationX: 0, y: 0 } : { rotationY: 0, x: 0 };
+    function flipFrom() {
+      return isMobile() ? { rotationX: -78, y: 18 } : { rotationY: 82, x: 18 };
+    }
 
-    items.forEach(function (item, index) {
-      var body = item.querySelector(".journey-body");
+    function flipTo() {
+      return isMobile() ? { rotationX: 0, y: 0 } : { rotationY: 0, x: 0 };
+    }
+
+    function bodyOf(item) {
+      return item.querySelector(".journey-body");
+    }
+
+    // Light theme: everything visible, no animation at all.
+    function showStatic() {
+      items.forEach(function (item) {
+        var body = bodyOf(item);
+        if (body) {
+          gsap.killTweensOf(body);
+        }
+        item.classList.add("is-active");
+      });
+      showJourneyStatic();
+      if (progress) {
+        gsap.set(progress, { scaleY: 0 });
+      }
+    }
+
+    // Dark theme: put a card straight into its shown or hidden state, with no tween.
+    function setCard(item, show) {
+      var body = bodyOf(item);
       if (!body) {
         return;
       }
-      gsap.set(body, {
-        transformPerspective: 1100,
-        transformOrigin: isMobile() ? "center top" : "left center",
-        autoAlpha: index === 0 ? 1 : 0,
-        rotationY: index === 0 || isMobile() ? 0 : 82,
-        rotationX: index === 0 || !isMobile() ? 0 : -78,
-        x: index === 0 || isMobile() ? 0 : 18,
-        y: index === 0 || !isMobile() ? 0 : 18,
-      });
-    });
+      gsap.killTweensOf(body);
+      gsap.set(body, Object.assign({ transformPerspective: 1100, transformOrigin: isMobile() ? "center top" : "left center" },
+        show ? flipTo() : flipFrom(), { autoAlpha: show ? 1 : 0 }));
+    }
 
     function flipCard(item, show) {
-      var body = item.querySelector(".journey-body");
+      var body = bodyOf(item);
       if (!body) {
         return;
       }
-      gsap.to(body, Object.assign({}, show ? flipTo : flipFrom, {
+      gsap.to(body, Object.assign({}, show ? flipTo() : flipFrom(), {
         autoAlpha: show ? 1 : 0,
         duration: show ? 0.55 : 0.35,
         ease: show ? "power2.out" : "power2.in",
@@ -307,28 +322,40 @@
       }));
     }
 
-    function paintRail(amount) {
+    // snap = jump to the right state without animating (first paint, theme switch, resize).
+    function paintRail(amount, snap) {
+      if (!isDarkTheme()) {
+        return;
+      }
       var p = Math.min(1, Math.max(0, amount));
       if (progress) {
         gsap.set(progress, { scaleY: p });
       }
       var tip = railStart + railHeight * p;
-      items.forEach(function (item) {
-        var on = tip + 0.5 >= nodeCenter(item);
+      items.forEach(function (item, index) {
+        var on = index === 0 || tip + 0.5 >= nodeCenter(item);
         var was = item.classList.contains("is-active");
         item.classList.toggle("is-active", on);
-        if (on !== was) {
+        if (snap) {
+          setCard(item, on);
+        } else if (on !== was) {
           flipCard(item, on);
         }
       });
     }
 
-    layoutRail();
-    items[0].classList.add("is-active");
-    paintRail(0);
+    // Called at start and on every theme switch.
+    function applyTheme() {
+      if (!isDarkTheme()) {
+        showStatic();
+        return;
+      }
+      layoutRail();
+      paintRail(trigger ? trigger.progress : 0, true);
+    }
 
-    if (progress && items.length > 1) {
-      ScrollTrigger.create({
+    if (items.length > 1) {
+      trigger = ScrollTrigger.create({
         trigger: items[0],
         start: "top 48%",
         endTrigger: items[items.length - 1],
@@ -346,7 +373,7 @@
         },
         onRefresh: function (self) {
           layoutRail();
-          paintRail(self.progress);
+          paintRail(self.progress, true);
         },
       });
     }
@@ -354,6 +381,15 @@
     window.addEventListener("resize", function () {
       layoutRail();
     });
+
+    window.applyExperienceTheme = function () {
+      if (typeof ScrollTrigger !== "undefined") {
+        ScrollTrigger.refresh();
+      }
+      applyTheme();
+    };
+
+    applyTheme();
   }
 
   window.bindWorkMediaParallax = function () {
@@ -406,13 +442,12 @@
   pageParallax();
 
   document.documentElement.addEventListener("portfolio-theme-change", function () {
-    if (!isDarkTheme()) {
-      showJourneyStatic();
-    }
     if (typeof window.bindWorkMediaParallax === "function") {
       window.bindWorkMediaParallax();
     }
-    if (typeof ScrollTrigger !== "undefined") {
+    if (typeof window.applyExperienceTheme === "function") {
+      window.applyExperienceTheme();
+    } else if (typeof ScrollTrigger !== "undefined") {
       ScrollTrigger.refresh();
     }
   });
