@@ -7,7 +7,7 @@
         {
             title: "Hive case study added",
             description: "Added the Hive case study, a free Figma plugin that builds, documents and audits design systems with AI. It is now first in My Work.",
-            date: "2026-12-02",
+            date: "2026-12-01",
             type: "Case Study",
             link: "/work/hive.html",
             cta: "View case study"
