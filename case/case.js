@@ -46,7 +46,7 @@ fetch(new URL(p+'.html',base)).then(r=>{if(!r.ok)throw 0;return r.text()}).then(
  });
 }).catch(e=>{console.error(e);document.body.classList.add('ready');$('#hero').innerHTML='<p>The case study did not load. Please refresh the page.</p>'});
 /* Back to home appears in the side navigation once it locks to the top */
-function stuckCheck(){const nav=$('#trail');if(!nav)return;const top=parseFloat(getComputedStyle(nav).top)||0;nav.classList.toggle('stuck',nav.getBoundingClientRect().top<=top+1&&scrollY>40)}
+function stuckCheck(){const nav=$('#trail');if(!nav)return;const top=parseFloat(getComputedStyle(nav).top)||0;const stuck=nav.getBoundingClientRect().top<=top+1&&scrollY>40;if(nav.classList.contains('listed'))return;nav.classList.toggle('stuck',stuck);const h=$('#here');if(h)h.setAttribute('aria-disabled',flat.matches&&!stuck)}
 {let t=0;addEventListener('scroll',()=>{if(!t)t=requestAnimationFrame(()=>{t=0;stuckCheck()})},{passive:true});addEventListener('resize',stuckCheck)}
 
 /* Hive draft: small edits made on the live words, add &old to compare. Only repeats are removed. */
@@ -86,7 +86,7 @@ function myRole(doc){
 /* top: title and words, the cover as a taped print, then what it is made with */
 function hero(doc){
  const copy=doc.querySelector('.work-hero-copy'),cover=doc.querySelector('.work-hero-img');
- document.title=copy.querySelector('h1').textContent+': board 20';
+ document.title=copy.querySelector('h1').textContent+' case study | Abhishek Bhowmick';
  const kicker=copy.querySelector('.work-kicker'),chips=copy.querySelector('.ai-work-chips'),quote=copy.querySelector('.work-quote');
  [kicker,chips,quote].forEach(n=>n?.remove());
  const h2_=copy.querySelector('h2'),HOOK={fitos:['What happens when the owner is not in the room?','not in the room'],hive:['What if your design system built itself?','built itself']}[p];
@@ -120,11 +120,15 @@ function overview(panel){
 function trail(panels){
  const nav=$('#trail'),way=$('#way'),list=$('#stops'),walker=way.querySelector('.walker'),here=$('#here');
  const svg=way.querySelector('svg'),path=svg.querySelector('.path'),walked=svg.querySelector('.walked');
- const branches=panels.map(s=>{const hs=[...s.querySelectorAll(':scope>.work-section>h2')].filter(h=>h.textContent.trim());return hs.length>1?hs:[]});
+ /* what sits under each stop: its headings; the six tools list (with the two Docs tools); the interface subheadings */
+ const branches=panels.map(s=>{const all=q=>[...s.querySelectorAll(q)].filter(h=>h.textContent.trim()),hs=all(':scope>.work-section>h2');
+  if(s.id=='tools')return all(':scope>.work-section>h2, :scope>.work-section>h3.work-sub-head').filter(h=>h!==hs[0]&&(h.tagName=='H2'||/^\s*Docs/.test(h.textContent)));
+  if(s.id=='interface')return all(':scope>.work-section>h3');
+  return hs.length>1?hs:[]});
  list.innerHTML=panels.map((s,i)=>`<li><a href="#${s.id}"><i></i><span></span></a>${branches[i].length?'<ul></ul>':''}</li>`).join('');
  const items=[...list.children];
  items.forEach((li,i)=>{li.querySelector('span').textContent=panels[i].dataset.name;
-  branches[i].forEach((h,n)=>{h.id=h.id||`${panels[i].id}-part-${n+1}`;const a=el('a','',(c=>{c.querySelectorAll('.work-pill').forEach(p=>p.remove());return c.textContent})(h.cloneNode(true)).replace(/^\s*\d+/,'').trim());a.href='#'+h.id;li.querySelector('ul').append(el('li','',a))})});
+  branches[i].forEach((h,n)=>{h.id=h.id||`${panels[i].id}-part-${n+1}`;const a=el('a','',(c=>{c.querySelectorAll('.work-pill').forEach(p=>p.remove());return c.textContent})(h.cloneNode(true)).replace(/^\s*\d+/,'').trim());a.href='#'+h.id;if(panels[i].id=='tools'&&h.tagName=='H3')a.dataset.deep='';li.querySelector('ul').append(el('li','',a))})});
  /* phone menu: the panel grows and folds back by its real height, so closing is as soft as opening */
  let slide=null;
  const isOpen=()=>nav.classList.contains('listed')&&!nav.classList.contains('closing');
@@ -144,7 +148,7 @@ function trail(panels){
   mine.onfinish=()=>{if(slide!==mine)return;if(!open)nav.classList.remove('listed');nav.classList.remove('closing');way.style.overflow='';way.style.boxSizing='';mine.cancel();slide=null};
  };
  const shut=()=>setOpen(false);
- here.onclick=()=>setOpen(!isOpen());
+ here.onclick=()=>{if(!isOpen()&&flat.matches&&!nav.classList.contains('stuck'))return;setOpen(!isOpen())};
  list.addEventListener('click',e=>{if(e.target.closest('a'))shut()});
  addEventListener('keydown',e=>{if(e.key=='Escape')shut()});
  document.addEventListener('click',e=>{if(nav.classList.contains('listed')&&!e.target.closest('#trail'))shut()});
@@ -356,3 +360,9 @@ function hiveLook(doc){
  /* the third overview card */
  doc.querySelectorAll('#overview .work-tldr-card').forEach(c=>{if(/where/i.test(c.querySelector('.work-tldr-kicker')?.textContent||''))c.classList.add('k-now')});
 }
+
+/* "Check the next case study" leans towards the pointer, like the buttons on the home page */
+if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+ const find=()=>document.querySelector('.thanks-nav a:not(.home-end)');let x=0,y=0;
+ addEventListener('pointermove',e=>{const b=find();if(!b)return;const r=b.getBoundingClientRect(),cx=r.left-x+r.width/2,cy=r.top-y+r.height/2,near=Math.abs(e.clientX-cx)<r.width/2+34&&Math.abs(e.clientY-cy)<r.height/2+34;
+  x=near?Math.max(-12,Math.min(12,(e.clientX-cx)*.18)):0;y=near?Math.max(-8,Math.min(8,(e.clientY-cy)*.3)):0;b.style.transition='translate .22s cubic-bezier(.22,.8,.2,1)';b.style.translate=near?`${x}px ${y}px`:''},{passive:true})}

@@ -123,3 +123,57 @@ html body .slipbody .psheet .pnote li{padding:2px 0;border-bottom:1px dashed #d9
 html body .slipbody .psheet .pnote li:before{content:"– "}
 html body .slipbody .psheet .pnote a{display:inline-block;margin-top:4px;font-weight:700;color:inherit}
 }
+
+/* camp loader and the one-line hint on phones */
+html body #campsite .camploader{position:absolute;inset:0;z-index:30;background:linear-gradient(#bcd9f6,#e6f0fb 58%,#7ea35c 58%,#668a49);pointer-events:auto!important;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;transition:opacity .55s ease}
+html body #campsite .camploader.out{opacity:0}
+html body #campsite .camploader i{width:34px;height:34px;border-radius:50%;border:3px solid #14185a2e;border-top-color:#14185a;animation:campspin .9s linear infinite}
+html body #campsite .camploader p{margin:0;padding:6px 16px;border-radius:999px;background:#fffdf4;color:#14185a;font:500 16px "Shantell Sans",cursive;box-shadow:0 6px 14px -8px #16223a66}
+@keyframes campspin{to{transform:rotate(1turn)}}
+@media(max-width:760px){html body #campsite .camphead p{white-space:nowrap;font-size:min(3.2vw,14px);letter-spacing:0}}
+
+/* book: no coloured slab behind the closed cover */
+html body .tome .spread.shut:has(.opener){background:linear-gradient(90deg,#0000 50%,var(--c) 50%)!important}
+html body .tome .spread.closed,html body .tome .spread.shut.closed:has(.opener){background:none!important}
+html body .tome .spread.shut>.pg.lft{visibility:hidden}
+/* page turners: words with arrows at the two bottom corners of the book */
+html body .tome .pager{justify-content:space-between;gap:12px;margin-top:20px}
+html body .tome .turn{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 4px;border:0;border-radius:6px;background:none;box-shadow:none;color:#14185a;font:600 14px var(--body)}
+html body .tome .turn:hover{background:none;color:var(--accent);box-shadow:none}
+html body .tome .turn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:translate .25s ease}
+html body .tome .turn.prev:hover svg{translate:-4px 0}html body .tome .turn.next:hover svg{translate:4px 0}
+/* tool buttons under the shelf: smaller */
+html body .library .chips{gap:6px}
+html body .library .chips button{min-height:0!important;height:32px!important;padding:0 12px!important;border-radius:16px;font-size:12.5px!important;line-height:1}
+html body .casewrap{position:relative}
+html body .casewrap .bowlsay{position:absolute;z-index:4;margin:0;translate:-50% -100%;max-width:190px;width:max-content;padding:4px 10px;border-radius:12px;background:#fffdf4;color:#14185a;font:500 12px/1.35 "Shantell Sans",cursive;text-align:center;box-shadow:0 6px 12px -6px #16223a77;opacity:0;pointer-events:none;transition:opacity .25s ease,margin .25s ease;margin-top:6px}
+html body .casewrap .bowlsay.on{opacity:1;margin-top:0}
+
+/* folders and their paper move smoothly */
+@media(max-width:760px){html body .crates .crate img{will-change:transform;transition:none}}
+html body dialog.slip[open]{animation:slipin .38s cubic-bezier(.22,.8,.2,1) both}
+html body dialog.slip[open]::backdrop{animation:slipfade .38s ease both}
+html body dialog.slip[open].bye{animation:slipout .28s cubic-bezier(.4,0,.7,.2) both}
+html body dialog.slip[open].bye::backdrop{animation:slipfade .28s ease reverse both}
+@keyframes slipin{from{opacity:0;transform:translateY(28px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes slipout{from{opacity:1;transform:none}to{opacity:0;transform:translateY(24px) scale(.97)}}
+@keyframes slipfade{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){html body dialog.slip[open],html body dialog.slip[open]::backdrop{animation:none}}
+
+html body .camp #campsite .camploader.out{pointer-events:none!important}
+html body #campsite .camploader.out{opacity:0;pointer-events:none!important}
+/* book: held back until it makes its entrance */
+html body .tome.waiting .spread{visibility:hidden}
+/* paper sheet: one height for all four, a calm fade when it changes, and nothing tipping through the page */
+@media(min-width:761px){
+ html body #postinfo{transform-style:flat}
+ html body #postinfo .psheet{min-height:var(--sheet,0px);align-content:start;transform-style:flat;animation:sheetin .45s cubic-bezier(.22,.8,.2,1) both}}
+@keyframes sheetin{from{opacity:.25;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){html body #postinfo .psheet{animation:none}}
+
+/* the title on the swinging page matches the open page, so nothing changes colour when it lands */
+html body .tome .opener>.inside .pg h3{color:inherit;font-size:clamp(20px,2vw,27px)}
+
+/* hero headline: more air between its lines on desktop */
+@media(min-width:901px){html[data-world="trail"] body .hero h1#headline{line-height:1.18}}
+@media(min-width:1100px){html[data-world="trail"] body .hero h1#headline{white-space:nowrap}}

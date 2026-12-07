@@ -86,18 +86,24 @@ const addClips=root=>root.querySelectorAll('.pphoto').forEach(f=>{if(!f.querySel
 const sheetInner=(w,i)=>`<div class="pmain"><h3>${skills[i][0]}</h3><p>${w.d}</p></div>${w.pic.replace('pinned shot','pphoto')}<div class="pnote"><h4>${w.t}</h4>${bullets(w.n)}${w.a?`<a href="${w.a[0]}"${w.a[0].startsWith('http')?' target="_blank" rel="noopener"':''}>${w.a[1]}</a>`:''}</div>`;
 sign=function(i){if(i==signAt)return;signAt=i;$$('#post button').forEach((b,k)=>b.setAttribute('aria-pressed',k==i));requestAnimationFrame(()=>$$('#post button').forEach(b=>b._run&&b._run()));const w=walls11[i];
  $('#postinfo').innerHTML=USE_FOLDERS?`<article class="psheet">${sheetInner(w,i)}</article>`:`${w.pic}<div class="pinned slip"><h3>${skills[i][0]}</h3><p>${w.d}</p></div><div class="pinned sticky"><h4>${w.t}</h4>${bullets(w.n)}${w.a?`<a href="${w.a[0]}"${w.a[0].startsWith('http')?' target="_blank" rel="noopener"':''}>${w.a[1]}</a>`:''}</div>`;
- $$('#postinfo .pinned').forEach(p=>tilt(p,9,'paper'));if(USE_FOLDERS)addClips($('#postinfo'));trail()&&knock(i)};
+ $$('#postinfo .pinned').forEach(p=>tilt(p,9,'paper'));if(USE_FOLDERS){addClips($('#postinfo'));
+  /* the photo and the note hang like the road cards; a new page gives only the note a small nudge */
+  const ph=$('#postinfo .pphoto'),nt=$('#postinfo .pnote');if(ph&&!still){hang(ph,2.4,.7);tilt(ph,6,'paper')}if(nt&&!still){const h=hang(nt,-1,.6);tilt(nt,4,'paper');h.v+=.5}}trail()&&knock(i)};
 signAt=-1;sign(0);
+/* the four sheets differ in length: give them all the height of the longest, so nothing jumps when they change */
+const evenSheets=()=>{const host=$('#postinfo');if(!USE_FOLDERS||!host.clientWidth)return;const probe=el('<article class="psheet"></article>');probe.style.cssText=`position:absolute;visibility:hidden;left:0;top:0;width:${host.clientWidth}px;min-height:0;animation:none`;host.append(probe);
+ let tall=0;walls11.forEach((w,i)=>{probe.innerHTML=sheetInner(w,i);addClips(probe);tall=Math.max(tall,probe.offsetHeight)});probe.remove();host.style.setProperty('--sheet',tall+'px')};
+document.fonts.ready.then(()=>requestAnimationFrame(evenSheets));addEventListener('resize',evenSheets);new ResizeObserver(evenSheets).observe($('#postinfo'));
 /* ---------- backpack: pick the job, the right tools hop out ---------- */
 const kit=[
  ['Figma','Design file and prototype tool',['Auto layout and components keep screens consistent','The whole team comments in one file','Developers inspect real values'],['Tokens and components first, screens second','Clickable prototype before any build'],'Name layers early. Your future self reads them.'],
  ['Claude Code','AI coding agent',['Turns a described flow into working code','Tests an interaction that a static mock cannot','Helps designers speak the build language'],['Small steps, checked one at a time','Real data and edge cases before polish'],'Describe the empty and error states too.'],
  ['Gemini','Google’s AI assistant',['Explore directions and wording quickly','Summarise long notes and documents','Read screenshots and give a second view'],['Try an AI behaviour before designing around it','Compare answers, keep what holds up'],'Ask it to argue against your idea.'],
- ['Cursor','Code editor with AI',['Edit styles and components next to a preview','Fix spacing and copy without waiting','Understand how a screen is really built'],['Small changes with the preview open','Close the gap between design and build'],'Change one thing, look, then continue.'],
+ ['Cursor','Code editor with AI',['Edit styles and components next to a preview','Fix spacing and copy without waiting','Understand how a screen is really built'],['Small changes with the preview open','Close the gap between design and build'],'Keep the preview open and fix small things as you spot them.'],
  ['ChatGPT','AI assistant',['Draft interview questions and surveys','Group research notes into themes','Try several versions of microcopy'],['A second reader when working alone','Challenge my assumptions before testing'],'Check every claim against your own research.'],
  ['AI Studio','Google’s prompt playground',['Test a prompt and its limits','See failure cases before users do','Prototype an AI feature in minutes'],['Try the awkward inputs first','Write down what it gets wrong'],'Design the wrong answer as well as the right one.'],
- ['MCP','A standard way to connect AI to tools',['Lets an assistant read design and project data','Less copy and paste between apps','Clear limits on what an agent may touch'],['Give the agent only what the task needs','Keep a human check on actions'],'Permissions are part of the design.'],
- ['Blender','Free 3D suite',['3D mockups, icons and hero scenes','Motion studies before building them','Lighting that makes a product feel real'],['Block out, light, then render','Comes from my animation and VFX years'],'Good light beats more detail.']
+ ['MCP','A standard way to connect AI to tools',['Lets an assistant read design and project data','Less copy and paste between apps','Clear limits on what an agent may touch'],['Give the agent only what the task needs','Keep a human check on actions'],'Give an agent access only to what the job needs.'],
+ ['Blender','Free 3D suite',['3D mockups, icons and hero scenes','Motion studies before building them','Lighting that makes a product feel real'],['Block out, light, then render','Comes from my animation and VFX years'],'Render the idea in 3D so nobody has to imagine it.']
 ];
 /* ---------- a slow background sound for the light world ---------- */
 let amb=null,ambGain=null,ambTimer=0;
@@ -135,17 +141,17 @@ removeEventListener('scroll',signs);signs=()=>{};
 const sp=$('#post');
 const signpostMarkup=()=>`<i class="pole2" aria-hidden="true"></i>${skills.map((s,i)=>`<button aria-pressed="false" style="--i:${i}"><img src="assets/plank${i+1}.webp" alt=""><span>${s[0]}</span></button>`).join('')}<svg class="mound2" viewBox="0 0 240 70" aria-hidden="true"><ellipse cx="120" cy="61" rx="112" ry="8" fill="#16223a22"/><path d="M16 61C32 32 72 20 120 20s88 12 104 41q-104 9-208 0Z" fill="#6f9f4e"/><path d="M46 60c12-20 40-30 74-30s62 10 74 30q-74 6-148 0Z" fill="#86b65c"/><g stroke="#4f7f38" stroke-width="3" fill="none" stroke-linecap="round"><path d="M52 44l-4-12M56 43l2-13M60 44l7-10M176 40l-5-12M180 40l1-14M184 41l7-10M92 28l-3-9M96 28l3-10"/></g><g fill="#fff"><circle cx="76" cy="46" r="3"/><circle cx="158" cy="50" r="3"/></g><circle cx="140" cy="38" r="3" fill="#ff8cc6"/><ellipse cx="190" cy="55" rx="14" ry="8" fill="#a9a59c"/></svg>`;
 if(USE_FOLDERS){sp.className='sp folders';
- sp.innerHTML=skills.map((s,i)=>`<button type="button" aria-pressed="false" aria-label="${s[0]}" style="--i:${i}"><img src="assets/folders/folder${i}-4.webp" width="389" height="430" alt="" draggable="false"></button>`).join('')}
+ sp.innerHTML=skills.map((s,i)=>`<button type="button" aria-pressed="false" aria-label="${s[0]}" style="--i:${i}"><img src="assets/folders/folder${i}-4.webp?v=8" width="389" height="430" alt="" draggable="false"></button>`).join('')}
 else{sp.className='sp';sp.innerHTML=signpostMarkup()}
 const boards=$$('#post button');
 /* folders (desktop): the cover swings open a little and the papers rise, on hover and on the chosen one */
-if(USE_FOLDERS){const FR=6;
+if(USE_FOLDERS){const FR=12,ease=x=>x*x*(3-2*x);
  boards.forEach((b,i)=>{const im=b.querySelector('img');b._c=0;b._hover=false;
-  const draw=()=>{const f=Math.round(b._c*FR),src=f?`assets/folders/folder${i}-o${f}.webp`:`assets/folders/folder${i}-4.webp`;if(b._src!==src){b._src=src;im.src=src}};
-  b._run=()=>{if(b._raf)return;const step=()=>{const goal=(b._hover||b.getAttribute('aria-pressed')=='true')?1:0;b._c=still?goal:b._c+Math.sign(goal-b._c)*Math.min(Math.abs(goal-b._c),.045);draw();b._raf=b._c!==goal?requestAnimationFrame(step):0};b._raf=requestAnimationFrame(step)};
+  const draw=()=>{const f=Math.round(ease(b._c)*FR),src=f?`assets/folders/folder${i}-o${f}.webp?v=8`:`assets/folders/folder${i}-4.webp?v=8`;if(b._src!==src){b._src=src;im.src=src}};
+  b._run=()=>{if(b._raf)return;let was=performance.now();const step=now=>{const dt=Math.min(50,Math.max(0,(now||was)-was));was=now||was;const goal=(b._hover||b.getAttribute('aria-pressed')=='true')?1:0;b._c=still?goal:b._c+Math.sign(goal-b._c)*Math.min(Math.abs(goal-b._c),dt/520);draw();b._raf=b._c!==goal?requestAnimationFrame(step):0};b._raf=requestAnimationFrame(step)};
   b.addEventListener('pointerenter',e=>{if(e.pointerType=='touch'||!b.classList.contains('up'))return;b._hover=true;b._run()});
   b.addEventListener('pointerleave',()=>{b._hover=false;b._run()})});
- new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting)return;o.disconnect();for(let k=1;k<=FR;k++)for(let i=0;i<4;i++)new Image().src=`assets/folders/folder${i}-o${k}.webp`},{threshold:.1}).observe(sp)}
+ new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting)return;o.disconnect();for(let k=1;k<=FR;k++)for(let i=0;i<4;i++)new Image().src=`assets/folders/folder${i}-o${k}.webp?v=8`},{threshold:.1}).observe(sp)}
 boards.forEach((b,i)=>{b.onclick=()=>sign(i);
  b.onpointerenter=()=>{if(!b.classList.contains('up'))return;sign(i);if(USE_FOLDERS||still)return;knock(i);b.animate([{rotate:'0deg'},{rotate:'-2.2deg'},{rotate:'1.5deg'},{rotate:'-.7deg'},{rotate:'0deg'}],{duration:640,easing:'ease-out'})}});
 new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting)return;o.disconnect();boards.forEach((b,i)=>setTimeout(()=>{b.classList.add('up');trail()&&knock(i)},still?0:i*240))},{threshold:.35}).observe(sp);
@@ -171,7 +177,7 @@ $('#stack .trail-only .wrap').innerHTML=`<h2>Tools on my shelf</h2><p class="lea
  <div class="tome" id="tome">
   <div class="spread" id="spread"><div class="pg lft" id="bleft" aria-live="polite"></div><div class="pg rgt" id="bright" aria-live="polite"></div></div>
   <i class="ribbon" aria-hidden="true"></i>
-  <div class="pager"><button class="turn prev">Previous</button><span id="pageno"></span><button class="turn next">Next</button></div>
+  <div class="pager"><button class="turn prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg>Previous</button><span id="pageno"></span><button class="turn next">Next<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg></button></div>
  </div>
 </div>`;
 const leftOf=i=>`<header>${ico(kit[i][0])}<div><h3>${kit[i][0]}</h3><p>${kit[i][1]}</p></div></header><h4>Why I reach for it</h4>${bullets(kit[i][2])}<h4>Where it sits in my work</h4><p class="line1">${more[i][0]}</p>`;
@@ -231,7 +237,7 @@ const scene=el(`<div class="campsite" id="campsite">
  <p class="found" id="found" aria-live="polite">Found 0 of 6</p>
  <p class="hint" id="camphint" aria-live="polite">Try the fire</p>
  <div class="campbtns"><label class="clock"><span id="clocktext">6:15 pm</span><input type="range" id="hour" min="6" max="29" step="0.05" value="18.25" aria-label="Time of day"></label>
-  <button data-do="fire">Stoke the fire</button><button data-do="stone">Throw a stone</button><button data-do="guitar">Play guitar</button><button data-do="bike">Start the bike</button><button data-do="star">Wish on a star</button><button data-do="season" id="season">Season: clear</button></div>
+  <button data-do="fire">Stoke the fire</button><button data-do="stone">Throw a stone</button><button data-do="guitar">Play guitar</button><button data-do="bike">Start the bike</button><button data-do="star">Wish on a star</button><button data-do="season" id="season">Season: Clear</button></div>
  <p class="bye">Until the next idea. <a href="#top">Back to the top</a></p>
 </div>`);
 camp.replaceChildren(writing,scene);
@@ -300,19 +306,22 @@ const clampTo=(v,m)=>Math.max(-m,Math.min(m,v));
 
 /* which way: four wooden crates (rendered in Blender) that rock a little as you move the phone; tap one and a notebook slip opens */
 /* the crate pictures are kept too: USE_FOLDERS=false brings the wooden boxes back */
-const crateSrc=(i,k)=>USE_FOLDERS?`assets/folders/folder${i}-${k}.webp`:`assets/boxes/box${i}-${k}.webp`;
+const crateSrc=(i,k)=>USE_FOLDERS?`assets/folders/folder${i}-${k}.webp?v=8`:`assets/boxes/box${i}-${k}.webp`;
 const ways=el(`<div class="ways"><div class="crates">${walls11.map((w,i)=>`<button class="crate" type="button" data-i="${i}" aria-haspopup="dialog" aria-label="${skills[i][0]}"><img src="${crateSrc(i,4)}" width="${USE_FOLDERS?389:411}" height="${USE_FOLDERS?430:309}" alt="" draggable="false"></button>`).join('')}</div></div>`);
 $('#post').closest('.signs').after(ways);
 {const slip=el(`<dialog class="slip" aria-label="Details"><button class="slipx" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="slipbody"></div></dialog>`),body=slip.querySelector('.slipbody');document.body.append(slip);
  const crates=[...ways.querySelectorAll('.crate')],imgs=crates.map(c=>c.querySelector('img'));
  const open=i=>{const w=walls11[i];body.innerHTML=USE_FOLDERS?`<div class="psheet">${sheetInner(w,i)}</div>`:`<h3>${skills[i][0]}</h3><p class="slipd">${w.d}</p><h4>${w.t}</h4>${bullets(w.n)}${w.a?`<a class="slipa" href="${w.a[0]}"${w.a[0].startsWith('http')?' target="_blank" rel="noopener"':''}>${w.a[1]}</a>`:''}`;if(USE_FOLDERS)addClips(body);slip.showModal();body.scrollTop=0;sfx.paper();knock(i)};
  crates.forEach((c,i)=>c.onclick=()=>open(i));
- slip.querySelector('.slipx').onclick=()=>{slip.close();sfx.paper()};
- slip.addEventListener('click',e=>{if(e.target===slip){slip.close();sfx.paper()}});
+ /* the slip leaves as gently as it arrives */
+ const shut=()=>{if(!slip.open||slip.classList.contains('bye'))return;sfx.paper();if(still)return slip.close();slip.classList.add('bye');setTimeout(()=>{slip.classList.remove('bye');slip.close()},280)};
+ slip.addEventListener('cancel',e=>{e.preventDefault();shut()});
+ slip.querySelector('.slipx').onclick=shut;
+ slip.addEventListener('click',e=>{if(e.target===slip)shut()});
  /* tilt: frames 0..8 are the crate turned from left to right */
  let frame=4,target=4,shown=-1,seen=false,idle=0;const FR=9,still_=matchMedia('(prefers-reduced-motion:reduce)').matches;
- const show=k=>{k=Math.max(0,Math.min(FR-1,Math.round(k)));if(k==shown)return;shown=k;imgs.forEach((im,i)=>{im.src=crateSrc(i,k)})};
- const preload=()=>{for(let k=0;k<FR;k++)for(let i=0;i<4;i++)new Image().src=crateSrc(i,k)};
+ const show=k=>{if(USE_FOLDERS){/* one picture, turned by the browser, so the lean is perfectly smooth */if(Math.abs(k-shown)<.004)return;shown=k;imgs.forEach(im=>{im.style.transform=`perspective(900px) rotateY(${((k-4)*4).toFixed(2)}deg)`});return}k=Math.max(0,Math.min(FR-1,Math.round(k)));if(k==shown)return;shown=k;imgs.forEach((im,i)=>{im.src=crateSrc(i,k)})};
+ const preload=()=>{if(!USE_FOLDERS)for(let k=0;k<FR;k++)for(let i=0;i<4;i++)new Image().src=crateSrc(i,k)};
  const aim=v=>{target=4+Math.max(-1.5,Math.min(1.5,v));idle=performance.now()};
  addEventListener('deviceorientation',e=>{if(e.gamma!=null)aim(Math.max(-1.5,Math.min(1.5,e.gamma/16)))},{passive:true});
  ways.addEventListener('pointermove',e=>{aim(((e.clientX/innerWidth)-.5)*3)},{passive:true});
@@ -387,9 +396,9 @@ Object.assign(campSays,{
  star:['Make a wish','Did you see that?','What did you wish for?','Blink and you miss it'],
  tent:['Lantern on in the tent','Cosy mode','Five more minutes of sleep','Who left the light on?'],
  tree:['The birds took off','Sorry, birds','That tree felt it'],treerain:['Free shower','Drops shaken off the leaves'],treesnow:['Snow down your neck','Tumbling off the branches'],
- guitar:['Campfire classics','One more song','That chord had feelings','Unplugged, literally'],
+ guitar:['Campfire classics','One more song','That chord had feelings','Unplugged, literally','Yes, those are real chords','Sounds like a real guitar, right?'],
  plop:['Plop. Straight to the bottom','Sank like my Friday energy','That stone chose to swim','No bounce. The fish say hi'],
- season0:['Clear skies again'],season1:['Here comes the rain','Monsoon mode'],season2:['Let it snow','Snow day']});
+ season0:['Clear skies again'],season1:['Don’t miss the rainbow'],season2:['Let it snow','Snow day']});
 for(let n=1;n<=7;n++)campSays['skip'+n]=n<3?[`${n} skip${n>1?'s':''}. Warming up`,'A shy little hop']:n<5?[`Nice throw. ${n} skips`,'That was cool',`${n} hops, smooth`]:[`${n} skips! Show off`,`Wow, ${n} hops`,'Lake champion right there'];
 {const camp_=$('#campsite'),hintEl=$('#camphint'),got=new Set();let wait=0,pro=false;
  const egg=el(`<div class="eggbox"><button class="egg" aria-expanded="false" aria-label="Easter eggs found"><i aria-hidden="true"></i><b>0/${hunt.length}</b></button><p class="eggnote" aria-live="polite"></p><ul class="egglist" hidden></ul></div>`);camp_.append(egg);
@@ -489,19 +498,24 @@ document.addEventListener('camp-hit',e=>{if(e.detail!='treesnowonly')return;
 /* tools: a closed book arrives on the right, its cover swings over, and the pages are there to read */
 {const tome=$('#tome'),spread=$('#spread');let running=[];
  const floor=el('<i class="bookshadow" aria-hidden="true"></i>');spread.append(floor);
- const open=()=>{running.forEach(a=>a.cancel());running=[];spread.querySelectorAll('.opener,.leaf').forEach(x=>x.remove());spread.classList.remove('shut','closed');
+ const waits=!still&&innerWidth>900;if(waits)tome.classList.add('waiting');setTimeout(()=>kit.forEach(k=>window.logoImg&&window.logoImg(k[0]).catch(()=>{})),0); /* logoImg is set up further down, so ask on the next tick */
+ let turn=0;
+  /* the cover is drawn only when its logo and fonts are ready, so nothing changes on it once it is seen */
+  const open=()=>{const t=++turn,go=()=>{if(t===turn)start()};Promise.race([Promise.all([window.logoImg&&window.logoImg(kit[book][0]),document.fonts.ready]),new Promise(r=>setTimeout(r,300))]).then(go,go)};
+  const start=()=>{const first=tome.classList.contains('waiting');tome.classList.remove('waiting');running.forEach(a=>a.cancel());running=[];spread.querySelectorAll('.opener,.leaf').forEach(x=>x.remove());spread.classList.remove('shut','closed');
   if(still||innerWidth<=900)return;
   const name=kit[book][0],op=el(`<div class="opener" aria-hidden="true"><canvas class="front"></canvas><div class="inside"><div class="pg lft">${leftOf(book)}</div></div></div>`);
   spread.append(op);spread.classList.add('shut','closed');
   {const c=op.querySelector('canvas');c.width=op.offsetWidth*2;c.height=op.offsetHeight*2;window.coverArt(c.getContext('2d'),c.width,c.height,name)}
   const cover=op.querySelector('canvas'),leaf=op.querySelector('.inside');
-  const come=op.animate([{opacity:.4,transform:'translateX(26px)'},{opacity:1,transform:'none'}],{duration:360,easing:'ease-out'});
-  const lift=cover.animate([{transform:'none',filter:'brightness(1)'},{transform:'scaleX(.001) skewY(-7deg)',filter:'brightness(.78)'}],{duration:460,delay:520,easing:'cubic-bezier(.45,0,.9,.6)',fill:'forwards'});
-  const land=leaf.animate([{transform:'scaleX(.001) skewY(7deg)',filter:'brightness(.78)'},{transform:'none',filter:'brightness(1)'}],{duration:560,delay:980,easing:'cubic-bezier(.15,.5,.35,1)',fill:'both'});
+  /* first visit: a short fade in. Changing books: the new cover is simply there */
+   const come=op.animate([{opacity:first?0:1},{opacity:1}],{duration:240,easing:'ease-out',fill:'backwards'});
+  const lift=cover.animate([{transform:'perspective(1800px) rotateY(0deg)',filter:'brightness(1)'},{transform:'perspective(1800px) rotateY(-90deg)',filter:'brightness(.8)'}],{duration:460,delay:520,easing:'cubic-bezier(.45,0,.9,.6)',fill:'forwards'});
+  const land=leaf.animate([{transform:'perspective(1800px) rotateY(90deg)',filter:'brightness(.8)'},{transform:'perspective(1800px) rotateY(0deg)',filter:'brightness(1)'}],{duration:560,delay:980,easing:'cubic-bezier(.15,.5,.35,1)',fill:'both'});
   lift.onfinish=()=>{cover.style.visibility='hidden'};
   leaf.style.visibility='hidden';setTimeout(()=>{leaf.style.visibility=''},995);
   setTimeout(()=>{if(op.isConnected)spread.classList.remove('closed')},520);
-  running=[come,lift,land,floor.animate([{transform:'scaleX(.5)'},{transform:'none'}],{duration:560,delay:980,easing:'cubic-bezier(.15,.5,.35,1)',fill:'backwards'}),floor.animate([{opacity:0},{opacity:1}],{duration:360,easing:'ease-out'})];land.onfinish=()=>{spread.classList.remove('shut','closed');op.remove()};
+  running=[come,lift,land,floor.animate([{transform:'scaleX(.5)'},{transform:'none'}],{duration:560,delay:980,easing:'cubic-bezier(.15,.5,.35,1)',fill:'backwards'}),floor.animate([{opacity:first?0:1},{opacity:1}],{duration:240,easing:'ease-out'})];land.onfinish=()=>{spread.classList.remove('shut','closed');op.remove()};
   swish(.05,1200,600,.3,0);swish(.07,700,2100,.4,.6)};
  readBook=i=>{i=(i+kit.length)%kit.length;if(i==book)return;book=window.bookAt=i;
   $$('.chips button').forEach((b,n)=>b.setAttribute('aria-pressed',n==i));
@@ -613,7 +627,7 @@ document.addEventListener('camp-ice',e=>{const {k,v=1}=e.detail;
 /* the wall pictures are fetched early, so a new one is simply there */
 walls11.forEach(w=>{const m=String(w.pic).match(/src="([^"]+)"/);if(m){const i=new Image();i.src=m[1];i.decode&&i.decode().catch(()=>{})}});
 
-{const last=$('#pocket').lastElementChild;last.querySelector('p').textContent='Learning something new, or exploring a fresh idea or thought, keeps me curious. I like to build something around it.'}
+{const last=$('#pocket').lastElementChild;last.querySelector('p').textContent='Learning something new, or exploring a fresh idea or thought, keeps me curious.'}
 
 /* the spine of each book, in the same design as its cover */
 window.spineArt=(g,w,h,name,done)=>{const i=kit.findIndex(k=>k[0]==name),TAU=Math.PI*2;g.save();
@@ -722,3 +736,14 @@ if(!new URLSearchParams(location.search).has('peek')){
 
 {const aim=()=>document.querySelectorAll('a[href^="case.html"]').forEach(a=>a.setAttribute('href',a.getAttribute('href').replace(/case\.html\?p=(\w+)/,'work/$1.html')));
  new MutationObserver(aim).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['href']});aim()}
+
+/* camp: a cover from the very start, until the tent, bike and lake have really been drawn */
+{const camp_=$('#campsite'),lines=['Setting up my camp','Cleaning my bike','Tuning my guitar','Lighting up the wood'];
+ if(camp_){const box=el(`<div class="camploader" role="status"><i aria-hidden="true"></i><p>${lines[0]}</p></div>`);camp_.append(box);let i=0,tick=0,since=0,gone=false;
+  const done=()=>{if(gone)return;gone=true;clearInterval(tick);/* long enough to be read, never a flash */setTimeout(()=>{box.classList.add('out');setTimeout(()=>box.remove(),600)},Math.max(0,1100-(since?performance.now()-since:0)))};
+  new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting)return;o.disconnect();since=performance.now();tick=setInterval(()=>{box.querySelector('p').textContent=lines[++i%lines.length]},1300);if(window.campReady)done();setTimeout(done,25000)}).observe(camp_);
+  document.addEventListener('camp-ready',()=>{if(since)done();else{gone=true;box.remove()}})}}
+
+/* fish bowl: a tiny line above the bowl, only after a tap, once the fish has done its thing */
+{let note=null,off=0;document.addEventListener('bowl-say',e=>{const c=$('#shelfcanvas');if(!c)return;if(!note){note=el('<p class="bowlsay" role="status"></p>');c.parentElement.append(note)}
+ const {text,x,y}=e.detail;note.textContent=text;note.style.left=(c.offsetLeft+x*c.clientWidth)+'px';note.style.top=(c.offsetTop+y*c.clientHeight)+'px';note.classList.add('on');clearTimeout(off);off=setTimeout(()=>note.classList.remove('on'),2200)})}

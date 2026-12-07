@@ -1837,3 +1837,14 @@ body[data-case=hive] .work-card.work-mini:has(>.hv-ico)>h3{align-self:center;min
  html body .trail.closing .way ol>li{transition:none}
  html body .here[aria-expanded=false]:after{transition:rotate .38s cubic-bezier(.22,.8,.2,1),translate .38s ease}
 }
+
+/* the two Docs tools sit one step in */
+html body #trail #stops ul a[data-deep]{padding-left:20px;font-size:.92em}
+html body #subbar a[data-deep]{padding-left:10px}
+/* back links are plain tertiary buttons: icon and words, and the whole of that area is clickable */
+html body a.home-top,html body a.home-nav,html body a.home-end{display:inline-flex;align-items:center;justify-content:flex-start;gap:8px;width:max-content;min-height:44px;padding:0 8px!important;border:0!important;border-radius:8px;background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+html body a.home-top:hover,html body a.home-nav:hover,html body a.home-end:hover{background:none!important;box-shadow:none!important;text-decoration:underline;text-underline-offset:4px;color:var(--accent)}
+html body a.home-top:before,html body a.home-top:after,html body a.home-nav:before,html body a.home-nav:after,html body a.home-end:before,html body a.home-end:after{content:none}
+
+/* phone: until the bar has reached the top it is only a title, with no arrow to open it */
+@media(max-width:900px){html body #trail:not(.stuck):not(.listed) #here:after{visibility:hidden}html body #trail:not(.stuck):not(.listed) #here{cursor:default}}
