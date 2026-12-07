@@ -620,7 +620,7 @@ window.spineArt=(g,w,h,name,done)=>{const i=kit.findIndex(k=>k[0]==name),TAU=Mat
  window.logoImg(name).then(im=>{const box=r*1.24,a=im.naturalWidth/im.naturalHeight||1,iw=a>1?box:box*a,ih=a>1?box/a:box;g.drawImage(im,w/2-iw/2,cy-ih/2,iw,ih);done&&done()}).catch(()=>{})};
 
 /* the guitar: short pieces of real recordings, a different one each time */
-{const files=['freesound_community-open-strings-guitar-90335.mp3','freesound_community-strumming-guitar-99851.mp3','u_op8btczor7-guitar-f-strum-508252.mp3','acoustic-guitar-chords-campfire_128bpm_G_major.wav','acoustic-guitar-chords-smooth_84bpm_D_major.wav','relaxing-acoustic-guitar-chords_120bpm_A_major.wav','smooth-acoustic-guitar-chords-indie-pop_94bpm_A_minor.wav','smooth-guitar-chords-delicate-melody_137bpm.wav'];
+{const files=['freesound_community-open-strings-guitar-90335.mp3','freesound_community-strumming-guitar-99851.mp3','u_op8btczor7-guitar-f-strum-508252.mp3','acoustic-guitar-chords-campfire_128bpm_G_major.mp3','acoustic-guitar-chords-smooth_84bpm_D_major.mp3','relaxing-acoustic-guitar-chords_120bpm_A_major.mp3','smooth-acoustic-guitar-chords-indie-pop_94bpm_A_minor.mp3','smooth-guitar-chords-delicate-melody_137bpm.mp3'];
  const cache={};let last=-1,src=null,out=null,asked=0,bag=[];
  const load=f=>cache[f]||(cache[f]=fetch('assets/sfx/'+f).then(r=>{if(!r.ok)throw f;return r.arrayBuffer()}).then(b=>ac.decodeAudioData(b)));
  window.guitarSound=()=>{if(!on||!ac)return true;

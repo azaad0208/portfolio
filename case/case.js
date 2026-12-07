@@ -22,7 +22,7 @@ fetch(new URL(p+'.html',base)).then(r=>{if(!r.ok)throw 0;return r.text()}).then(
  return (p=='fitos'&&!old?fetch(new URL('fitos-short.html',base)).then(r=>{if(!r.ok)throw 0;return r.text()}).then(d=>shorter(doc,d)):Promise.resolve()).then(()=>{
  if(p=='hive'&&!old)hiveDraft(doc);
  const names={};doc.querySelectorAll('.work-tabs a[href^="#"]').forEach(a=>{const n=a.cloneNode(true);if(n.querySelector('.work-tab-full'))n.querySelector('.work-tab-short')?.remove();names[a.getAttribute('href').slice(1)]=n.textContent.trim()});
- doc.querySelectorAll('script,style,.work-page-back,.work-vid-dark,[data-lucide]').forEach(e=>e.remove());
+ doc.querySelectorAll('script,style,.work-page-back,.work-vid-light,[data-lucide]').forEach(e=>e.remove());
  const abs=u=>/^(#|https?:|mailto:|tel:|data:)/.test(u)?u:new URL(u,base).href;
  doc.querySelectorAll('[src],[poster],[href],[srcset]').forEach(e=>{for(const a of ['src','poster','href'])if(e.getAttribute(a))e.setAttribute(a,abs(e.getAttribute(a)));
   const set=e.getAttribute('srcset');if(set)e.setAttribute('srcset',set.split(',').map(s=>{const [u,w]=s.trim().split(/\s+/);return abs(u)+(w?' '+w:'')}).join(', '))});

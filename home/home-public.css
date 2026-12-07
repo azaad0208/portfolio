@@ -56,7 +56,18 @@ html body .line .snap .face.z b{margin:0;font:600 clamp(15px,1.25vw,18px)/1.3 "S
  html body .campsite .egglist{max-width:calc((100vw - 32px)/.72);white-space:nowrap}
  html body #campsite .campbtns button,html body #campsite .campbtns .clock{min-height:40px;height:40px;padding:0 14px;font-size:13px;line-height:1;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box}
  html body #campsite .campbtns{bottom:150px;gap:8px}
- html body .campsite p.bye{left:18px;right:18px;bottom:78px;width:auto;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;font-size:15px;line-height:1.3}
+ html body .campsite p.bye{left:18px;right:18px;bottom:78px;width:auto;translate:none;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;font-size:15px;line-height:1.3}
  html body .campsite p.bye a{margin:0;padding:6px 0;min-height:0;display:inline-block}
 }
 @media(max-width:760px){html body .campsite .hint{top:92px}}
+/* round 18: shorter camp on phones */
+@media(max-width:760px){html body .campsite{height:calc(100svh - 110px);min-height:500px}}
+/* round 18: camp actions look the same on desktop */
+@media(min-width:761px){
+ html body #campsite .campbtns{align-items:center;gap:10px}
+ html body #campsite .campbtns button,html body #campsite .campbtns .clock{box-sizing:border-box;height:42px;min-height:42px;padding:0 18px;font-size:14px;line-height:1;display:inline-flex;align-items:center;justify-content:center}
+ html body #campsite .campbtns button{min-width:124px}
+}
+
+/* round 19: more air between the camp buttons and the closing line on desktop */
+@media(min-width:761px){html body #campsite .campbtns{translate:-50% -30px}}

@@ -944,7 +944,7 @@ const fireLight=new THREE.PointLight('#ff8a2a',6,9,1.6);fireLight.position.y=.8;
  campC.addEventListener('pointercancel',()=>drag=null);
  let camX=0,lowered=null;const peaks=scene.children.filter(o=>o.userData.peak);
  return(t,dt,aspect)=>{clock=t;if(hv-+hour.value>20)hv=+hour.value;hv+=(+hour.value-hv)*(still?1:Math.min(1,dt*3));sky(Math.round(hv*100)/100);if(lowered!==(aspect<.8)){lowered=aspect<.8;const k=lowered?.62:1;peaks.forEach(o=>{o.scale.y=k;o.position.y=o.userData.peak*k/2-.4})}
-  const dist=Math.max(10.5,14.8/Math.max(.5,aspect));camX+=((still?0:look*(aspect<.8?3.6:1.4))-camX)*.05;camera.position.set(camX,2.5+(dist-10.5)*.12,dist);camera.lookAt(0,aspect<.8?.35:1.22,0);camera.updateMatrixWorld();scene.fog.near=dist+12;scene.fog.far=dist+52;
+  const dist=Math.max(10.5,14.8/Math.max(.5,aspect));camX+=((still?0:look*(aspect<.8?3.6:1.4))-camX)*.05;camera.position.set(camX,2.5+(dist-10.5)*.12,dist);camera.lookAt(0,aspect<.8?.05:1.22,0);camera.updateMatrixWorld();scene.fog.near=dist+12;scene.fog.far=dist+52;
   /* how big the fire wants to be: small by day, fuller in the evening, nearly out in rain */
   const hh=hv,base=hh<17?.42:hh<20?.42+(hh-17)/3*.58:hh<27?1:Math.max(.42,1-(hh-27)*.29);
   boost=Math.max(0,boost-dt*(season==1?.55:.2));
