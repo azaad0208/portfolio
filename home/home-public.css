@@ -1,0 +1,8 @@
+/* the public page: no concept controls, and a calm "coming soon" for the off-the-clock photos */
+html body .bar #pals,html body .bar .fonts{display:none}
+.soon{margin:22px 0 0;max-width:760px}
+.soon .frames{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.soon .frames span{display:grid;place-items:center;aspect-ratio:4/5;border:1.5px dashed currentColor;border-radius:6px;opacity:.55}
+.soon .frames em{font-style:normal;font-size:14px;letter-spacing:.02em}
+.soon .soon-text{margin:18px 0 0;font-size:18px;line-height:1.5}
+@media(max-width:760px){.soon .frames{gap:10px}.soon .frames em{font-size:12px}}

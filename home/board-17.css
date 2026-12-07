@@ -1,0 +1,70 @@
+/* Board 17: smaller headings on the yellow notebook paper, one slim bar on phones, bigger tap areas */
+
+/* headings: the same yellow paper as "From my notebook", still pinned */
+html body :is(#work,#skills) .notehead>.npaper{padding:32px 30px 12px;background:#fff1a8;box-shadow:0 14px 24px -16px #16223a80}
+html[data-world="trail"] body :is(#work,#skills) .notehead h2,html[data-world="trail"] body #skills .signpin .notehead h2{font-size:clamp(23px,2.3vw,30px);line-height:1.25}
+
+/* easier to tap */
+html body .postcard a{display:inline-flex;align-items:center;min-height:40px}
+html body #campsite .campbtns button,html body #stack button{min-height:44px}
+html body #campsite a[href="#top"],html body .way .sticky a{display:inline-flex;align-items:center;min-height:44px}
+
+@media(max-width:760px){
+ html[data-world="trail"] body :is(#work,#skills) .notehead h2,html[data-world="trail"] body #skills .signpin .notehead h2{font-size:21px}
+ html body :is(#work,#skills) .notehead>.npaper{padding:32px 18px 12px}
+
+ /* one bar */
+ html body .dock2{left:8px;right:8px;width:auto;max-width:none;translate:none;transform:none;display:flex;flex-wrap:nowrap;align-items:center;gap:4px;padding:4px;overflow:visible}
+ html body .dock2 .docklinks{flex:1;min-width:0;display:flex;overflow-x:auto;scrollbar-width:none;position:relative;border-radius:99px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 18px),#0000);mask-image:linear-gradient(90deg,#000 calc(100% - 18px),#0000)}
+ html body .dock2 .docklinks::-webkit-scrollbar{display:none}
+ html body .dock2 .docklinks a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 12px}
+ html body .dock2 .docklinks a.game-only{display:none}
+ html[data-world="game"] body .dock2 .docklinks a.game-only{display:inline-flex}
+ html[data-world="game"] body .dock2 .docklinks a.trail-only{display:none}
+ html body .dock2 .dockctl{position:static!important;inset:auto!important;height:auto!important;flex:none;display:flex;align-items:center;gap:4px;padding:0 0 0 6px;background:none;border:0;border-left:1px solid #14185a30;border-radius:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+ html body .dock2 .dockctl .daynight{width:52px}
+ html body .dock2 .dockctl .soundkey{width:44px;height:44px}
+}
+.dock2 .dockctl .daynight:after{content:"";position:absolute;inset:-7px -2px}
+
+/* ===== round 14: home page on a phone and the bottom bar ===== */
+/* headline: two lines */
+@media(max-width:760px){html body #headline{font-size:clamp(24px,calc((100vw - 44px)/8.9),40px);line-height:1.14;white-space:nowrap}}
+/* bottom bar: a pill that glides */
+html body .dock2 .docklinks{position:relative;display:flex;gap:2px}
+html body .dock2 .docklinks a{position:relative;z-index:1}
+html body .dock2 .docklinks .dockpill{position:absolute;z-index:0;left:0;top:0;width:0;height:0;border-radius:99px;background:var(--accent);pointer-events:none;opacity:0;transition:left var(--tl,.5s),width var(--tw,.5s),top .3s,height .3s,opacity .2s;transition-timing-function:cubic-bezier(.3,.9,.3,1)}
+html body .dock2 .docklinks.hasPill a[aria-current]{background:transparent!important}
+@media(prefers-reduced-motion:reduce){html body .dock2 .docklinks .dockpill{transition:none}}
+/* wooden crates */
+.crates{display:grid;grid-template-columns:1fr 1fr;gap:10px 8px;margin-top:10px}
+.crate{display:block;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .18s}
+.crate:active{transform:scale(.96)}
+.crate img{display:block;width:100%;height:auto;filter:drop-shadow(0 8px 7px rgba(20,24,90,.18));pointer-events:none}
+.crate:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:12px}
+/* notebook slip */
+dialog.slip{border:0;padding:0;background:none;width:min(92vw,420px);max-height:84vh;overflow:visible;color:#14185a}
+dialog.slip::backdrop{background:rgba(20,24,90,.38);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+dialog.slip[open]{animation:slipIn .45s cubic-bezier(.3,1.2,.4,1)}
+@keyframes slipIn{from{opacity:0;transform:translateY(34px) rotate(-3deg) scale(.96)}to{opacity:1;transform:none}}
+.slipbody{position:relative;max-height:84vh;overflow:auto;padding:36px 22px 24px 46px;background:linear-gradient(90deg,transparent 33px,#e9857c 33px 34px,transparent 34px),repeating-linear-gradient(180deg,#fffbe8 0 27px,#d8e3f4 27px 28px);box-shadow:0 1px 2px rgba(20,24,90,.06),0 14px 30px -10px rgba(20,24,90,.28);border-radius:3px}
+dialog.slip:before{content:"";position:absolute;z-index:2;top:-12px;left:50%;width:96px;height:26px;margin-left:-48px;rotate:-2deg;background:repeating-linear-gradient(90deg,#fff0 0 5px,#ffffff24 5px 6px),linear-gradient(#ead9a8d9,#e0cb92d1)}
+.slipbody h3{margin:0 40px 8px 0;font:600 22px/1.25 "Shantell Sans",cursive}
+.slipbody h4{margin:16px 0 4px;font:600 16px "Shantell Sans",cursive;color:#2b3bd6}
+.slipbody p{margin:0 0 8px;font-size:15.5px;line-height:28px}
+.slipbody ul{margin:4px 0 0;padding-left:18px}.slipbody li{font-size:15px;line-height:28px}
+.slipa{display:inline-block;margin-top:12px;font-weight:700;color:#2b3bd6}
+.slipx{position:absolute;z-index:3;top:6px;right:6px;width:44px;height:44px;border:0;background:none;color:#14185a;cursor:pointer}
+.slipx svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+/* book reader bar: plain icons */
+html body .readbar{gap:6px}
+html body .readbar button{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:44px;min-width:44px;padding:0 6px;border:0;border-radius:8px;background:none;box-shadow:none;color:#14185a;font:600 14px var(--body)}
+html body .readbar button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+html body .readbar .oclose svg{width:16px;height:16px}
+html body .readbar span{background:none;padding:0 4px;font:500 13px var(--body);color:#454a7c}
+html body .readbar .oclose{margin-left:6px;border-left:1px solid #14185a26;border-radius:0;padding-left:12px}
+/* open book on desktop: a soft bend instead of a dark band */
+html body .tome .spread{background:var(--c)!important}
+html body .tome .spread>.pg.lft,html body .tome .opener>.inside>.pg{background:linear-gradient(90deg,#fffdf4 88%,#f4eedc 95%,#e2dac4)!important;box-shadow:none!important}
+html body .tome .spread>.pg.rgt,html body .tome .spread.shut>.pg.rgt{background:linear-gradient(270deg,#fffdf4 88%,#f4eedc 95%,#e2dac4)!important;box-shadow:none!important}
+dialog.slip{position:fixed;inset:0;margin:auto;height:fit-content}

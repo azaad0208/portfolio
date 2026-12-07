@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /case-source/
 
 Sitemap: https://abhishekbhowmick.netlify.app/sitemap.xml

@@ -1,0 +1,105 @@
+/* Board 5 */
+html[data-world="trail"][data-pal="0"]{--bg:#edf4f5;--panel:#fbfeff;--ink:#0e2f3a;--soft:#49656d;--line:#c6dade;--accent:#0b6b7a;--on:#fff;--mark:#ffc2a8;--note:#a8432b}
+html[data-world="trail"][data-pal="1"]{--bg:#f2f6e6;--panel:#fdfef8;--ink:#23300f;--soft:#59663f;--line:#d3dcb8;--accent:#4c6b10;--on:#fff;--mark:#ffcb47;--note:#8a4f00}
+html[data-world="game"][data-pal="0"]{--bg:#0c1a21;--panel:#122730;--ink:#d9ecee;--soft:#8fb0b6;--line:#24444f;--accent:#4fd1c5;--on:#07201f;--mark:#ffb86b;--note:#f28fad}
+html[data-world="game"][data-pal="1"]{--bg:#1b1315;--panel:#281c1f;--ink:#f1e3df;--soft:#b99c98;--line:#48323a;--accent:#ff8f70;--on:#2a0f08;--mark:#ffd37a;--note:#9fd8cb}
+
+.pals button{font-size:12px}
+/* console and intro */
+.hero.deskhero{display:grid;grid-template-columns:1.35fr 1fr;gap:34px;align-items:center;height:auto;min-height:calc(100vh - 56px);padding:34px 4vw;perspective:1400px;background:radial-gradient(var(--line) 1px,#0000 1.5px) 0 0/26px 26px}
+.machine{min-width:0;transform-style:preserve-3d;animation:sway 7s ease-in-out infinite alternate}
+.machine:hover,.machine:focus-within{animation-play-state:paused}
+.machine.playing{animation:none;transform:none}
+@keyframes sway{from{transform:rotateY(3deg) rotateX(1deg) translateY(-4px)}to{transform:rotateY(10deg) rotateX(2deg) translateY(6px)}}
+.monitor{background:#bcb3a4;border-radius:22px 22px 12px 12px;padding:20px 20px 8px;box-shadow:inset -8px -10px 0 #938a7d,0 34px 60px #0008}
+.screen{background:var(--bg);border:10px solid #17151f;border-radius:14px;height:min(520px,66vh);min-height:400px;overflow:hidden}
+.hud{height:100%;display:flex;flex-direction:column;background:var(--bg);position:relative}
+.hudbar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 12px;border-bottom:2px solid var(--line);font:600 17px var(--head);color:var(--mark);min-height:42px}
+.hudbtns button{border:2px solid var(--line);padding:2px 10px;margin-left:6px;color:var(--ink);font-size:15px}
+.home{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:16px;align-items:center;padding:14px}
+#scan{width:100%;max-height:100%;object-fit:contain}
+.gamelist{display:grid;gap:10px}
+.gamelist button{text-align:left;border:2px solid var(--line);background:var(--panel);padding:12px 14px;border-left:8px solid var(--accent)}
+.gamelist b{display:block;font:700 20px var(--head)}
+.gamelist small{color:var(--soft)}
+.gamelist button:hover,.gamelist button:focus-visible{border-color:var(--mark);transform:translateX(6px)}
+.play{flex:1;min-height:0;display:flex;flex-direction:column}
+.play iframe{flex:1;min-height:0;width:100%;border:0;background:#0c0c0d}
+.kb{font-size:12px;color:var(--soft);text-align:center;padding:2px}
+.outside{padding:18px;text-align:center;overflow:auto}
+.outside img{width:min(380px,100%);display:block;margin:0 auto 12px}
+.outside p{margin-bottom:12px}
+.chin{display:flex;align-items:center;gap:10px;padding:9px 4px 3px;color:#3d382f;font:700 14px var(--head)}
+.chin small{margin-left:auto;font:500 12px var(--body)}
+.led,.player3 i{width:9px;height:9px;border-radius:50%;background:#2fe07a;box-shadow:0 0 8px #2fe07a;display:inline-block}
+.keys{height:34px;margin:10px 5% 0;background:repeating-linear-gradient(90deg,#4a4570 0 22px,#bcb3a4 22px 27px);border:6px solid #bcb3a4;border-radius:6px}
+.intro{min-width:0}
+.bench{margin-top:20px;border:2px solid var(--line);background:var(--panel)}
+.benchbar{display:flex;justify-content:space-between;padding:6px 12px;border-bottom:2px solid var(--line);font:600 15px var(--head);color:var(--soft)}
+.benchbar span+span{color:var(--mark)}
+.benchbody{height:190px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:10px 12px;font:14px/1.6 ui-monospace,Consolas,monospace}
+.benchbody p,.mlog{white-space:pre-wrap;overflow-wrap:anywhere}
+.typed:after{content:"▍";color:var(--mark)}
+
+/* discs: equal cases, always spinning, last one can finish stacking */
+.xp.cd{height:370px;overflow:hidden;top:calc(var(--bar,56px) + 8px + var(--i)*52px)}
+.pile:after{content:"";display:block;height:42vh}
+.xp.cd:last-child{margin-bottom:0}
+.xp.cd .case{grid-template-columns:1fr 210px}
+.liner{margin-top:14px;padding-left:12px;border-left:3px solid var(--c);color:var(--soft);font-size:15px}
+.player3{display:grid;justify-items:center;gap:12px;padding:0}
+.xp.cd .disc,.xp.cd:hover .disc{animation:spin 2.2s linear infinite}
+.player3 em{font-style:normal;font-size:12px;color:var(--soft);display:flex;gap:7px;align-items:center}
+
+/* weapon wheel */
+.stages{display:flex;gap:6px;margin-top:22px}
+.stages span{flex:1;max-width:190px;padding:6px;text-align:center;border-bottom:5px solid var(--line);font:600 18px var(--head);color:var(--soft)}
+.stages span.on{border-color:var(--mark);color:var(--mark)}
+.loadout{display:grid;grid-template-columns:460px minmax(0,1fr);gap:36px;margin-top:26px;align-items:center}
+.wheel{--R:176px;position:relative;width:460px;height:460px}
+.ring{position:absolute;inset:48px;border-radius:50%;border:2px dashed var(--line);background:repeating-conic-gradient(var(--panel) 0 22.5deg,#0000 22.5deg 45deg);transform:rotate(var(--turn,0deg));transition:transform .55s cubic-bezier(.3,1.4,.5,1)}
+.wheel:before{content:"▼";position:absolute;left:50%;top:-14px;translate:-50%;color:var(--mark)}
+.seat{position:absolute;left:50%;top:50%;width:86px;height:76px;margin:-38px 0 0 -43px;background:var(--panel);border:2px solid var(--line);border-radius:12px;transform:rotate(calc(var(--a) + var(--turn,0deg))) translateY(calc(-1*var(--R))) rotate(calc(-1*(var(--a) + var(--turn,0deg))));transition:transform .55s cubic-bezier(.3,1.4,.5,1),border-color .2s}
+.seat i{display:block;font-style:normal;font-size:26px;color:var(--accent);line-height:1.1}
+.seat span{display:block;font-size:11px}
+.seat[aria-pressed="true"]{border-color:var(--mark);background:var(--accent);color:var(--on);box-shadow:0 0 24px var(--accent)}
+.seat[aria-pressed="true"] i{color:var(--on)}
+.core{position:absolute;inset:130px;border-radius:50%;background:var(--bg);border:3px solid var(--accent);display:grid;place-content:center;text-align:center}
+.core i{font:normal 64px/1.1 var(--head);color:var(--mark);animation:float 2.4s ease-in-out infinite alternate}
+.core b{font:700 21px var(--head)}
+.core small{color:var(--soft)}
+@keyframes float{to{translate:0 -8px}}
+.brief{border:3px solid var(--accent);background:var(--panel);padding:24px;min-width:0}
+.brief h4{font:600 16px var(--head);color:var(--note);margin:16px 0 6px}
+.mlog{font:14px/1.7 ui-monospace,Consolas,monospace;min-height:96px;background:var(--bg);padding:10px 12px}
+.combos{display:flex;gap:8px;flex-wrap:wrap}
+.combos button{border:2px solid var(--line);padding:5px 12px}
+.combos button:hover{border-color:var(--mark)}
+.seenin{margin-top:14px;font-size:14px;color:var(--soft)}
+
+/* real photo on the profile */
+.avatar{background:linear-gradient(var(--accent),var(--panel));padding-top:14px}
+.avatar img{display:block;width:100%;mix-blend-mode:multiply}
+
+@media(max-width:1000px){
+ .hero.deskhero{grid-template-columns:1fr}.intro{order:-1}
+ .loadout{grid-template-columns:1fr;justify-items:center}.brief{width:100%}
+}
+@media(max-width:760px){
+ .hero.deskhero{padding:24px 12px}
+ .machine{animation:none}
+ .monitor{padding:8px 8px 6px}.screen{height:560px;border-width:5px}
+ .home{grid-template-columns:1fr;justify-items:center;align-content:start;overflow:auto}#scan{height:170px;width:auto}.gamelist{width:100%}
+ .benchbody{height:170px;font-size:12px}
+ .xp.cd{height:430px;top:calc(var(--bar,56px) + var(--i)*40px)}
+ .xp.cd header{height:40px}
+ .xp.cd .case{grid-template-columns:1fr;gap:8px;padding:12px}
+ .xp.cd .case h3{font-size:21px}.xp.cd .case li,.xp.cd .case p{font-size:14px}
+ .player3{position:absolute;right:10px;bottom:8px}.player3 em{display:none}.xp.cd .disc{width:60px;height:60px}.xp.cd .disc b{display:none}
+ .liner{padding-right:60px}
+ .wheel{--R:128px;width:330px;height:330px}.ring{inset:36px}.core{inset:94px}.core i{font-size:40px}.core b{font-size:15px}
+ .seat{width:66px;height:60px;margin:-30px 0 0 -33px}.seat i{font-size:20px}.seat span{font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){.machine,.xp.cd .disc,.core i{animation:none!important}}
+/* phone: the board's own toolbar should not eat the screen */
+@media(max-width:760px){.bar{position:static}.xp.cd{top:calc(8px + var(--i)*42px)}.xp.cd header{height:42px}}

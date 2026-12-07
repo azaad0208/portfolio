@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta name="robots" content="noindex">
+  <meta charset="utf-8" />
+  <title>Hive: AI design system plugin for Figma — Abhishek Bhowmick</title>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <meta content="Hive, Figma plugin, design system, design tokens, AI, product design, Abhishek Bhowmick" name="keywords" />
+  <meta
+    content="Hive is a free, open-source Figma plugin that builds, documents and audits design systems with AI. Tokens, components, tables, docs and a coverage audit, bound to your file's real variables."
+    name="description" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../img/favicon-light.svg" />
+  <link href="../img/favicon-light.svg" rel="icon" media="(prefers-color-scheme: light)" />
+  <link href="../img/favicon-dark.svg" rel="icon" media="(prefers-color-scheme: dark)" />
+  <link href="../img/favicon-light.svg" rel="icon" />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=DM+Serif+Display:ital@0;1&family=Montserrat:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet" />
+  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="../lib/animate/animate.min.css" rel="stylesheet" />
+  <link href="../css/style.css?v=tok1" rel="stylesheet" />
+  <link href="../css/theme-skins.css?v=tok1" rel="stylesheet" />
+  <link href="../css/theme-atmosphere.css?v=atm6" rel="stylesheet" />
+  <link href="../css/site-end.css?v=tok1" rel="stylesheet" />
+  <link href="../css/work-polish.css?v=polish34" rel="stylesheet" />
+  <script>
+    (function () {
+      try {
+        var theme = localStorage.getItem("portfolio-theme");
+        if (theme !== "dark" && theme !== "light") {
+          theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+
+<body class="work-layout">
+  <div class="work-read-progress" role="progressbar" aria-label="Reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+    <span></span>
+  </div>
+  <div class="navbar navbar-expand-lg bg-light navbar-light">
+    <div class="container-fluid">
+      <a href="../index.html" class="navbar-brand">
+        <img src="../img/abhishek-bhowmick-logo.svg" alt="Abhishek" />
+      </a>
+      <div class="site-tools">
+        <div class="theme-switch-wrap">
+          <button type="button" class="theme-hint" aria-label="Try the other colour theme">
+            <span class="theme-hint-text">Try me</span>
+            <svg class="theme-hint-arrow" viewBox="0 0 42 36" aria-hidden="true" focusable="false">
+              <path d="M3 30 C 7 30, 11 28, 14 22 C 18 12, 24 5, 38 8" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round"/>
+              <path d="M31 4 L38.5 8 L32.5 13" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <button type="button" class="theme-switch" role="switch" aria-checked="false" aria-label="Switch to dark mode">
+            <i data-lucide="moon" class="theme-icon theme-icon-moon" aria-hidden="true"></i>
+            <i data-lucide="sun" class="theme-icon theme-icon-sun" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+      <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-between" id="navbarCollapse">
+        <div class="navbar-nav ml-auto">
+          <a href="../index.html#home" class="nav-item nav-link">Home</a>
+          <a href="../index.html#about" class="nav-item nav-link">About</a>
+          <a href="../index.html#experience" class="nav-item nav-link">Experience</a>
+          <a href="../index.html#work" class="nav-item nav-link">Work</a>
+          <a href="../index.html#service" class="nav-item nav-link">Specialities</a>
+          <a href="../index.html#contact" class="nav-item nav-link">Contact</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main class="work-page">
+    <div class="container-fluid">
+      <div class="work-wrap">
+        <a class="work-page-back" href="../index.html#work"><i data-lucide="arrow-left" aria-hidden="true"></i> Back to Work</a>
+        <img class="work-hero-img" fetchpriority="high" decoding="async" src="../img/projects/ai/hive.webp"
+          alt="Hive, AI design system engineer. Real tokens. Real variants. Real components." />
+        <div class="work-hero-copy">
+          <h1>Hive</h1>
+          <h2>An AI design system engineer for Figma.</h2>
+          <p>Hive is a free, open-source Figma plugin that builds, documents and audits design systems with AI. Every result is tied to the real variables in your file. Six tools, your own AI key, no server in the middle.</p>
+          <p class="work-kicker">Product Design · Plugin Design · Design Systems · AI-Assisted Development · Open Source</p>
+          <div class="ai-work-chips">
+            <span class="ai-chip"><span>Figma</span></span>
+            <span class="ai-chip"><img src="../img/icons/gemini.webp" alt="" /><span>Gemini</span></span>
+            <span class="ai-chip"><img src="../img/icons/chatgpt-logo.webp" alt="" /><span>ChatGPT</span></span>
+            <span class="ai-chip"><span>Claude Code</span></span>
+          </div>
+          
+          <p class="work-quote work-quote-center">Real tokens. Real variants. Real components.</p>
+        </div>
+      </div>
+    </div>
+
+    <nav class="work-tabs" aria-label="Case study sections">
+      <div class="container-fluid">
+        <div class="work-wrap">
+          <div class="work-tabs-track">
+            <a class="active" href="#overview"><span class="work-tab-full">Overview</span><span class="work-tab-short">Overview</span></a><a href="#why"><span class="work-tab-full">Why Hive</span><span class="work-tab-short">Why Hive</span></a><a href="#how"><span class="work-tab-full">How it works</span><span class="work-tab-short">How it works</span></a><a href="#tools"><span class="work-tab-full">The six tools</span><span class="work-tab-short">Tools</span></a><a href="#principles"><span class="work-tab-full">Principles</span><span class="work-tab-short">Principles</span></a><a href="#interface"><span class="work-tab-full">Interface design</span><span class="work-tab-short">Interface</span></a><a href="#trust"><span class="work-tab-full">Privacy and cost</span><span class="work-tab-short">Privacy</span></a><a href="#try"><span class="work-tab-full">Try it</span><span class="work-tab-short">Try it</span></a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container-fluid">
+      <div class="work-wrap">
+
+        <section class="work-panel" id="overview">
+          <div class="work-section">
+            <h2>Overview</h2>
+            <div class="work-tldr"><article class="work-tldr-card"><span class="work-ico" aria-hidden="true"><i data-lucide="hourglass" aria-hidden="true"></i></span><p class="work-tldr-kicker">The problem</p><p><strong>Building a design system from scratch is slow.</strong> Primitives, then semantics, then components, each linked to the last by hand. It is repetitive, and the first thing to get half done when you are moving fast.</p></article><article class="work-tldr-card"><span class="work-ico" aria-hidden="true"><i data-lucide="scan-search" aria-hidden="true"></i></span><p class="work-tldr-kicker">The approach</p><p><strong>Treat the Figma file as the source of truth.</strong> Hive reads the real tokens, text styles and components first, down to their resolved values, then builds on top of them instead of inventing new ones.</p></article><article class="work-tldr-card"><span class="work-ico" aria-hidden="true"><i data-lucide="pen-tool" aria-hidden="true"></i></span><p class="work-tldr-kicker">My role</p><p><strong>Designer, developer, builder and first-time user.</strong> I started from a real job: I was asked to build a company&rsquo;s design system from scratch. Creating every variable by hand took most of the day, so I built a tool to do my job.</p><ul class="work-role-list"><li><strong>Designed</strong> the home screen, the six tool screens and both themes.</li><li><strong>Wrote the rules</strong> Hive follows, so every token and component stays bound to your variables.</li><li><strong>Built and tested</strong> the plugin with AI coding tools, in real Figma files.</li><li><strong>Kept it honest.</strong> Constant feedback and testing kept Hive true to how a design system is built, and why.</li></ul></article><article class="work-tldr-card"><span class="work-ico" aria-hidden="true"><i data-lucide="unlock" aria-hidden="true"></i></span><p class="work-tldr-kicker">Where it is now</p><p><strong>Open source on GitHub, under the MIT licence.</strong> Built and tested in real Figma files, with real feedback shaping the interface. Free to install, and free to run apart from your AI provider&rsquo;s token cost.</p><p class="work-tldr-support">Check out the plugin, or find it on GitHub with the download link.</p><p class="work-text-link"><a href="https://github.com/abcreativeux-a11y/Hive-Figma-Plugin" target="_blank" rel="noopener noreferrer">View on GitHub<span class="sr-only"> (opens in a new tab)</span></a></p></article></div>
+            <figure class="work-figure work-video">
+              <video class="work-vid-dark" controls preload="none" poster="../img/projects/hive/00-home-six-tools.webp" aria-label="Hive introduction video, 48 seconds">
+                <source src="../img/projects/hive/hive-intro.mp4" type="video/mp4" />
+                <a href="../img/projects/hive/hive-intro.mp4">Watch the Hive introduction (48 seconds)</a>
+              </video>
+              <video class="work-vid-light" controls preload="none" poster="../img/projects/hive/hive-intro-light-poster.webp" aria-label="Hive introduction video, 48 seconds, light theme">
+                <source src="../img/projects/hive/hive-intro-light.mp4" type="video/mp4" />
+                <a href="../img/projects/hive/hive-intro-light.mp4">Watch the Hive introduction (48 seconds)</a>
+              </video>
+              <figcaption>The 48-second introduction to Hive: six tools in one panel.</figcaption>
+            </figure>
+            <p class="work-quote">Not &ldquo;AI that designs for you&rdquo;. AI pointed at the slow, repetitive parts of design system work.</p>
+          </div>
+        </section>
+
+        <section class="work-panel" id="why">
+          <div class="work-section">
+            <h2>Why Hive exists</h2>
+            <div class="work-prose"><p class="work-section-lead work-short">Hive started with one problem: <strong>building a design system from scratch is a slow, tedious job.</strong></p><p class="work-section-lead work-short">Primitives, then semantics, then components. Every layer has to connect to the one before it, and doing that by hand takes a very long time.</p></div>
+            <ol class="work-steps" aria-label="Order of a design system"><li class="work-step work-step-start"><span class="work-step-n" aria-hidden="true">1</span><strong>Primitives</strong><span>Raw values: colours, sizes and spacing.</span></li><li class="work-step"><span class="work-step-n" aria-hidden="true">2</span><strong>Semantics</strong><span>Named roles that point to primitives.</span></li><li class="work-step work-step-end"><span class="work-step-n" aria-hidden="true">3</span><strong>Components</strong><span>Built from semantics, never from raw values.</span></li></ol>
+            <div class="work-prose"><p class="work-section-lead work-short">Everything else was added once that worked. Three more problems showed up:</p></div>
+            <div class="work-mini-grid"><div class="work-card work-mini"><span class="work-ico" aria-hidden="true"><i data-lucide="move" aria-hidden="true"></i></span><h3>Hand-built drift</h3><p>New work is placed by hand, so the file slowly stops matching its system.</p></div><div class="work-card work-mini"><span class="work-ico" aria-hidden="true"><i data-lucide="wand-sparkles" aria-hidden="true"></i></span><h3>Invented values</h3><p>Generic AI gives layers that look right but bind to nothing.</p></div><div class="work-card work-mini"><span class="work-ico" aria-hidden="true"><i data-lucide="file-clock" aria-hidden="true"></i></span><h3>Documentation that rots</h3><p>A one-time export, wrong by the next release.</p></div></div>
+            <p class="work-quote">If an AI is going to touch a design system, it has to read the real variables, components and styles already in the file, and build on top of them.</p>
+          </div>
+          <div class="work-section">
+            <h2>Hive and a generic AI builder</h2>
+            <div class="work-prose"><p class="work-section-lead work-short">Both can start from the identical prompt. They produce two different kinds of output.</p></div>
+            <div class="work-table-wrap"><table class="work-table"><thead><tr><th>Area</th><th>A generic AI builder</th><th>Hive</th></tr></thead><tbody><tr><td data-label="Area">Colour</td><td data-label="A generic AI builder">A hardcoded hex value baked into the fill</td><td data-label="Hive">Bound to a real Figma variable</td></tr><tr><td data-label="Area">Structure</td><td data-label="A generic AI builder">A frame that looks like a component</td><td data-label="Hive">A real Figma component with true variants and properties</td></tr><tr><td data-label="Area">Spacing</td><td data-label="A generic AI builder">Whatever value the model happened to choose</td><td data-label="Hive">Locked to one enforced scale, every time</td></tr><tr><td data-label="Area">Memory</td><td data-label="A generic AI builder">No awareness of what already exists in the file</td><td data-label="Hive">Reuses an existing component as an instance before building a new one</td></tr><tr><td data-label="Area">Documentation</td><td data-label="A generic AI builder">A manual export, accurate until the next change</td><td data-label="Hive">Regenerated on demand</td></tr><tr><td data-label="Area">Audit</td><td data-label="A generic AI builder">No systematic way to measure "is this healthy"</td><td data-label="Hive">A deterministic score, plus an AI-assisted pattern check</td></tr></tbody></table></div>
+            <div class="work-prose"><p class="work-section-lead work-short">It is not &ldquo;smarter&rdquo;. It is accountable to one file&rsquo;s own ground truth.</p></div>
+          </div>
+        </section>
+
+        <section class="work-panel" id="how">
+          <div class="work-section">
+            <h2>How it works</h2>
+            <div class="work-prose"><p class="work-section-lead work-short">You describe what you want in plain language. For example:</p></div>
+            <ul class="work-prompts">
+              <li>&ldquo;A bottom sheet with a drag handle&rdquo;</li>
+              <li>&ldquo;An OTP input with 6 boxes&rdquo;</li>
+              <li>&ldquo;A whole token system, in one brief&rdquo;</li>
+            </ul>
+            <div class="work-prose"><p class="work-section-lead work-short">Before generating, Hive reads your file down to the exact values. Then it builds with those, not look-alikes.</p></div>
+            <div class="work-mini-grid"><div class="work-card work-mini"><span class="work-ico" aria-hidden="true"><i data-lucide="scan-search" aria-hidden="true"></i></span><h3>Read the file first</h3><p>Tokens, text styles and components, with the exact values they resolve to.</p></div><div class="work-card work-mini"><span class="work-ico" aria-hidden="true"><i data-lucide="layers" aria-hidden="true"></i></span><h3>Build from what exists</h3><p>A new card is assembled from your existing parts, from the smallest atoms up to the full component.</p></div><div class="work-card work-mini"><span class="work-ico" aria-hidden="true"><i data-lucide="circle-check" aria-hidden="true"></i></span><h3>Check the result</h3><p>Scan a finished screen, see what drifted and why, and fix most of it in a click.</p></div></div>
+          </div>
+          <div class="work-section">
+            <h2>A plugin, not a platform</h2>
+            <div class="work-prose"><p class="work-section-lead work-short">Two pieces, split on purpose. Hive runs no server of its own.</p></div>
+            <ol class="work-steps" aria-label="How Hive is split"><li class="work-step work-step-start"><span class="work-step-n" aria-hidden="true">1</span><strong>Figma canvas</strong><span>Where nodes, variables and styles live.</span></li><li class="work-step"><span class="work-step-n" aria-hidden="true">2</span><strong>Hive plugin panel</strong><span>Where you write the brief and read the result.</span></li><li class="work-step work-step-end"><span class="work-step-n" aria-hidden="true">3</span><strong>AI provider you choose</strong><span>Your own key. The only network call Hive makes.</span></li></ol>
+            <div class="work-mini-grid"><div class="work-card work-mini"><span class="work-ico" aria-hidden="true"><i data-lucide="frame" aria-hidden="true"></i></span><h3>Canvas engine</h3><p>The only code that touches nodes, variables, components and styles.</p></div><div class="work-card work-mini"><span class="work-ico" aria-hidden="true"><i data-lucide="panel-left" aria-hidden="true"></i></span><h3>Plugin panel</h3><p>Owns every AI conversation, and hands back a plain build instruction.</p></div><div class="work-card work-mini"><span class="work-ico" aria-hidden="true"><i data-lucide="key-round" aria-hidden="true"></i></span><h3>Bring your own key</h3><p>Ten providers work interchangeably. Several have free tiers.</p></div><div class="work-card work-mini"><span class="work-ico" aria-hidden="true"><i data-lucide="terminal" aria-hidden="true"></i></span><h3>Optional local bridge</h3><p>Send prompts through Claude Code on your own computer instead.</p></div></div>
+          </div>
+        </section>
+
+        <section class="work-panel" id="tools">
+          <div class="work-section">
+            <h2>Six tools, one connected system</h2>
+            <div class="work-prose"><p class="work-section-lead work-short">Each tool turns one slow job into a prompt or a single click. Here they are in the real plugin.</p></div>
+          </div>
+
+          <div class="work-section">
+            <h2><span class="work-tool-num" aria-hidden="true">1</span> Tokens</h2>
+            <figure class="work-figure work-video work-video-md"><video class="work-loop work-vid-dark" muted loop playsinline preload="none" poster="../img/projects/hive/hive-tool-tokens-poster.webp?v=3" aria-label="Hive working inside Figma. A detailed brand brief is typed in the Tokens panel, the Production tier is chosen and Generate is clicked. Figma&#x27;s Variables window then shows the Primitives, the Semantics with Light and Dark columns, and the Components collection."><source src="../img/projects/hive/hive-tool-tokens.mp4?v=3" type="video/mp4" /></video><video class="work-loop work-vid-light" muted loop playsinline preload="none" poster="../img/projects/hive/hive-tool-tokens-light-poster.webp?v=3" aria-label="Hive working inside Figma. A detailed brand brief is typed in the Tokens panel, the Production tier is chosen and Generate is clicked. Figma&#x27;s Variables window then shows the Primitives, the Semantics with Light and Dark columns, and the Components collection."><source src="../img/projects/hive/hive-tool-tokens-light.mp4?v=3" type="video/mp4" /></video><figcaption>Type a brief, pick a tier and generate. The variables appear in your Figma file.</figcaption></figure>
+            <div class="work-prose"><p class="work-section-lead work-short">One brief builds a token system at the depth you choose.</p><ul class="work-prompts work-points"><li><strong>Simple</strong><span>Raw values only</span></li><li><strong>Standard</strong><span>Adds semantic roles, light and dark</span></li><li><strong>Production</strong><span>Adds component tokens</span></li><li><strong>Figma Pro or above</strong><span>Needed for light, dark and extra modes</span></li></ul><p class="work-section-lead work-short">A short brief is enough for Simple or Standard. For Production, write the scale, modes and components you want.</p></div>
+            <h3 class="work-rules-head">Built-in rules, learned while building</h3><ul class="work-bullets"><li><strong>No orphan tokens.</strong> Every semantic token points back to a primitive, and every component token points to a semantic one.</li><li>The same chain holds for every kind of value: colour, text, radius, gap, size and font.</li><li>Colours that need light and dark get both values. Spacing, radius and type stay flat, since they do not need a mode.</li></ul>
+            <h3 class="work-sub-head">How it works inside Figma</h3><div class="work-prose"><p class="work-section-lead work-short">All three layers are built, and they stay connected.</p><ul class="work-prompts work-points"><li><strong>159 primitives</strong><span>Raw values</span></li><li><strong>184 semantics</strong><span>Each with a light and a dark value</span></li><li><strong>24 component tokens</strong><span>Pointing at semantics</span></li><li><strong>28 table semantics</strong><span>For tables</span></li></ul></div><figure class="work-figure work-proof"><img src="../img/projects/hive/proof-tokens.webp" srcset="../img/projects/hive/proof-tokens-900.webp 900w, ../img/projects/hive/proof-tokens.webp 1700w" sizes="(max-width: 700px) 100vw, 1100px" alt="Figma&#x27;s Variables panel in a file Hive built. Three layers are shown: the Primitives collection with raw colour values, the Semantics collection with a Light and a Dark column, and the Components collection with button, badge, input and card tokens that point to semantic tokens." width="1700" height="1040" loading="lazy" decoding="async" /><figcaption>Primitives, semantics with light and dark modes, and component tokens, all built by Hive in one file.</figcaption></figure>
+          </div>
+
+          <div class="work-section">
+            <h2><span class="work-tool-num" aria-hidden="true">2</span> Components</h2>
+            <figure class="work-figure work-video work-video-md"><video class="work-loop work-vid-dark" muted loop playsinline preload="none" poster="../img/projects/hive/hive-tool-components-poster.webp?v=3" aria-label="Hive working inside Figma. A component prompt is typed and Generate is clicked. The token report appears, then the built components slide past on the canvas, with their variants, properties and light and dark modes."><source src="../img/projects/hive/hive-tool-components.mp4?v=3" type="video/mp4" /></video><video class="work-loop work-vid-light" muted loop playsinline preload="none" poster="../img/projects/hive/hive-tool-components-light-poster.webp?v=3" aria-label="Hive working inside Figma. A component prompt is typed and Generate is clicked. The token report appears, then the built components slide past on the canvas, with their variants, properties and light and dark modes."><source src="../img/projects/hive/hive-tool-components-light.mp4?v=3" type="video/mp4" /></video><figcaption>Describe a component, generate, then read the token report.</figcaption></figure>
+            <div class="work-prose"><p class="work-section-lead work-short">Describe a component in plain language and Hive builds a real Figma component set, with every value tied to a token.</p></div>
+            <h3 class="work-rules-head">Built-in rules, learned while building</h3><ul class="work-bullets"><li><strong>Your file comes first.</strong> If semantic or component tokens exist, Hive uses them. If they do not, it creates them, then applies them.</li><li><strong>Nothing is left on a raw value.</strong> Every attribute of every component is bound to a token.</li><li><strong>Mobile first and production ready</strong>, with 44 to 48 pixel touch targets unless you ask for desktop.</li><li>One spacing scale (4, 8, 12, 16, 24, 32, 40, 48, 64) for every padding, gap and radius.</li><li>Radio buttons, checkboxes and switches are built as their own shapes, not approximated with a circle.</li></ul>
+            <h3 class="work-sub-head">How it works inside Figma</h3><div class="work-prose"><p class="work-section-lead work-short">Every build ends with a token report.</p><ul class="work-prompts work-points"><li><strong>29 reused, 9 new</strong><span>Variables, none left unbound</span></li><li><strong>$2.20</strong><span>5 requests, shown after every run</span></li><li><strong>3 batches of 20</strong><span>How a 60-variant button was built</span></li></ul></div><figure class="work-figure work-proof"><img src="../img/projects/hive/proof-components.webp" srcset="../img/projects/hive/proof-components-900.webp 900w, ../img/projects/hive/proof-components.webp 1700w" sizes="(max-width: 700px) 100vw, 1100px" alt="Hive&#x27;s Components panel with longer prompts such as a Search Filter Section and a Checkout Payment Card, and the Design System Audit and Token Report for each build. One report shows 29 variables reused, 9 provisioned, 0 unbound and 72 variants built, with the cost line of 5 requests and 2 dollars 20. Status bars show a 60-variant build working through batch 2 of 3 and batch 3 of 3." width="1700" height="1120" loading="lazy" decoding="async" /><figcaption>Real prompts, the token report, the cost line, and a 60-variant build running in batches.</figcaption></figure><div class="work-prose"><p class="work-section-lead work-short">Properties become real variants and modes.</p></div><figure class="work-figure work-proof"><img src="../img/projects/hive/proof-modes.webp" srcset="../img/projects/hive/proof-modes-900.webp 900w, ../img/projects/hive/proof-modes.webp 1700w" sizes="(max-width: 700px) 100vw, 1100px" alt="Components Hive built, shown in Figma. A Text Input Field with Default, Focused, Error and Disabled states and a Mode menu with Light and Dark. A Button component with a Hierarchy menu of Primary, Secondary and Tertiary, and a State menu of Default, Pressed, Active, Disabled and Loading." width="1700" height="1180" loading="lazy" decoding="async" /><figcaption>Variants and modes are real component properties, switched from Figma&rsquo;s own panel.</figcaption></figure><div class="work-prose"><p class="work-section-lead work-short">Every property is bound to a token, even the text styles.</p></div><figure class="work-figure work-proof"><img src="../img/projects/hive/proof-bound.webp" srcset="../img/projects/hive/proof-bound-900.webp 900w, ../img/projects/hive/proof-bound.webp 1700w" sizes="(max-width: 700px) 100vw, 1100px" alt="Figma&#x27;s design panel on a notification banner built by Hive, showing gap, padding, corner radius, fill and stroke all bound to variables. Beside it, the Caption text style with its font family, size and fill bound to variables, and the Edit text style panel for Heading 1 linked to font family and size variables." width="1700" height="700" loading="lazy" decoding="async" /><figcaption>Gap, padding, radius, fill, stroke and text are all bound to tokens. Even the text styles are linked to variables.</figcaption></figure><div class="work-prose"><p class="work-section-lead work-short">All of it lives in one file.</p></div><figure class="work-figure work-proof"><img src="../img/projects/hive/proof-file.webp" srcset="../img/projects/hive/proof-file-900.webp 900w, ../img/projects/hive/proof-file.webp 1700w" sizes="(max-width: 700px) 100vw, 1100px" alt="A Figma canvas full of components built by Hive, including buttons, inputs, switches, checkboxes, list rows, product cards, banners, navigation bars and bottom sheets. A Component Button set with 60 variants is selected along the bottom." width="1700" height="1060" loading="lazy" decoding="async" /><figcaption>Buttons, inputs, cards, banners, navigation and sheets built by Hive, each with its own variants.</figcaption></figure>
+          </div>
+
+          <div class="work-section">
+            <h2><span class="work-tool-num" aria-hidden="true">3</span> Table Builder</h2>
+            <figure class="work-figure work-video work-video-md"><video class="work-loop work-vid-dark" muted loop playsinline preload="none" poster="../img/projects/hive/hive-tool-table-poster.webp?v=3" aria-label="Hive working inside Figma. Column titles are typed, a column is dragged to a new position, a dark surface is chosen, and the finished tables on a light and a dark surface slide past on the canvas."><source src="../img/projects/hive/hive-tool-table.mp4?v=3" type="video/mp4" /></video><video class="work-loop work-vid-light" muted loop playsinline preload="none" poster="../img/projects/hive/hive-tool-table-light-poster.webp?v=3" aria-label="Hive working inside Figma. Column titles are typed, a column is dragged to a new position, a dark surface is chosen, and the finished tables on a light and a dark surface slide past on the canvas."><source src="../img/projects/hive/hive-tool-table-light.mp4?v=3" type="video/mp4" /></video><figcaption>Rename columns, drag to reorder, pick a surface and create.</figcaption></figure>
+            <div class="work-prose"><p class="work-section-lead work-short">Up to 20 rows and 8 columns, built on the same tokens. Each column is one of seven types:</p></div><ul class="work-prompts work-points"><li><strong>Checkbox</strong></li><li><strong>User stack</strong></li><li><strong>Status badge</strong></li><li><strong>Amount stack</strong></li><li><strong>Input field</strong></li><li><strong>Action button</strong></li><li><strong>Standard text</strong></li></ul>
+            <h3 class="work-rules-head">Built-in rules, learned while building</h3><ul class="work-bullets"><li>Drag columns to reorder them.</li><li>Pick a light or dark surface, which follows your tokens.</li><li>Row and column inputs clamp to valid ranges (up to 20 rows and 8 columns), so you cannot type a layout that breaks.</li></ul>
+            <h3 class="work-sub-head">How it works inside Figma</h3><div class="work-prose"><p class="work-section-lead work-short">The same table works on a light and a dark surface.</p></div><figure class="work-figure work-proof"><img src="../img/projects/hive/proof-tables.webp" srcset="../img/projects/hive/proof-tables-900.webp 900w, ../img/projects/hive/proof-tables.webp 1700w" sizes="(max-width: 700px) 100vw, 1100px" alt="A data table built by Hive in Figma, shown twice, once on a light surface and once on a dark surface. Columns show a checkbox, a customer with a phone number, a status badge, an amount, an input field, two text columns and an action button." width="1700" height="900" loading="lazy" decoding="async" /><figcaption>A data table built on the same tokens, on a light and on a dark surface.</figcaption></figure>
+          </div>
+
+          <div class="work-section">
+            <h2><span class="work-tool-num" aria-hidden="true">4</span> Docs</h2>
+            <div class="work-prose"><p class="work-section-lead work-short">Two tools in one panel: system documentation, and a spec sheet for one component.</p></div><h3 class="work-sub-head">Docs &rsaquo; System documentation</h3><figure class="work-figure work-video work-video-md"><video class="work-loop work-vid-dark" muted loop playsinline preload="none" poster="../img/projects/hive/hive-tool-docs-poster.webp?v=3" aria-label="Hive working inside Figma. Sections and collections are ticked, Generate Documentation is clicked, and the style guide scrolls past on the canvas: variable tables, colour ramps, typography scale and contrast audit."><source src="../img/projects/hive/hive-tool-docs.mp4?v=3" type="video/mp4" /></video><video class="work-loop work-vid-light" muted loop playsinline preload="none" poster="../img/projects/hive/hive-tool-docs-light-poster.webp?v=3" aria-label="Hive working inside Figma. Sections and collections are ticked, Generate Documentation is clicked, and the style guide scrolls past on the canvas: variable tables, colour ramps, typography scale and contrast audit."><source src="../img/projects/hive/hive-tool-docs-light.mp4?v=3" type="video/mp4" /></video><figcaption>Choose sections and collections, then generate. Live tips show progress.</figcaption></figure><div class="work-prose"><p class="work-section-lead work-short">Stamps your tokens, ramps and styles onto the canvas as a style guide. Pick what to include:</p><ul class="work-prompts work-points"><li><strong>Variable tables</strong><span>Every token, value and scope</span></li><li><strong>Colour ramps</strong><span>Each scale as swatches</span></li><li><strong>Typography scale</strong><span>Live samples and linked variables</span></li><li><strong>Paint and effect styles</strong><span>Every style in the file</span></li><li><strong>Contrast pairs</strong><span>WCAG 2.1, in every mode</span></li><li><strong>Contrast audit</strong><span>Colours really used on the page</span></li></ul><h4 class="work-sub-head2">How it works inside Figma</h4><div class="work-prose"><p class="work-section-lead work-short">Real documentation, stamped onto a real canvas.</p></div><figure class="work-figure work-proof"><img src="../img/projects/hive/proof-docs.webp" srcset="../img/projects/hive/proof-docs-900.webp 900w, ../img/projects/hive/proof-docs.webp 1700w" sizes="(max-width: 700px) 100vw, 1100px" alt="A collage of real Figma screens. Figma&#x27;s Variables panel with 64 primitives and 106 semantics, next to the documentation Hive stamped for the same file: the variable tables with alias chains, the semantics table, the colour ramps, the typography scale and the contrast audit." width="1700" height="1300" loading="lazy" decoding="async" /><figcaption>The variables in the file, and the documentation Hive stamps for them.</figcaption></figure><h3 class="work-sub-head">Docs &rsaquo; Component spec sheet</h3><figure class="work-figure work-video work-video-md"><video class="work-loop work-vid-dark" muted loop playsinline preload="none" poster="../img/projects/hive/hive-tool-spec-poster.webp" aria-label="Hive on a Figma canvas. A card component is selected, Generate Spec for Selection is clicked in the Docs panel, and a spec sheet appears beside the card. The sheet then scrolls through spacing, anatomy and properties."><source src="../img/projects/hive/hive-tool-spec.mp4" type="video/mp4" /></video><video class="work-loop work-vid-light" muted loop playsinline preload="none" poster="../img/projects/hive/hive-tool-spec-light-poster.webp?v=3" aria-label="Hive on a Figma canvas. A card component is selected, Generate Spec for Selection is clicked in the Docs panel, and a spec sheet appears beside the card. The sheet then scrolls through spacing, anatomy and properties."><source src="../img/projects/hive/hive-tool-spec-light.mp4?v=3" type="video/mp4" /></video><figcaption>Select a component, generate, and the spec sheet appears beside it.</figcaption></figure><div class="work-prose"><p class="work-section-lead work-short">Select a component and Hive builds a redline-style spec sheet beside it, with every value shown as its token.</p><ul class="work-prompts work-points"><li><strong>Spacing</strong><span>Redlines for padding and gaps</span></li><li><strong>Anatomy</strong><span>Numbered text parts and their styles</span></li><li><strong>Properties</strong><span>A token chain for every value</span></li><li><strong>WCAG 2.1 contrast</strong><span>AAA, AA or fail for each text pair</span></li></ul><h4 class="work-sub-head2">How it works inside Figma</h4><div class="work-prose"><p class="work-section-lead work-short">A spec sheet for a news card. Every value is measured.</p></div><figure class="work-figure work-proof"><img src="../img/projects/hive/proof-spec.webp" srcset="../img/projects/hive/proof-spec-900.webp 900w, ../img/projects/hive/proof-spec.webp 1700w" sizes="(max-width: 700px) 100vw, 1100px" alt="A collage of real Figma screens for one card component: the card beside its spec sheet, then the spacing redlines for a nested container with its properties, and the numbered anatomy of each text part with its font, style, size and line height." width="1700" height="1180" loading="lazy" decoding="async" /><figcaption>A card, its spec sheet, the spacing redlines and the numbered anatomy.</figcaption></figure>
+            <h3 class="work-rules-head">Built-in rules, learned while building</h3><ul class="work-bullets"><li>You pick the sections for each run, so regenerating after a change stays cheap and the docs stay current.</li><li>Huge files can take 30 to 60 seconds. The panel shows live tips instead of a stuck progress bar.</li></ul>
+            
+          </div>
+
+          <div class="work-section">
+            <h2><span class="work-tool-num" aria-hidden="true">5</span> Audit</h2>
+            <figure class="work-figure work-video work-video-md"><video class="work-loop work-vid-dark" muted loop playsinline preload="none" poster="../img/projects/hive/hive-tool-audit-poster.webp" aria-label="Hive working inside Figma. A screen is selected on the canvas, the audit runs, Fix is clicked on issues, the report scrolls down, and the audit scorecards are placed on the canvas and scrolled through."><source src="../img/projects/hive/hive-tool-audit.mp4" type="video/mp4" /></video><video class="work-loop work-vid-light" muted loop playsinline preload="none" poster="../img/projects/hive/hive-tool-audit-light-poster.webp?v=3" aria-label="Hive working inside Figma. A screen is selected on the canvas, the audit runs, Fix is clicked on issues, the report scrolls down, and the audit scorecards are placed on the canvas and scrolled through."><source src="../img/projects/hive/hive-tool-audit-light.mp4?v=3" type="video/mp4" /></video><figcaption>Select a screen, run the audit, fix issues and read the report.</figcaption></figure>
+            <div class="work-prose"><p class="work-section-lead work-short">Select a screen and Hive scores how much of it uses real components. Four measures are counted from the file, with no AI:</p><ul class="work-prompts work-points"><li><strong>Component coverage</strong><span>Real components, not loose layers</span></li><li><strong>Unlinked colours</strong><span>Fills not bound to variables</span></li><li><strong>Detached text</strong><span>Text without a style</span></li><li><strong>Missing auto layout</strong><span>Frames placed by hand</span></li><li><strong>AI vision pass</strong><span>Flags what a count cannot see</span></li></ul><h3 class="work-rules-head">Built-in rules, learned while building</h3><ul class="work-bullets"><li>The grade starts at 100 and loses points for each issue. A is 90 and up, and F is below 40.</li><li>One-click fixes bind a colour to its nearest variable, add auto layout, attach a matching text style, or swap in a real component.</li><li>The result is stamped as a scorecard on the canvas next to the screen, so it travels with the file.</li></ul>
+            <h3 class="work-sub-head">How it works inside Figma</h3><div class="work-prose"><p class="work-section-lead work-short">Four real scorecards, from F to B, each with a suggested fix for every issue.</p></div><figure class="work-figure work-proof"><img src="../img/projects/hive/proof-audit.webp" srcset="../img/projects/hive/proof-audit-900.webp 900w, ../img/projects/hive/proof-audit.webp 1700w" sizes="(max-width: 700px) 100vw, 1100px" alt="Four audit scorecards Hive stamped onto a Figma canvas, in a collage: grade F at 10 percent, grade D at 41 percent, grade C at 68 percent and grade B at 75 percent. Each lists component coverage, deterministic errors and AI visual warnings with a suggested fix." width="1700" height="980" loading="lazy" decoding="async" /><figcaption>Four scorecards, from F to B, each with errors and a suggested fix.</figcaption></figure>
+          </div>
+
+          <div class="work-section">
+            <h2><span class="work-tool-num" aria-hidden="true">6</span> Publisher</h2>
+            <figure class="work-figure work-video work-video-md"><video class="work-loop work-vid-dark" muted loop playsinline preload="none" poster="../img/projects/hive/hive-tool-publisher-poster.webp" aria-label="The Publisher panel in use. A format is chosen, Scan is clicked, a CSS export appears, the format and scope are changed, and the code is copied."><source src="../img/projects/hive/hive-tool-publisher.mp4" type="video/mp4" /></video><video class="work-loop work-vid-light" muted loop playsinline preload="none" poster="../img/projects/hive/hive-tool-publisher-light-poster.webp" aria-label="The Publisher panel in use. A format is chosen, Scan is clicked, a CSS export appears, the format and scope are changed, and the code is copied."><source src="../img/projects/hive/hive-tool-publisher-light.mp4" type="video/mp4" /></video><figcaption>Choose a format, scan, change the scope and copy the code.</figcaption></figure>
+            <div class="work-prose"><p class="work-section-lead work-short">Reads the file&rsquo;s live variables and exports them for code. Pick a format:</p><ul class="work-prompts work-points"><li><strong>Style Dictionary JSON</strong></li><li><strong>W3C Design Tokens (DTCG)</strong></li><li><strong>CSS variables</strong></li><li><strong>SCSS variables</strong></li></ul><p class="work-section-lead work-short">Export one collection or everything, then copy or download. Design and code read the same values.</p><h3 class="work-rules-head">Built-in rules, learned while building</h3><ul class="work-bullets"><li>It reads the file&rsquo;s live variables every time you scan, never a saved copy, so an export always matches the file.</li><li>Copy and Download stay disabled until a scan has run, so you can never export nothing.</li></ul>
+            
+          </div>
+
+          <div class="work-section">
+            <h2>Settings</h2>
+            <div class="work-prose"><p class="work-section-lead work-short">Hive needs an AI provider, so this came first: making an API key work inside Figma, and testing it, before any tool.</p></div>
+            <figure class="work-figure work-video work-video-md"><video class="work-loop work-vid-dark" muted loop playsinline preload="none" poster="../img/projects/hive/hive-tool-settings-poster.webp" aria-label="The Settings panel in use. A provider is chosen, an API key is typed, Test Connection verifies the key, and Save Settings saves it."><source src="../img/projects/hive/hive-tool-settings.mp4" type="video/mp4" /></video><video class="work-loop work-vid-light" muted loop playsinline preload="none" poster="../img/projects/hive/hive-tool-settings-light-poster.webp" aria-label="The Settings panel in use. A provider is chosen, an API key is typed, Test Connection verifies the key, and Save Settings saves it."><source src="../img/projects/hive/hive-tool-settings-light.mp4" type="video/mp4" /></video><figcaption>Choose a provider, paste a key, test it and save.</figcaption></figure>
+            <div class="work-mini-grid"><div class="work-card work-mini"><span class="work-ico" aria-hidden="true"><i data-lucide="plug" aria-hidden="true"></i></span><h3>Pick a provider</h3><p>Gemini, Claude, Groq, OpenRouter and more, each with its own key and model.</p></div><div class="work-card work-mini"><span class="work-ico" aria-hidden="true"><i data-lucide="circle-check" aria-hidden="true"></i></span><h3>Test, then save</h3><p>Test Connection checks the key first, and unsaved changes are flagged.</p></div><div class="work-card work-mini"><span class="work-ico" aria-hidden="true"><i data-lucide="sun-moon" aria-hidden="true"></i></span><h3>Light or dark</h3><p>One switch changes the whole panel.</p></div></div>
+          </div>
+        </section>
+
+        <section class="work-panel" id="principles">
+          <div class="work-section">
+            <h2>Principles Hive will not trade away</h2>
+            <div class="work-prose"><p class="work-section-lead work-short">Six rules that hold, whatever the prompt says.</p></div>
+            <div class="work-mini-grid"><div class="work-card work-mini"><span class="work-ico" aria-hidden="true"><i data-lucide="ban" aria-hidden="true"></i></span><h3>Nothing invented</h3><p>Every visual property resolves to a token.</p></div><div class="work-card work-mini"><span class="work-ico" aria-hidden="true"><i data-lucide="copy" aria-hidden="true"></i></span><h3>Reuse before rebuild</h3><p>An existing component becomes an instance.</p></div><div class="work-card work-mini"><span class="work-ico" aria-hidden="true"><i data-lucide="ruler" aria-hidden="true"></i></span><h3>One scale, everywhere</h3><p>Spacing and radius come from the same nine values.</p></div><div class="work-card work-mini"><span class="work-ico" aria-hidden="true"><i data-lucide="scale" aria-hidden="true"></i></span><h3>Math decides, AI adds texture</h3><p>The score is plain code. AI only adds patterns.</p></div><div class="work-card work-mini"><span class="work-ico" aria-hidden="true"><i data-lucide="smartphone" aria-hidden="true"></i></span><h3>Mobile first</h3><p>Phone touch targets. &ldquo;Desktop&rdquo; is the opt-out.</p></div><div class="work-card work-mini"><span class="work-ico" aria-hidden="true"><i data-lucide="receipt" aria-hidden="true"></i></span><h3>Say the real cost</h3><p>Every result shows requests, tokens and estimated price.</p></div></div>
+          </div>
+        </section>
+
+        <section class="work-panel" id="interface">
+          <div class="work-section">
+            <h2>How the interface changed</h2>
+            <div class="work-prose"><p class="work-section-lead work-short">Looking good was never first. Every flow had to work end to end. Then the interface became the next problem.</p></div>
+
+            <h3>From tabs to a home screen</h3>
+            <figure class="work-figure work-video work-video-md"><video class="work-loop work-vid-dark" muted loop playsinline preload="none" poster="../img/projects/hive/hive-home-poster.webp" aria-label="The old Hive panel with six tabs cycles through its tools. Then a home screen takes over, and a card for each of the six tools drops in. Opening Tokens shows a screen of its own, and the back arrow returns to the home screen."><source src="../img/projects/hive/hive-home.mp4" type="video/mp4" /></video><video class="work-loop work-vid-light" muted loop playsinline preload="none" poster="../img/projects/hive/hive-home-light-poster.webp" aria-label="The old Hive panel with six tabs cycles through its tools. Then a home screen takes over, and a card for each of the six tools drops in. Opening Tokens shows a screen of its own, and the back arrow returns to the home screen."><source src="../img/projects/hive/hive-home-light.mp4" type="video/mp4" /></video><figcaption>The old tab row, then the home screen with a card for each tool.</figcaption></figure>
+            <div class="work-prose"><p class="work-section-lead work-short">Every feature had its own tab, and the row was full. So I replaced it with a home screen.</p></div>
+            <div class="work-mini-grid"><div class="work-card work-mini"><span class="work-ico" aria-hidden="true"><i data-lucide="layout-grid" aria-hidden="true"></i></span><h3>A card for each tool</h3><p>Icon, name and one line, so you know it before you open it.</p></div><div class="work-card work-mini"><span class="work-ico" aria-hidden="true"><i data-lucide="arrow-left" aria-hidden="true"></i></span><h3>A screen of its own</h3><p>Back arrow, title and tagline. Esc takes you home.</p></div><div class="work-card work-mini"><span class="work-ico" aria-hidden="true"><i data-lucide="plus" aria-hidden="true"></i></span><h3>Room to grow</h3><p>A new tool adds a card, not another tab.</p></div></div>
+
+            <h3>A panel that steps aside</h3>
+            <figure class="work-figure work-video work-video-md"><video class="work-loop work-vid-dark" muted loop playsinline preload="none" poster="../img/projects/hive/hive-minimize-poster.webp?v=2" aria-label="The Hive panel shrinks to a small round H badge, the badge pulses while a job runs, then the panel is restored."><source src="../img/projects/hive/hive-minimize.mp4?v=2" type="video/mp4" /></video><video class="work-loop work-vid-light" muted loop playsinline preload="none" poster="../img/projects/hive/hive-minimize-light-poster.webp?v=2" aria-label="The Hive panel shrinks to a small round H badge, the badge pulses while a job runs, then the panel is restored."><source src="../img/projects/hive/hive-minimize-light.mp4?v=2" type="video/mp4" /></video><figcaption>The panel shrinks, the badge pulses while a job runs, and a click restores it.</figcaption></figure>
+            <div class="work-prose"><p class="work-section-lead work-short">The panel takes real space. Sometimes you need to see your own canvas. This came from using the plugin in a real file.</p></div>
+            <div class="work-mini-grid"><div class="work-card work-mini"><span class="work-ico" aria-hidden="true"><i data-lucide="minimize-2" aria-hidden="true"></i></span><h3>A small round badge</h3><p>The panel shrinks to an H and keeps working.</p></div><div class="work-card work-mini"><span class="work-ico" aria-hidden="true"><i data-lucide="loader" aria-hidden="true"></i></span><h3>A ring that pulses</h3><p>A soft ring shows a job is still running.</p></div><div class="work-card work-mini"><span class="work-ico" aria-hidden="true"><i data-lucide="mouse-pointer-click" aria-hidden="true"></i></span><h3>One click back</h3><p>The panel returns exactly as you left it.</p></div></div>
+
+            <h3>A calmer visual language</h3>
+            <figure class="work-figure work-video work-video-md"><video class="work-loop work-vid-dark" muted loop playsinline preload="none" poster="../img/projects/hive/hive-theme-poster.webp" aria-label="The old charcoal and amber Hive panel next to the new slate and indigo one, both on the Docs tool. In the new panel, Settings opens, the theme is switched to light, and the Docs tool shows in light. Then it switches back to dark."><source src="../img/projects/hive/hive-theme.mp4" type="video/mp4" /></video><video class="work-loop work-vid-light" muted loop playsinline preload="none" poster="../img/projects/hive/hive-theme-light-poster.webp" aria-label="The old charcoal and amber Hive panel next to the new slate and indigo one, both on the Docs tool. In the new panel, Settings opens, the theme is switched to light, and the Docs tool shows in light. Then it switches back to dark."><source src="../img/projects/hive/hive-theme-light.mp4" type="video/mp4" /></video><figcaption>The old and new look side by side, then the theme switch in Settings.</figcaption></figure>
+            <div class="work-prose"><p class="work-section-lead work-short">The first look was dense charcoal with amber. Real feedback moved it to calm deep slate with indigo. An earlier cyan read too loud.</p></div>
+            <div class="work-mini-grid"><div class="work-card work-mini"><span class="work-ico" aria-hidden="true"><i data-lucide="moon" aria-hidden="true"></i></span><h3>Dark and light</h3><p>Dark by default. Switch in Settings.</p></div><div class="work-card work-mini"><span class="work-ico" aria-hidden="true"><i data-lucide="type" aria-hidden="true"></i></span><h3>Manrope and Inter</h3><p>Headings and body text, with roomier spacing.</p></div></div>
+
+            <h3>Usability in the details</h3>
+            <figure class="work-figure work-video work-video-md"><video class="work-loop work-vid-dark" muted loop playsinline preload="none" poster="../img/projects/hive/hive-usability-poster.webp" aria-label="One Hive panel at a time: a Generate button that reads Generating and switches off, a Generate button that stays muted until a prompt is typed, and a status line that keeps changing during a long job."><source src="../img/projects/hive/hive-usability.mp4" type="video/mp4" /></video><video class="work-loop work-vid-light" muted loop playsinline preload="none" poster="../img/projects/hive/hive-usability-light-poster.webp" aria-label="One Hive panel at a time: a Generate button that reads Generating and switches off, a Generate button that stays muted until a prompt is typed, and a status line that keeps changing during a long job."><source src="../img/projects/hive/hive-usability-light.mp4" type="video/mp4" /></video><figcaption>The plugin&rsquo;s own interface: button state, muted button and changing status line.</figcaption></figure>
+            <div class="work-prose"><p class="work-section-lead work-short">Hive tells you what it is doing, so you never guess or click twice. Three small decisions came from real files.</p></div>
+            <div class="work-mini-grid"><div class="work-card work-mini"><span class="work-ico" aria-hidden="true"><i data-lucide="mouse-pointer-ban" aria-hidden="true"></i></span><h3>The button shows its state</h3><p>&ldquo;Generating&hellip;&rdquo; and off, so one job is never started twice.</p></div><div class="work-card work-mini"><span class="work-ico" aria-hidden="true"><i data-lucide="circle-dashed" aria-hidden="true"></i></span><h3>Muted until ready</h3><p>It stays dim until there is something to send.</p></div><div class="work-card work-mini"><span class="work-ico" aria-hidden="true"><i data-lucide="activity" aria-hidden="true"></i></span><h3>A line that keeps moving</h3><p>On long jobs it never looks frozen.</p></div></div>
+          </div>
+
+          <div class="work-section">
+            <h2>What Figma taught me</h2>
+            <div class="work-prose"><p class="work-section-lead work-short">Testing turned up problems I would never have guessed from reading the code.</p><p class="work-section-lead work-short">Each one is now a rule built into Hive, so it cannot happen again.</p></div>
+            <div class="work-card-grid-2">
+              <div class="work-card work-ex work-ex-feature"><span class="work-ex-tag">Why it holds up on big builds</span><h3>Big requests drifted</h3><p class="work-ex-problem"><span class="work-example-label">The problem</span>Past about 60 variants in one go, things slipped. Text came loose from its tokens, long text did not wrap inside cards, and auto layout constraints went wrong.</p><p class="work-ex-fix"><span class="work-example-label">Hive&rsquo;s fix</span>Hive splits any request over 24 variants into batches of 20, applies every rule to each batch, then a plain-code pass makes the sizing agree across all of them.</p></div>
+              <div class="work-card work-ex "><h3>The colour link that disappears</h3><p class="work-ex-problem"><span class="work-example-label">The problem</span>A later step sets a plain colour on a layer linked to a variable. Figma drops the link silently.</p><p class="work-ex-fix"><span class="work-example-label">Hive&rsquo;s fix</span>Set the fill first, link the variable last.</p></div>
+              <div class="work-card work-ex "><h3>The font that fails elsewhere</h3><p class="work-ex-problem"><span class="work-example-label">The problem</span>A font variable holds a weight like &ldquo;Bold&rdquo;, not a font name. Figma accepts it, then something unrelated breaks.</p><p class="work-ex-fix"><span class="work-example-label">Hive&rsquo;s fix</span>Check the font can load before linking it.</p></div>
+              <div class="work-card work-ex "><h3>Content that spills out</h3><p class="work-ex-problem"><span class="work-example-label">The problem</span>A frame has a fixed width but its content needs more room, so the text runs past the edge.</p><p class="work-ex-fix"><span class="work-example-label">Hive&rsquo;s fix</span>Make content fill and wrap, instead of clipping it.</p></div>
+              <div class="work-card work-ex "><h3>The AI that adds a chatty sentence</h3><p class="work-ex-problem"><span class="work-example-label">The problem</span>The AI is asked for a strict block of data. Sometimes it adds friendly lines around it.<code class="work-snippet">Sure! Here is your button:
+{ "name": "Button", ... }
+Let me know if you want changes!</code></p><p class="work-ex-fix"><span class="work-example-label">Hive&rsquo;s fix</span>Read only the part between the curly braces.</p></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="work-panel" id="trust">
+          <div class="work-section">
+            <h2>Privacy and cost</h2>
+            <div class="work-prose"><p class="work-section-lead work-short">Hive is built so your work stays between you and your AI provider.</p></div>
+            <div class="work-mini-grid"><div class="work-card work-mini"><span class="work-ico" aria-hidden="true"><i data-lucide="key-round" aria-hidden="true"></i></span><h3>Your key stays with you</h3><p>Stored in Figma&rsquo;s local plugin storage and sent only to your provider. It is not encrypted, so use a key with a spending limit.</p></div><div class="work-card work-mini"><span class="work-ico" aria-hidden="true"><i data-lucide="shield-check" aria-hidden="true"></i></span><h3>Nothing in the middle</h3><p>The manifest lists only your providers and Google Fonts.</p></div><div class="work-card work-mini"><span class="work-ico" aria-hidden="true"><i data-lucide="eye" aria-hidden="true"></i></span><h3>What your provider sees</h3><p>Your prompts and the design details read from your file. Audit also sends an image of the screen.</p></div><div class="work-card work-mini"><span class="work-ico" aria-hidden="true"><i data-lucide="coins" aria-hidden="true"></i></span><h3>Free to run</h3><p>No extra Figma plan. You pay only your provider&rsquo;s token cost. Gemini has a free tier.</p></div></div>
+          </div>
+        </section>
+
+        <section class="work-panel" id="try">
+          <div class="work-section">
+            <h2>Try Hive</h2>
+            <div class="work-prose"><p class="work-section-lead work-short">I built Hive to take the slowest parts out of design system work, and I am sharing it so other designers can use it too.</p><p class="work-section-lead work-short">It takes about five minutes to install.</p></div>
+            <div class="work-mini-grid"><div class="work-card work-mini"><span class="work-mini-num" aria-hidden="true">1</span><h3>Download</h3><p>On GitHub, choose Code, then Download ZIP, and unzip it.</p></div><div class="work-card work-mini"><span class="work-mini-num" aria-hidden="true">2</span><h3>Import</h3><p>In Figma desktop: Plugins, Development, Import plugin from manifest. Choose <span class="work-code">manifest.json</span>.</p></div><div class="work-card work-mini"><span class="work-mini-num" aria-hidden="true">3</span><h3>Add your key</h3><p>Open Hive, go to Settings, pick a provider and paste your key.</p></div></div>
+            <p class="work-cta-row"><a class="work-btn" href="https://github.com/abcreativeux-a11y/Hive-Figma-Plugin" target="_blank" rel="noopener noreferrer">View on GitHub<span class="sr-only"> (opens in a new tab)</span></a></p>
+            <p class="work-note">On GitHub, not the Figma Community, because Community guidelines do not currently allow plugins that ask for your own AI key. Hive is independent and not endorsed by Figma.</p>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-end" role="contentinfo">
+    <div class="site-end-horizon" aria-hidden="true">
+      <span class="site-end-horizon-track"></span>
+      <span class="site-end-pixel-diamond"></span>
+      <span class="site-end-pixel-ledge"></span>
+    </div>
+    <div class="site-end-shell">
+      <div class="site-end-intro">
+        <p class="site-end-kicker site-end-kicker-idea">HAVE AN IDEA WORTH BUILDING?</p>
+        <p class="site-end-kicker site-end-kicker-lets">LET'S CONNECT</p>
+        <h2 class="site-end-heading">Let's Start a Conversation</h2>
+      </div>
+      <p class="site-end-message">I'm always open to discussing new projects, creative ideas, or potential collaborations. Feel free to reach out to me.</p>
+      <a class="site-end-email" href="mailto:abcreativeux@gmail.com">abcreativeux@gmail.com<span class="site-end-email-mark" aria-hidden="true">→</span></a>
+      <a class="site-end-phone" href="tel:+91-9892308320">+91-9892308320</a>
+      <div class="site-end-aside">
+        <p class="site-end-aside-label">CONNECT</p>
+        <ul class="site-end-social">
+          <li><a href="https://www.linkedin.com/in/abhishek-bhowmick02/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a href="https://www.behance.net/abhishebhoumic" target="_blank" rel="noopener noreferrer">Behance</a></li>
+          <li><a href="https://wa.me/919892308320?text=Hello Abhishek Bhowmick I am interested in your profile" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="site-end-close">
+      <div class="end-scene">
+        <div class="end-scene-dark">
+          <div class="end-scene-copy">
+            <p class="end-scene-kicker">QUEST COMPLETE!</p>
+            <p class="end-scene-sub">Thanks for playing.</p>
+          </div>
+          <div class="end-pixel" aria-hidden="true">
+            <span class="end-coin end-coin-a"></span>
+            <span class="end-coin end-coin-b"></span>
+            <span class="end-star"></span>
+            <svg class="end-flag" viewBox="0 0 18 28" shape-rendering="crispEdges" focusable="false">
+              <rect x="2" y="0" width="2" height="28" fill="#f5f2e8"/>
+              <rect x="4" y="2" width="12" height="8" style="fill: var(--accent)"/>
+              <rect x="4" y="4" width="10" height="4" fill="#55e6c1"/>
+            </svg>
+            <svg class="end-hero" viewBox="0 0 16 20" shape-rendering="crispEdges" focusable="false">
+              <rect x="4" y="0" width="8" height="2" style="fill: var(--accent)"/>
+              <rect x="3" y="2" width="10" height="2" style="fill: var(--accent)"/>
+              <rect x="4" y="4" width="8" height="6" fill="#f5f2e8"/>
+              <rect x="5" y="6" width="2" height="2" fill="#10101b"/>
+              <rect x="9" y="6" width="2" height="2" fill="#10101b"/>
+              <rect x="4" y="10" width="8" height="6" fill="#55e6c1"/>
+              <rect x="3" y="12" width="2" height="4" style="fill: var(--accent)"/>
+              <rect x="11" y="12" width="2" height="4" style="fill: var(--accent)"/>
+              <rect x="4" y="16" width="3" height="4" fill="#252541"/>
+              <rect x="9" y="16" width="3" height="4" fill="#252541"/>
+            </svg>
+            <div class="end-ground"></div>
+          </div>
+        </div>
+        <div class="end-scene-light">
+          <div class="end-scene-copy">
+            <p class="end-scene-kicker">UNTIL THE NEXT IDEA.</p>
+          </div>
+          <svg class="end-sky" viewBox="0 0 560 140" focusable="false" aria-hidden="true">
+            <path class="end-trail" d="M36 96 C 150 18, 290 126, 508 42" fill="none" style="stroke: var(--accent)" stroke-width="1.25" stroke-dasharray="3 7" stroke-linecap="round"/>
+            <g class="end-plane">
+              <g class="end-plane-body">
+                <path d="M0 8 L26 0 L18 10 L26 16 Z" fill="#c96d4d"/>
+                <path d="M8 8 L18 10 L12 12 Z" fill="#fbf8f1"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+    <div class="site-end-legal">
+      <p>&copy; <script>document.write(new Date().getFullYear());</script> Abhishek Bhowmick. All Rights Reserved.</p>
+    </div>
+  </footer>
+  <a href="#" class="btn back-to-top" aria-label="Back to top"><i data-lucide="chevron-up" aria-hidden="true"></i></a>
+  <div id="loader" class="show"><div class="loader"></div></div>
+  <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
+  <script src="../lib/easing/easing.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.544.0/dist/umd/lucide.min.js"></script>
+  <script src="../js/main.js?v=end1"></script>
+  <script src="../js/theme.js?v=hint6"></script>
+  <script src="../js/theme-atmosphere.js?v=tok1"></script>
+  <script>if (window.lucide) { lucide.createIcons({ attrs: { 'stroke-width': 1.75 } }); }</script>
+<script>
+(function () {
+  // Switching theme swaps which video is shown, so stop any player and rewind it to its poster.
+  new MutationObserver(function () {
+    document.querySelectorAll("video").forEach(function (v) {
+      if (!v.classList.contains("work-loop")) { v.pause(); try { v.currentTime = 0; } catch (e) {} }
+    });
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  var vids = document.querySelectorAll("video.work-loop");
+  if (!vids.length) return;
+  if (!("IntersectionObserver" in window)) { vids.forEach(function (v) { v.autoplay = true; v.preload = "auto"; }); return; }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      var v = e.target;
+      if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else { v.pause(); }
+    });
+  }, { threshold: 0.25 });
+  vids.forEach(function (v) { io.observe(v); });
+})();
+</script></body>
+</html>

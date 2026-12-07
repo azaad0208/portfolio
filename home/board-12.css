@@ -1,0 +1,121 @@
+/* Board 12: light theme */
+.magnet{transition:translate .14s ease-out!important}
+.hero .btn,#prints .btn{transition:translate .6s cubic-bezier(.25,2.2,.4,1),background .2s}
+.dock2 a,.bar button,.postcard button,.campbtns button{translate:none}
+
+/* menu */
+html[data-world="trail"] body .dock2{z-index:60;background:#fbfbf799;-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);border:1px solid #ffffffcc;box-shadow:0 10px 30px #16223a33,0 0 0 1px #16223a14}
+html[data-world="trail"] body .dock2 a{color:#14185a;transition:background .2s,color .2s}
+html[data-world="trail"] body .dock2 a:hover{background:#14185a17;color:#14185a}
+html[data-world="trail"] body .dock2 a[aria-current]{background:var(--accent);color:var(--on)}
+section{scroll-margin-top:var(--bar,56px)}
+
+/* road cards: lean toward the pointer */
+.roadcard.tilt{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translate(calc(var(--mx,0)*14px),calc(var(--my,0)*9px))}
+
+/* signpost */
+html[data-world="trail"] body #skills{height:auto;min-height:0}
+html[data-world="trail"] body .signpin{position:static;height:auto;min-height:0;display:block;padding:20px 0}
+html[data-world="trail"] body .signs{align-items:center}
+.sp{--pole:104px;position:relative;width:100%;max-width:480px;padding:34px 0 92px;box-sizing:border-box}
+.pole2{position:absolute;left:var(--pole);top:6px;bottom:34px;width:30px;margin-left:-15px;border-radius:15px 15px 3px 3px;background:repeating-linear-gradient(88deg,#0000 0 6px,#00000022 6px 8px),linear-gradient(90deg,#4a2c17,#8a5a30 40%,#6d4322 70%,#3d2412)}
+.pole2:before{content:"";position:absolute;left:-4px;right:-4px;top:-4px;height:14px;border-radius:50%;background:#5a3820}
+html body .sp button{position:relative;z-index:1;display:block;width:calc(100% - var(--pole) + 54px);max-width:none;margin:0 0 10px calc(var(--pole) - 42px);padding:0;border:0;background:none;aspect-ratio:966/205;cursor:pointer;opacity:0;translate:-26px 0;transform:none;transform-origin:42px 50%;clip-path:none;transition:opacity .35s,translate .55s cubic-bezier(.3,1.7,.5,1),filter .2s}
+html body .sp button.up{opacity:1;translate:0 0}
+.sp button img{position:absolute;width:103.5%;height:117%;left:-1.55%;top:-8.8%;max-width:none;filter:drop-shadow(0 6px 5px #0004)}
+.sp button span{position:absolute;left:16%;right:12%;top:50%;translate:0 -50%;text-align:left;font:500 clamp(14px,1.5vw,19px) "Shantell Sans",cursive;color:#fff;text-shadow:0 2px 2px #0008}
+html body .sp button[aria-pressed="true"]{translate:14px 0;filter:brightness(1.12)}
+.mound2{position:absolute;left:calc(var(--pole) - 104px);bottom:0;width:208px;z-index:2}
+
+/* 3D push pins, tipped so the needle is seen going into the paper */
+.pinned:before{width:42px;height:48px;top:-27px;border-radius:0;box-shadow:none;translate:-50% 0;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 70'%3E%3Cdefs%3E%3CradialGradient id='h' cx='35%25' cy='28%25' r='75%25'%3E%3Cstop offset='0' stop-color='%23ffc2bb'/%3E%3Cstop offset='.35' stop-color='%23ee4137'/%3E%3Cstop offset='1' stop-color='%237d1010'/%3E%3C/radialGradient%3E%3ClinearGradient id='n' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23eef1f6'/%3E%3Cstop offset='1' stop-color='%23646b78'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cellipse cx='41' cy='63' rx='15' ry='4.5' fill='%2314185a' opacity='.22'/%3E%3Cellipse cx='33' cy='61' rx='4' ry='1.8' fill='%2314185a' opacity='.55'/%3E%3Cpath d='M26 40l5-2 3 23-1 1z' fill='url(%23n)'/%3E%3Cellipse cx='27' cy='39' rx='14' ry='6.5' transform='rotate(-20 27 39)' fill='%239b1a14'/%3E%3Cpath d='M17 24l6 15 11-4-5-16z' fill='%23c4261f'/%3E%3Cellipse cx='21' cy='19' rx='17' ry='11' transform='rotate(-22 21 19)' fill='url(%23h)'/%3E%3Cellipse cx='16' cy='15' rx='5' ry='2.6' transform='rotate(-25 16 15)' fill='%23fff' opacity='.75'/%3E%3C/svg%3E")}
+
+/* bookshelf */
+.shelfwrap{margin-top:26px;perspective:1200px}
+.shelf3{display:flex;align-items:flex-end;justify-content:center;gap:7px;padding:20px 20px 0;border-bottom:18px solid #8a5a30;border-radius:0 0 8px 8px;box-shadow:0 18px 22px -14px #16223a66,inset 0 -8px 10px -8px #0006}
+html body .spine3{position:relative;width:66px;height:var(--h);border:0;border-radius:7px 7px 2px 2px;padding:14px 0;display:flex;flex-direction:column;align-items:center;gap:12px;cursor:pointer;color:#fff;background:linear-gradient(90deg,#0005,#0000 18%,#ffffff2e 42%,#0000 70%,#0004),var(--c);box-shadow:3px 0 6px -3px #0007;transition:translate .3s cubic-bezier(.3,1.7,.5,1),rotate .3s}
+.spine3:before,.spine3:after{content:"";position:absolute;left:0;right:0;height:5px;background:#ffd98a;opacity:.8}
+.spine3:before{top:48px}.spine3:after{bottom:14px}
+.spine3 .logo{width:30px;height:30px;background:#fff;border-radius:50%;padding:4px;box-sizing:content-box;width:22px;height:22px}
+.spine3 span{writing-mode:vertical-rl;margin-top:14px;font:600 17px var(--body);letter-spacing:.01em;white-space:nowrap}
+.spine3:hover{translate:0 -16px;rotate:-2deg}
+.spine3[aria-pressed="true"]{translate:0 -30px}
+.plantpot{position:relative;width:54px;height:44px;margin-left:22px;border-radius:4px 4px 18px 18px;background:#c9603a}
+.plantpot u{position:absolute;bottom:40px;left:21px;width:14px;height:44px;border-radius:50% 50% 40% 40%;background:#4f8a4a;transform-origin:bottom}
+.plantpot u:nth-child(1){rotate:-34deg;height:36px}.plantpot u:nth-child(3){rotate:32deg;height:34px}
+.openbook{position:relative;display:grid;grid-template-columns:1fr 1fr;max-width:880px;margin:34px auto 0;padding:12px;border-radius:14px;background:var(--c);box-shadow:0 28px 40px -24px #16223a99;perspective:1800px;color:#14185a;transition:background .3s}
+.leftpage,.rightpage{min-height:310px;padding:24px 30px;background:#fffdf6}
+.leftpage{border-radius:8px 0 0 8px;box-shadow:inset -28px 0 30px -24px #0005}
+.rightpage{border-radius:0 8px 8px 0;box-shadow:inset 28px 0 30px -24px #0005;display:flex;flex-direction:column}
+.openbook header{display:flex;gap:14px;align-items:center}.openbook header .logo{width:46px;height:46px}
+.openbook h3{margin:0}.openbook header p{margin:0;color:#4d527f}
+.openbook h4{margin:16px 0 6px;font:500 19px "Shantell Sans",cursive;color:var(--accent)}.rightpage h4{margin-top:0}
+.openbook ul{margin:0;padding-left:18px;line-height:1.65;font-size:15px}
+.openbook .tip{margin:18px 0 0;padding:9px 14px;background:#fff1a8;font:500 15.5px "Shantell Sans",cursive;rotate:-1deg}
+.openbook small{margin-top:auto;align-self:flex-end;color:#4d527f}
+.turning{position:absolute;top:12px;bottom:12px;width:calc(50% - 12px);background:linear-gradient(90deg,#e9e4d4,#fffdf6 30%);pointer-events:none;opacity:0;backface-visibility:visible}
+.turning.fwd{left:50%;transform-origin:left;animation:fwd .6s ease-in-out}
+.turning.back{left:12px;transform-origin:right;animation:bwd .6s ease-in-out}
+@keyframes fwd{0%{opacity:1;transform:rotateY(0)}99%{opacity:1;transform:rotateY(-180deg)}100%{opacity:0}}
+@keyframes bwd{0%{opacity:1;transform:rotateY(0)}99%{opacity:1;transform:rotateY(180deg)}100%{opacity:0}}
+html body .openbook .turn{position:absolute;top:50%;translate:0 -50%;width:42px;height:42px;border-radius:50%;border:0;background:#fffdf6;color:#14185a;font-size:24px;box-shadow:0 6px 12px #0003;cursor:pointer}
+.turn.prev{left:-20px}.turn.next{right:-20px}
+
+/* clothes line */
+html[data-world="trail"] body .line .snap{position:relative;flex:1 1 0;min-width:0;max-width:200px;aspect-ratio:4/5.1;padding:0;border:0;background:none;perspective:900px;transform-origin:50% -22px;cursor:pointer;color:#14185a}
+html[data-world="trail"] body .line .snap:nth-child(1),html[data-world="trail"] body .line .snap:nth-child(5){margin-top:20px}
+html[data-world="trail"] body .line .snap:nth-child(2),html[data-world="trail"] body .line .snap:nth-child(4){margin-top:33px}
+html[data-world="trail"] body .line .snap:nth-child(3){margin-top:38px}
+.snap .peg{z-index:3;top:-30px;height:46px}
+.flip{position:absolute;inset:0;display:block;transform-style:preserve-3d;transition:transform .75s cubic-bezier(.35,.1,.2,1)}
+.snap[aria-pressed="true"] .flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;display:block;box-sizing:border-box;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 14px 22px -12px #16223a88}
+.face.a{background:#fff;padding:9px 9px 0;display:flex;flex-direction:column;align-items:center}
+.face.a img{width:100%;flex:1;min-height:0;object-fit:cover}
+.face.a b{font:500 clamp(14px,1.5vw,20px) "Shantell Sans",cursive;padding-top:3px}
+.face.a em{font:normal 11px var(--body);color:#777;padding-bottom:7px}
+.face.z{transform:rotateY(180deg);background:#fdf6e3;padding:16px 13px;text-align:left;font:500 clamp(13px,1.35vw,17px)/1.35 "Shantell Sans",cursive;overflow:hidden}
+.face.z b{display:block;font-size:19px;margin-bottom:6px}.face.z small{display:block;font:10px var(--body);margin-top:10px;opacity:.7}
+
+/* postcard, then the camp */
+html[data-world="trail"] body .camp{background:var(--bg);padding:0}
+html[data-world="trail"] body .writing{padding:70px 16px 56px;text-align:center}
+html[data-world="trail"] body .writing h2{margin:0}
+.cardwrap{max-width:780px;margin:26px auto 0;text-align:left}
+.cardwrap.tilt{transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translate(calc(var(--mx,0)*20px),calc(var(--my,0)*12px))}
+html[data-world="trail"] body .cardwrap .postcard{margin:0}
+html body .stampbox{width:86px;height:104px;padding:0;display:block;position:relative;background:#fffdf8;outline:0;border:5px dotted #fffdf8;box-shadow:0 3px 8px #0003}
+.stampbox svg{display:block;width:100%;height:100%}
+.stampbox b{position:absolute;left:0;right:0;bottom:3px;text-align:center;font:700 9.5px var(--body);color:#fff;letter-spacing:.04em;text-shadow:0 1px 2px #000a}
+.campsite{height:calc(100svh - var(--bar,56px));max-height:760px}
+.camphead{top:26px}
+html[data-world="trail"] body .camphead h3{margin:0;font:400 clamp(28px,3.4vw,44px) var(--head);color:inherit}
+.campsite.night .camphead h3{color:#fff}
+.campbtns{bottom:110px}
+html body .campbtns button,.campbtns .clock{background:#ffffff33;color:#fff;border:1px solid #ffffff99;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:none;text-shadow:0 1px 2px #0008}
+html body .campbtns button:hover{background:#ffffff55}
+.found,.hint{bottom:160px}
+.campsite .bye{position:absolute;left:0;right:0;bottom:70px;margin:0;background:none;padding:0!important;color:#fff;text-shadow:0 1px 3px #000a}
+
+@media(max-width:760px){
+ .sp{--pole:70px;margin-inline:auto}.sp button span{font-size:13px}
+ .shelf3{gap:3px;padding:16px 4px 0}
+ html body .spine3{width:calc((100% - 24px)/8);height:calc(var(--h)*.82);gap:6px}
+ .spine3 span{font-size:12px;margin-top:10px}.spine3 .logo{width:18px;height:18px;padding:3px}
+ .plantpot{display:none}
+ .openbook{grid-template-columns:minmax(0,1fr);padding:8px;margin-top:28px}
+ .leftpage,.rightpage{min-height:0;padding:18px 18px}
+ .leftpage{border-radius:8px 8px 0 0;box-shadow:inset 0 -20px 22px -20px #0004}.rightpage{border-radius:0 0 8px 8px;box-shadow:none}
+ .turning{display:none}
+ .turn.prev{left:-6px}.turn.next{right:-6px}
+ html body .openbook .turn{top:auto;bottom:-16px;translate:none}
+ html[data-world="trail"] body .line .snap{flex:0 0 170px}
+ html[data-world="trail"] body .line .snap:nth-child(n){margin-top:0}
+ .campsite .campbtns{bottom:112px}.found,.hint{bottom:206px}
+}
+
+/* fixes after testing */
+html body .line .snap .flip .face{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border-radius:3px}
+html body .line .snap .face.z{font-size:clamp(13px,1.05vw,16px);line-height:1.3;padding:14px 12px}
+html[data-world="trail"] body .writing h2{margin:0 auto;max-width:none;width:100%;text-align:center}
+@media(max-width:600px){html body .sp button{width:calc(100% - var(--pole) + 18px)}html body .sp button[aria-pressed="true"]{translate:8px 0}}

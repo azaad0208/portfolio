@@ -1,0 +1,78 @@
+/* Board 7 */
+/* question-block level */
+.levelbox{position:relative;border-radius:28px;overflow:hidden;background:linear-gradient(#5aa9ee,#bfe6ff);height:440px;margin-top:22px}
+#level{width:100%;height:100%;display:block;cursor:pointer;touch-action:pan-y}
+.bubble{position:absolute;left:clamp(150px,var(--bx,18%),calc(100% - 150px));translate:-50% 0;bottom:59%;width:280px;margin:0;background:#fff;color:#17172b;border-radius:18px;padding:12px 16px;font-size:15px;line-height:1.4;box-shadow:0 8px 24px #0003;pointer-events:none}
+.bubble[hidden]{display:none}
+.bubble:after{content:"";position:absolute;left:50%;bottom:-8px;width:16px;height:16px;background:#fff;rotate:45deg;translate:-50% 0}
+#asks{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+[data-world="game"] #asks button{border:1px solid var(--line);padding:10px 18px;background:var(--panel);color:var(--ink);font-weight:600}
+[data-world="game"] #asks button:hover,[data-world="game"] #asks button[aria-pressed="true"]{background:var(--accent);color:var(--on)}
+
+/* loadout dial */
+html[data-world="game"] #stack{padding:0}
+#loadout{height:560vh}
+.loadpin{position:sticky;top:var(--bar,56px);height:calc(100vh - var(--bar,56px));overflow:hidden;display:flex;align-items:center}
+.loadhead{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.phases{list-style:none;display:flex;gap:10px;padding:0}
+.phases button{display:block;width:120px;text-align:left;font:700 15px var(--head);color:var(--soft);padding:0}
+.phases button:after{content:"";display:block;height:6px;border-radius:9px;background:var(--line);margin-top:8px}
+.phases button{position:relative}
+.phases i{position:absolute;left:0;bottom:0;height:6px;border-radius:9px;background:var(--mark);z-index:1}
+.phases .on button{color:var(--ink)}
+.kitrig{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:90px;align-items:center;margin-top:44px}
+.dial{--d:min(430px,52vh,38vw);--turn:0deg;--off:0deg;position:relative;width:var(--d);height:var(--d);margin:auto;border-radius:50%;border:1px dashed var(--line)}
+.tool{position:absolute;left:50%;top:50%;width:74px;height:74px;margin:-37px;border-radius:50%;background:var(--panel);color:var(--ink);border:2px solid var(--line);display:grid;place-items:center;padding:0;
+ --now:calc(var(--a) + var(--turn) + var(--off));transform:rotate(var(--now)) translateX(calc(var(--d)/2)) rotate(calc(-1*var(--now))) scale(var(--s,1));transition:background-color .25s,border-color .25s}
+.tool b{font:700 19px var(--head)}
+.tool span{position:absolute;top:100%;font-size:11px;white-space:nowrap;margin-top:2px;opacity:0}
+.tool:hover span,.tool:focus-visible span{opacity:1}
+.tool.on{background:var(--accent);color:var(--on);border-color:var(--accent);--s:1.4;box-shadow:0 0 40px -6px var(--accent);z-index:2}
+.core2{position:absolute;inset:24%;border-radius:50%;background:var(--panel);border:1px solid var(--line);display:grid;place-content:center;text-align:center}
+.core2 b{font:700 clamp(40px,6vw,76px)/1 var(--head)}
+.core2 span{color:var(--mark);font-weight:600;margin-top:10px}
+.kitinfo h3{font-size:clamp(30px,3.4vw,48px);margin:0 0 10px}
+.kitinfo .use{font-size:20px;margin:0}
+.kitinfo .how{color:var(--soft);min-height:3em;margin:16px 0}
+.mates{display:flex;flex-wrap:wrap;gap:8px}
+.mates button{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:13px;color:var(--ink)}
+.mates button[aria-pressed="true"]{background:var(--mark);border-color:var(--mark);color:var(--bg)}
+
+/* character stand */
+[data-world="game"] .stand{margin:0;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:24px;background:radial-gradient(90% 70% at 50% 45%,var(--panel),var(--bg));overflow:hidden;min-height:520px;align-self:stretch;position:relative}
+#mestage{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}
+.stand figcaption{position:absolute;left:16px;right:16px;bottom:14px;display:flex;justify-content:space-between;align-items:center}
+.stand figcaption b{font:700 15px var(--head);background:var(--bg);border-radius:99px;padding:7px 14px}
+.stand figcaption button{background:var(--accent);color:var(--on);border-radius:99px;padding:8px 18px;font-weight:600}
+
+/* photo ring */
+.moods{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.moods button{border:1px solid var(--line);border-radius:99px;padding:10px 20px;color:var(--ink);font-weight:600}
+.moods button[aria-pressed="true"]{background:var(--accent);color:var(--on);border-color:var(--accent)}
+.carousel{height:420px;perspective:1100px;overflow:hidden;position:relative;cursor:grab;touch-action:pan-y;user-select:none}
+.drum{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;transform:translateZ(calc(-1*var(--R,300px))) rotateY(var(--turn,0deg))}
+.drum figure{position:absolute;width:210px;height:270px;margin:-135px -105px;transform:rotateY(var(--a)) translateZ(var(--R,300px));background:#fff;padding:8px;border-radius:16px;backface-visibility:hidden}
+.drum img{width:100%;height:100%;object-fit:cover;border-radius:10px;display:block}
+.caption{text-align:center;font-size:19px;margin:0 auto 16px;max-width:none}
+.try{display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--soft)}
+.try label{border:1px dashed var(--line);border-radius:99px;padding:9px 18px;color:var(--ink);cursor:pointer;font-size:14px;font-weight:600}
+.try input{position:absolute;opacity:0;width:1px;height:1px}
+.try label:focus-within{outline:2px solid var(--mark)}
+
+@media(max-width:760px){
+ .levelbox{height:400px}
+ .bubble{width:240px;font-size:14px;bottom:auto;top:12px;left:50%}
+ .bubble:after{display:none}
+ .loadpin{top:0;height:100svh;align-items:flex-start;padding-top:14px}
+ .loadhead{gap:8px}.phases{width:100%}.phases li{flex:1}.phases button{width:100%}
+ .kitrig{grid-template-columns:minmax(0,1fr);gap:48px;margin-top:40px}
+ .dial{--d:min(280px,70vw,36svh);--off:90deg}
+ .tool{width:46px;height:46px;margin:-23px}.tool b{font-size:13px}.tool span{display:none}
+ .core2 b{font-size:36px}.core2 span{margin-top:4px;font-size:13px}
+ .kitinfo h3{font-size:26px}.kitinfo .use{font-size:16px}.kitinfo .how{font-size:14px;margin:8px 0}
+ [data-world="game"] .stand{min-height:420px}
+ .carousel{height:360px}
+ .drum figure{width:150px;height:196px;margin:-98px -75px}
+ .hero.dots .say-hi{top:392px}
+ .hero.dots{height:760px}
+}

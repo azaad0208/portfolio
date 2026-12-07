@@ -1,0 +1,125 @@
+/* Board 11: light theme only */
+.magnet{transition:translate .14s ease-out!important}
+.hero .btn,#prints .btn,.dock2 a,.bar button,.postcard button{transition:translate .6s cubic-bezier(.25,2.2,.4,1),background .2s}
+
+/* stuck with tape */
+[data-world="trail"] .photo .card,[data-world="trail"] .roadcard{transform-origin:50% 0}
+[data-world="trail"] .photo .washi{transform:skewX(var(--bend,0deg));transform-origin:50% 100%}
+.roadcard>.washi,#prints .shot>.washi{position:absolute;z-index:2;top:-11px;left:50%;width:84px;height:22px;margin-left:-42px;background:#e3cf9ad9;clip-path:polygon(0 10%,5% 0,100% 4%,95% 30%,100% 60%,96% 96%,4% 100%,0 70%,5% 40%);transform:rotate(-2deg) skewX(var(--bend,0deg))}
+
+/* road cards */
+[data-world="trail"] .road .stop{opacity:1}
+.roadcard{position:relative;background:#fffdf8;padding:18px 20px 14px;box-shadow:0 14px 26px -16px #16223a77;transition:box-shadow .3s,filter .3s}
+.stop:not(.on) .roadcard{filter:saturate(.3) opacity(.7)}
+.roadcard small{display:block;font-size:13px;color:var(--soft)}
+html[data-world="trail"] body .roadcard h3{margin:2px 0}
+html[data-world="trail"] body .roadcard .co{margin:0 0 8px;font-weight:600;color:var(--accent)}
+.roadcard ul{margin:0;padding:0;list-style:none;font-size:14.5px;line-height:1.5}
+.roadcard li{position:relative;padding-left:18px;margin:5px 0}
+.roadcard li:before{content:"";position:absolute;left:2px;top:.55em;width:7px;height:7px;border-radius:2px;background:var(--mark);rotate:45deg}
+[data-world="trail"] mark{background:linear-gradient(#0000 55%,#ff8cc666 55%);color:inherit;padding:0 1px}
+.stop.hometown .roadcard{background:#fff6d6;border:2px solid #f2b134}
+.stop.hometown .flag{background:#ffd23f}
+
+/* case highlights */
+#prints .print .note{margin:14px 0 4px;font:500 19px/1.35 "Shantell Sans",cursive;color:var(--accent);rotate:-.8deg}
+#prints .flags{margin:0 0 16px;gap:10px 12px}
+#prints .flags.draw span:nth-child(n){animation:flag .55s cubic-bezier(.3,1.7,.5,1) forwards,wave 2.6s ease-in-out infinite}
+#prints .flags.draw span:nth-child(2){animation-delay:.18s,1.1s}#prints .flags.draw span:nth-child(3){animation-delay:.36s,1.3s}#prints .flags.draw span:nth-child(4){animation-delay:.54s,1.5s}
+#prints .shot{position:relative}
+
+/* signpost fits one screen */
+html[data-world="trail"] body .signpin{top:var(--bar,56px);height:calc(100svh - var(--bar,56px));min-height:560px;box-sizing:border-box;display:flex;align-items:flex-start;padding:18px 0 0}
+html[data-world="trail"] body .signpin>div{width:100%}
+html[data-world="trail"] body .signpin h2{font-size:clamp(34px,6vh,56px);line-height:1.2;margin:0 0 6px;padding:0}
+html[data-world="trail"] body .signpin .signs{margin-top:8px}
+html[data-world="trail"] body .post{padding:18px 0 62px}
+html[data-world="trail"] body .post button:nth-of-type(n){height:clamp(70px,12.5vh,104px);min-height:0}
+.post button img{height:100%;object-fit:contain}
+html[data-world="trail"] body .post .pole{bottom:30px;height:calc(100% - 30px)}
+.post .mound{position:absolute;left:-77px;bottom:0;width:240px;z-index:2}
+.post button.up{cursor:pointer}
+html[data-world="trail"] body .postinfo{gap:14px;min-height:0}
+.pinned.shot img{max-height:20vh}
+.pinned.sketch svg{display:block;width:100%;max-height:20vh}
+html body .pinned.slip{background:#fffdf8;padding:12px 16px}
+html body .pinned.slip h3{font-size:clamp(18px,2.8vh,24px);line-height:1.15}
+html body .pinned.slip p{line-height:1.5;font-size:14px}
+html body .pinned.sticky{padding:14px 18px 12px}
+.pinned.sticky h4{margin:0 0 4px;font:500 18px "Shantell Sans",cursive}
+.pinned.sticky ul{margin:0 0 4px;padding:0;list-style:none;font:500 14.5px/1.45 "Shantell Sans",cursive}
+.pinned.sticky li{position:relative;padding:2px 0 2px 18px;border-bottom:1px dashed #14185a26}
+.pinned.sticky li:before{content:"";position:absolute;left:1px;top:.75em;width:8px;height:2px;background:#14185a}
+.pinned.sticky a{font:700 14px var(--body)}
+
+/* backpack */
+.tasks{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 6px}
+.tasks button{font:500 16px "Shantell Sans",cursive;border:2px solid var(--accent);background:#fffdf8;color:var(--accent);border-radius:99px;padding:6px 18px;cursor:pointer}
+.tasks button[aria-pressed="true"]{background:var(--accent);color:var(--on)}
+.unpack{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:36px;align-items:center;margin-top:12px}
+.bagarea{position:relative;height:clamp(410px,62vh,520px);border-radius:30px;background:radial-gradient(#2b3bd622 1.4px,#0000 1.6px) 0 0/20px 20px,#eef0fb}
+.bagarea>svg{position:absolute;left:50%;top:52%;translate:-50% -50%;height:74%}
+.bagarea .item{position:absolute;width:98px;height:88px;display:grid;place-content:center;justify-items:center;gap:6px;border:0;border-radius:18px;background:#fff;color:#14185a;font-size:12.5px;font-weight:700;cursor:pointer;box-shadow:0 10px 18px -8px #16223a66;animation:bob 4s ease-in-out var(--d) infinite;transition:scale .25s cubic-bezier(.3,1.8,.5,1),opacity .25s}
+@keyframes bob{50%{translate:0 -9px;rotate:3deg}}
+.item .logo{width:36px;height:36px}
+.item:hover{scale:1.1}
+.item[aria-pressed="true"]{box-shadow:0 0 0 4px var(--mark),0 16px 24px -8px #16223a77;scale:1.12}
+.item.dim{opacity:.3}
+.bagarea .item.hop{animation:hop .8s cubic-bezier(.3,.7,.4,1),bob 4s ease-in-out .8s infinite;scale:1.14}
+@keyframes hop{35%{translate:0 -38px;rotate:-10deg}60%{translate:0 0}78%{translate:0 -14px;rotate:6deg}}
+.notebook-page{position:relative;min-height:440px;color:#14185a;padding:24px 26px 20px 46px;border-radius:6px 18px 18px 6px;background:repeating-linear-gradient(#0000 0 27px,#2b3bd61c 27px 28px),#fffdf8;box-shadow:0 22px 36px -20px #16223a88}
+.notebook-page:before{content:"";position:absolute;left:-9px;top:16px;bottom:16px;width:30px;background:radial-gradient(circle at 22px 50%,#14185a44 0 5px,#0000 5.5px) 0 0/30px 34px,linear-gradient(#b9bfd0,#b9bfd0) 0 50%/0 0;}
+.notebook-page.flip{animation:leaf .45s ease-out}
+@keyframes leaf{from{transform:perspective(900px) rotateY(-24deg);transform-origin:left;opacity:.3}to{transform:perspective(900px) rotateY(0);transform-origin:left}}
+.notebook-page header{display:flex;gap:14px;align-items:center}
+.notebook-page header .logo{width:46px;height:46px}
+.notebook-page h3{margin:0}.notebook-page header p{margin:0;color:#4d527f}
+.notebook-page h4{margin:16px 0 4px;font:500 18px "Shantell Sans",cursive;color:var(--accent)}
+.notebook-page ul{margin:0;padding-left:18px;line-height:1.55;font-size:15px}
+.notebook-page .tip{margin:16px 0 0;padding:8px 14px;background:#fff1a8;font:500 15px "Shantell Sans",cursive;rotate:-1deg}
+
+/* clothes line that sags, and nothing gets cut */
+html[data-world="trail"] body .line{overflow:visible;padding:34px 0 40px;align-items:flex-start;justify-content:space-between;gap:clamp(10px,1.8vw,26px)}
+html[data-world="trail"] body .line:before{left:-3%;right:-3%;top:4px;height:40px;border:0;border-bottom:3px solid #8a6a47;border-radius:0 0 50% 50%/0 0 100% 100%;transform:none}
+html[data-world="trail"] body .line .polaroid{flex:1 1 0;min-width:0;max-width:200px;width:auto}
+html[data-world="trail"] body .line .polaroid:nth-child(1),html[data-world="trail"] body .line .polaroid:nth-child(5){margin-top:20px}
+html[data-world="trail"] body .line .polaroid:nth-child(2),html[data-world="trail"] body .line .polaroid:nth-child(4){margin-top:33px}
+html[data-world="trail"] body .line .polaroid:nth-child(3){margin-top:38px}
+
+/* camp */
+html[data-world="trail"] body .camp{padding:0;background:var(--bg)}
+.campsite{position:relative;height:min(720px,calc(100svh - var(--bar,56px)));min-height:540px;overflow:hidden;background:linear-gradient(#8fa6e8,#ffc9a8);color:#14185a;user-select:none}
+.campsite canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
+.campsite canvas.point{cursor:pointer}
+.camphead{position:absolute;left:0;right:0;top:20px;text-align:center;pointer-events:none;padding:0 16px}
+html[data-world="trail"] body .camphead h2{margin:0;font-size:clamp(36px,5.4vw,66px);color:inherit}
+.camphead p{margin:4px auto 0;max-width:46ch}
+.campsite.night,.campsite.night .camphead h2{color:#fff}
+.found,.hint{position:absolute;margin:0;font:500 15px "Shantell Sans",cursive;background:#fffdf8e6;color:#14185a;border-radius:99px;padding:5px 16px;pointer-events:none}
+.found{right:18px;bottom:128px}.hint{left:18px;bottom:128px}
+.campbtns{position:absolute;left:50%;translate:-50% 0;bottom:78px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;width:max-content;max-width:calc(100% - 20px)}
+.campbtns button,.clock{font:600 13.5px var(--body);border:0;border-radius:99px;background:#fffdf8;color:#14185a;padding:9px 16px;box-shadow:0 8px 16px -8px #0008;cursor:pointer}
+.clock{display:flex;gap:10px;align-items:center}.clock span{min-width:62px}.clock input{width:150px;accent-color:var(--accent)}
+.writing{padding:46px 16px 60px}
+html[data-world="trail"] body .writing .postcard{margin-top:0}
+html[data-world="trail"] body .camp .bye{padding-bottom:100px}
+
+@media(max-width:760px){
+ html[data-world="trail"] body .signpin{height:auto;min-height:0;display:block;position:static}
+ html[data-world="trail"] body .post button:nth-of-type(n){height:76px}
+ .pinned.shot img,.pinned.sketch svg{max-height:none}
+ .unpack{grid-template-columns:minmax(0,1fr);gap:18px}
+ .bagarea{height:390px}.bagarea>svg{height:62%}
+ .bagarea .item{width:74px;height:68px;font-size:10px;border-radius:14px}.item .logo{width:26px;height:26px}
+ .notebook-page{min-height:0;padding:18px 16px 16px 30px}
+ html[data-world="trail"] body .line{overflow-x:auto;overflow-y:hidden;justify-content:flex-start;padding:34px 18px 40px}
+ html[data-world="trail"] body .line .polaroid{flex:0 0 170px}
+ html[data-world="trail"] body .line:before{height:0;border-radius:0}
+ html[data-world="trail"] body .line .polaroid:nth-child(n){margin-top:0}
+ .campsite{height:calc(100svh - 40px)}
+ .campbtns{gap:6px;bottom:72px}.campbtns button{font-size:12px;padding:7px 11px}.clock input{width:140px}
+ .found{right:10px;bottom:206px;font-size:12px}.hint{left:10px;bottom:206px;font-size:12px}
+ .roadcard{padding:14px 14px 12px}.roadcard ul{font-size:13.5px}
+}
+html[data-world="trail"] body .camphead h2{max-width:none;width:auto;margin-inline:auto}
+@media(min-width:761px){html[data-world="trail"] body .hero h1{font-size:clamp(46px,8.4vh,80px)}}
