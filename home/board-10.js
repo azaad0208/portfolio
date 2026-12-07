@@ -129,7 +129,8 @@ $$('#rail button').forEach((b,i)=>b.onclick=()=>scrollTo({top:career.offsetTop+(
 addEventListener('scroll',deckScroll,{passive:true});addEventListener('resize',deckScroll);
 const barH=()=>root.style.setProperty('--bar',$('.bar').offsetHeight+'px');addEventListener('resize',barH);barH();
 /* ---------- work ---------- */
-$('#prints').innerHTML=[builds[0],builds[1],builds[4]].map(b=>`<article class="print"><div class="shot"><img loading="lazy" src="${b.img}" alt="${b.n}"></div><div><h3>${b.n}</h3><p class="lead" style="margin-top:10px">${b.d}</p><div class="row">${link(b)}</div></div></article>`).join('');
+const DEALS={n:'Designing for Deals',img:'img/projects/discount-engine.webp',d:'A discount system for a luxury jewellery store.',url:'https://www.behance.net/gallery/208140321/Designing-for-Deals-A-Simple-Discount-System-Design',lab:'Read the case study on Behance'};
+$('#prints').innerHTML=[builds[0],builds[1],DEALS].map(b=>`<article class="print"><div class="shot"><img loading="lazy" src="${b.img}" alt="${b.n}"></div><div><h3>${b.n}</h3><p class="lead" style="margin-top:10px">${b.d}</p><div class="row">${b.lab?`<a class="btn" href="${b.url}" target="_blank" rel="noopener">${b.lab}</a>`:link(b)}</div></div></article>`).join('');
 $$('#prints .print .shot').forEach(s=>tilt(s,8,'paper'));
 const files=[
  ['Design system plugin',['Token Builder','Component Builder','Table Builder','Docs','Auditor','Publisher'],'A free, open source Figma plugin. Six tools tied to the real tokens in your file.'],

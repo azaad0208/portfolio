@@ -40,8 +40,14 @@ fetch(new URL(p+'.html',base)).then(r=>{if(!r.ok)throw 0;return r.text()}).then(
  $$('video.work-loop').forEach(v=>{v.muted=true;watch.observe(v)});
  $$('.work-quote').forEach(q=>{if(q.querySelector('mark'))return;const m=el('mark');m.append(...q.childNodes);q.append(m)});
  trail(panels);
+ /* show the page only when the words, fonts and the first picture are ready, so nothing flickers or jumps */
+ const hi=$('#hero img'),wait=[document.fonts&&document.fonts.ready];if(hi&&hi.decode)wait.push(hi.decode().catch(()=>{}));
+ Promise.race([Promise.all(wait),new Promise(r=>setTimeout(r,2200))]).then(()=>requestAnimationFrame(()=>{document.body.classList.add('ready');stuckCheck()}));
  });
-}).catch(e=>{console.error(e);$('#hero').innerHTML='<p>The case study did not load. Open this page through your local server (127.0.0.1:5500).</p>'});
+}).catch(e=>{console.error(e);document.body.classList.add('ready');$('#hero').innerHTML='<p>The case study did not load. Please refresh the page.</p>'});
+/* Back to home appears in the side navigation once it locks to the top */
+function stuckCheck(){const nav=$('#trail');if(!nav)return;const top=parseFloat(getComputedStyle(nav).top)||0;nav.classList.toggle('stuck',nav.getBoundingClientRect().top<=top+1&&scrollY>40)}
+{let t=0;addEventListener('scroll',()=>{if(!t)t=requestAnimationFrame(()=>{t=0;stuckCheck()})},{passive:true});addEventListener('resize',stuckCheck)}
 
 /* Hive draft: small edits made on the live words, add &old to compare. Only repeats are removed. */
 function hiveDraft(doc){

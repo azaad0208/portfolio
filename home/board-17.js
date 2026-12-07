@@ -53,7 +53,7 @@ $$('.roadcard').forEach((c,i)=>hang(c,[-.7,.6,-.5,.7,-.6][i],.55));
 const hl=[
  ['Hive','Design system chores, done inside the file.',['Build tokens','Build components','Audit coverage','Free and open source']],
  ['FitOS','One gym, four kinds of people, one live system.',['Owners','Branch managers','Trainers','Members']],
- ['Vivid','Any image in, a usable palette out.',['Five palette types','Lock and regenerate','PNG, JSON, CSS']]
+ ['Designing for Deals','Offers that show up where people already buy.',['UX Design','User Research','Discount engine','Admin panel']]
 ];
 $$('#prints .print').forEach((p,i)=>{const row=p.querySelector('.row');row.insertAdjacentHTML('beforebegin',`<p class="note">${hl[i][1]}</p><p class="flags">${hl[i][2].map(x=>`<span>${x}</span>`).join('')}</p>`);
  const shot=p.querySelector('.shot');shot.insertAdjacentHTML('afterbegin','<i class="washi" aria-hidden="true"></i>')});
@@ -61,9 +61,9 @@ const seeFlags=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.tog
 $$('#prints .flags').forEach(f=>seeFlags.observe(f));
 /* See more: a few more projects, in the same card */
 {const D='img/projects/',more=[
-  {n:'Designing for Deals',img:D+'discount-engine.webp',d:'A discount system for a luxury jewellery store.',url:'https://www.behance.net/gallery/208140321/Designing-for-Deals-A-Simple-Discount-System-Design',lab:'Read the case study on Behance',note:'Offers that show up where people already buy.',flags:['UX Design','User Research','Discount engine','Admin panel']},
+  {n:'Design Arcade',img:builds[2].img,d:builds[2].d,url:builds[2].url,lab:'Open Design Arcade',note:'Games, inside the design tool.',flags:['Figma plugin','Playable games']},
   {n:'Vernac',img:builds[3].img,d:builds[3].d,url:builds[3].url,lab:'Open Vernac',note:'See a layout in another language before build.',flags:['Figma plugin','Indic languages','Overflow check']},
-  {n:'Design Arcade',img:builds[2].img,d:builds[2].d,url:builds[2].url,lab:'Open Design Arcade',note:'Games, inside the design tool.',flags:['Figma plugin','Playable games']}];
+  {n:'Vivid',img:builds[4].img,d:builds[4].d,url:builds[4].url,lab:'Open Vivid',note:'Any image in, a usable palette out.',flags:['Five palette types','Lock and regenerate','PNG, JSON, CSS']}];
  const btn=$('#seemore');btn.onclick=()=>{btn.setAttribute('aria-expanded','true');
   $('#prints').insertAdjacentHTML('beforeend',more.map(b=>`<article class="print more"><div class="shot"><img loading="lazy" src="${b.img}" alt="${b.n}"></div><div><h3>${b.n}</h3><p class="lead" style="margin-top:10px">${b.d}</p><p class="note">${b.note}</p><p class="flags">${b.flags.map(x=>`<span>${x}</span>`).join('')}</p><div class="row"><a class="btn" href="${b.url}" target="_blank" rel="noopener">${b.lab}</a></div></div></article>`).join(''));
   $$('#prints .print.more').forEach(p=>{const s=p.querySelector('.shot');s.insertAdjacentHTML('afterbegin','<i class="washi" aria-hidden="true"></i>');tilt(s,8,'paper');const f=p.querySelector('.flags');seeFlags.observe(f)});
@@ -181,7 +181,8 @@ readBook(0);
 
 /* ---------- clothes line: real turning, and the whole wire moves together ---------- */
 const turnNotes=stories;
-$('#line').innerHTML=trips.map((t,i)=>`<button class="snap" aria-label="Photo ${i+1}, coming soon"><span class="peg" aria-hidden="true"></span><span class="flip"><span class="face a"><span class="ph"><b>Coming soon</b></span></span></span></button>`).join('');
+const funny=['Nothing here yet. You like to move things, don\u2019t you?','Detective mode, huh? Good eye. Nothing yet.','I like the curiosity. Come back soon.','Empty on purpose. The good stuff is cooking.','Hmm, a detective! The photos are still developing.'];
+$('#line').innerHTML=trips.map((t,i)=>`<button class="snap" aria-pressed="false" aria-label="Photo ${i+1}, coming soon. Tap to turn it over"><span class="peg" aria-hidden="true"></span><span class="flip"><span class="face a"><span class="ph"><b>Coming soon</b></span></span><span class="face z"><b>${funny[i]}</b></span></span></button>`).join('');
 /* ---------- hanging photos: each is a small pendulum, and the wire passes a little of each move along ---------- */
 const cards=$$('.snap').map((node,i)=>({node,rest:[-3,2,-1.5,2.5,-2][i],a:0,v:0,y:0,vy:0,push:0,lift:0}));
 const nudge=(i,k)=>{cards[i].v+=k};
@@ -189,7 +190,7 @@ cards.forEach((c,i)=>{const n=c.node;
  n.addEventListener('pointerenter',e=>{const r=n.getBoundingClientRect(),side=(e.clientX-r.left)/r.width-.5;c.lift=-8;nudge(i,side<0?-18:18);if(trail())hiss(.1,.06,2500,900)});
  n.addEventListener('pointermove',e=>{const r=n.getBoundingClientRect();c.push=Math.max(-.5,Math.min(.5,(e.clientX-r.left)/r.width-.5))*-5;c.v+=Math.max(-14,Math.min(14,e.movementX||0))*-.55});
  n.addEventListener('pointerleave',()=>{c.lift=0;c.push=0});
- n.onclick=()=>{sfx.paper();nudge(i,10);c.vy+=40}});
+ n.onclick=()=>{n.setAttribute('aria-pressed',n.getAttribute('aria-pressed')!='true');sfx.paper();nudge(i,10);c.vy+=40}});
 if(!still){let before=0;(function swing(ms){requestAnimationFrame(swing);const dt=Math.min(.033,(ms-before)/1000||.016);before=ms;if(!trail())return;const t=ms/1000;
  cards.forEach((c,i)=>{const near=[cards[i-1],cards[i+1]].filter(Boolean);
   /* gravity pulls to the rest angle, air slows it, the shared wire tugs it toward its neighbours */

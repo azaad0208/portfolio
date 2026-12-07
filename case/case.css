@@ -1780,3 +1780,29 @@ html body .next-case:hover svg{translate:4px 0}
  html body .thanks-nav{margin-top:40px}
  html body .next-case{width:100%;justify-content:space-between;box-sizing:border-box}
 }
+
+/* ===== round 16: nothing shows until the page is ready; softer buttons ===== */
+.loader{display:none}
+body:not(.ready) .loader{display:grid;place-items:center;min-height:100vh;font:500 20px/1.2 "Shantell Sans","Supreme",sans-serif;color:var(--soft)}
+body:not(.ready) .loader span:after{content:"";display:inline-block;width:1.4em;text-align:left;animation:dots 1.2s steps(4,end) infinite}
+@keyframes dots{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
+body:not(.ready) :is(#hero,.frame,.thanks,.home-top){display:none}
+body.ready :is(.home-top,#hero,.frame,.thanks){animation:pageIn .55s cubic-bezier(.2,.7,.2,1) both}
+@keyframes pageIn{from{opacity:0;translate:0 10px}to{opacity:1;translate:0 0}}
+@media(prefers-reduced-motion:reduce){body.ready :is(.home-top,#hero,.frame,.thanks){animation:none}.loader span:after{animation:none}}
+/* the outlined pill, with a fill that sweeps in */
+html body :is(.home-top,.home-nav,.home-end,.thanks .talk){position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:9px;padding:9px 18px 9px 14px;border:1.5px solid var(--accent);border-radius:99px;background:linear-gradient(var(--accent),var(--accent)) no-repeat left center/0% 100%;color:var(--accent);font:600 15px/1.2 "Supreme",sans-serif;text-decoration:none;transition:background-size .45s cubic-bezier(.3,.7,.2,1),color .3s ease,box-shadow .3s ease}
+html body :is(.home-top,.home-nav,.home-end,.thanks .talk):hover{background-size:100% 100%;color:#fff;box-shadow:0 6px 14px -10px rgba(20,24,90,.25);text-decoration:none}
+html body :is(.home-top,.home-nav,.home-end):hover span{text-decoration:none}
+html body :is(.home-top,.home-nav,.home-end) svg{transition:translate .3s ease}
+html body :is(.home-top,.home-nav,.home-end):hover svg{translate:-3px 0}
+html body .thanks .talk{padding:11px 24px;font-size:16px}
+html body .home-top{width:fit-content;display:flex;margin:22px 0 0 max(24px,calc((100vw - 1240px)/2 + 52px))}
+html body .home-nav{margin:0 0 18px 4px;opacity:0;translate:0 -10px;visibility:hidden;pointer-events:none;transition:background-size .45s cubic-bezier(.3,.7,.2,1),color .3s ease,box-shadow .3s ease,opacity .45s ease,translate .5s cubic-bezier(.2,.8,.2,1),visibility 0s .5s}
+html body .trail.stuck .home-nav{opacity:1;translate:0 0;visibility:visible;pointer-events:auto;transition-delay:0s,0s,0s,0s,0s,0s}
+html body .next-case{transition:translate .3s ease,box-shadow .3s ease,background .3s ease}
+html body .next-case:hover{translate:0 -2px;box-shadow:0 10px 18px -12px rgba(20,24,90,.35)}
+@media(max-width:900px){
+ html body .home-top{margin:18px 0 0 18px}
+ html body .home-nav{margin:0 0 6px 0;padding:6px 14px 6px 10px;font-size:14px}
+}
