@@ -74,9 +74,52 @@ html body .line .snap .face.z b{margin:0;font:600 clamp(15px,1.25vw,18px)/1.3 "S
 
 /* round 22: cardboard folders replace the signboards (desktop) and the crates (phone) */
 html body .sp.folders{--pole:0px;display:grid;grid-template-columns:1fr 1fr;gap:0 4px;width:100%;max-width:470px;padding:0}
-html body .sp.folders button{position:relative;display:block;width:100%;margin:0;padding:0;aspect-ratio:394/487;background:none;border:0;cursor:pointer;opacity:0;translate:0 14px;transition:opacity .5s ease,translate .5s cubic-bezier(.22,.8,.2,1)}
+html body .sp.folders button{position:relative;display:block;width:100%;margin:0;padding:0;aspect-ratio:389/430;background:none;border:0;cursor:pointer;opacity:0;translate:0 14px;transition:opacity .5s ease,translate .5s cubic-bezier(.22,.8,.2,1)}
 html body .sp.folders button.up{opacity:1;translate:0 0}
 html body .sp.folders button img{position:static;width:100%;height:100%;max-width:none;left:auto;top:auto;filter:drop-shadow(0 12px 10px rgba(20,24,90,.12));pointer-events:none}
 html body .sp.folders button[aria-pressed="true"]{translate:0 -6px;filter:none}
 html body .sp.folders button[aria-pressed="true"] img{filter:drop-shadow(0 16px 12px rgba(20,24,90,.2))}
 html body .sp.folders button:focus-visible{outline:3px solid var(--accent);outline-offset:4px;border-radius:14px}
+/* round 23: the opened document is one lined sheet of paper: binder rings, a photo held by a paper clip, a sticky note */
+@media(min-width:761px){
+html body .postinfo:has(.psheet){display:block;min-height:0}
+html body .psheet{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:10px 24px;align-items:start;box-sizing:border-box;padding:40px 28px 26px 70px;border-radius:4px 4px 10px 10px;rotate:-.5deg;color:#2c3066;
+ background-color:#fffdf6;background-image:linear-gradient(90deg,transparent 52px,#f1a6bd 52px,#f1a6bd 54px,transparent 54px),repeating-linear-gradient(180deg,transparent 0 27px,#cfd8ee 27px 28px);background-position:0 0,0 26px;
+ box-shadow:0 1px 0 #fff inset,0 26px 30px -20px #16223a40,0 2px 4px #16223a1f}
+html body .psheet .pmain h3{margin:0 0 6px;font:400 clamp(24px,2.3vw,30px)/28px "Gambarino",Georgia,serif;color:#1d2170}
+html body .psheet .pmain p{margin:0;font:400 15px/28px "Switzer",system-ui,sans-serif;color:#2c3066}
+html body .psheet .pmain mark{background:linear-gradient(transparent 62%,#ffb3d4 62%);color:inherit}
+html body .psheet .pphoto{position:relative;grid-column:2;grid-row:1/span 2;justify-self:end;width:176px;margin:-34px 8px 0 0;padding:10px 10px 12px;box-sizing:border-box;background:#fff;border-radius:2px;rotate:3deg;box-shadow:0 10px 16px -8px #16223a55,0 1px 3px #16223a33}
+html body .psheet .pphoto img,html body .psheet .pphoto svg:not(.pclip){display:block;width:100%;height:auto;aspect-ratio:auto}
+html body .psheet .pphoto figcaption{margin:8px 0 0;text-align:center;font:500 15px "Shantell Sans",cursive;color:#1d2170}
+/* the clip grips the top edge of the photo: its loop on the paper, its other half over the photo */
+html body .psheet .pphoto .pclip{position:absolute;left:50%;top:-6px;width:20px;height:56px;margin:0 0 0 -10px;rotate:3deg;filter:drop-shadow(1px 2px 1px #16223a55);pointer-events:none}
+html body .psheet .pnote{grid-column:1/-1;position:relative;margin:8px 8px 0 -6px;padding:16px 20px 14px;background:#fff1a8;rotate:-1deg;box-shadow:0 14px 16px -12px #16223a55,0 1px 2px #16223a2e}
+html body .psheet .pnote:before{content:"";position:absolute;left:50%;top:-11px;width:84px;height:20px;translate:-50% 0;rotate:-2deg;background:#e8d8a0b3;box-shadow:0 1px 2px #16223a22}
+html body .psheet .pnote h4{margin:0 0 6px;font:500 18px "Shantell Sans",cursive;color:#14185a}
+html body .psheet .pnote ul{margin:0 0 6px;padding:0;list-style:none;font:500 14.5px/1.5 "Shantell Sans",cursive;color:#14185a}
+html body .psheet .pnote li{padding:2px 0;border-bottom:1px dashed #d9c466}
+html body .psheet .pnote li:before{content:"– "}
+html body .psheet .pnote a{display:inline-block;margin-top:4px;font-weight:700;color:inherit}
+}
+/* phone: the same sheet inside the slip */
+@media(max-width:760px){
+html body dialog.slip .slipbody:has(.psheet){padding:34px 16px 24px 44px}
+html body .slipbody .psheet{display:grid;grid-template-columns:70px minmax(0,1fr);column-gap:12px;align-items:start;color:#2c3066}
+html body .slipbody .psheet .pmain{grid-column:2;grid-row:1}
+html body dialog.slip:has(.psheet):before{display:none}
+html body .slipbody .psheet .pmain h3{margin:0 0 6px;font:400 24px/28px "Gambarino",Georgia,serif;color:#1d2170}
+html body .slipbody .psheet .pmain p{margin:0 0 6px;font:400 15px/28px "Switzer",system-ui,sans-serif}
+html body .slipbody .psheet .pmain mark{background:linear-gradient(transparent 62%,#ffb3d4 62%);color:inherit}
+html body .slipbody .psheet .pphoto{position:relative;grid-column:1;grid-row:1;justify-self:start;width:108px;margin:-4px 0 0 -44px;padding:7px 7px 8px;box-sizing:border-box;background:#fff;rotate:3deg;box-shadow:0 8px 12px -6px #16223a55,0 1px 3px #16223a33}
+html body .slipbody .psheet .pphoto img,html body .slipbody .psheet .pphoto svg:not(.pclip){display:block;width:100%;height:auto}
+html body .slipbody .psheet .pphoto figcaption{margin:6px 0 0;text-align:center;font:500 12.5px/1.2 "Shantell Sans",cursive;color:#1d2170}
+html body .slipbody .psheet .pphoto .pclip{position:absolute;left:2px;top:38%;width:17px;height:48px;margin:-24px 0 0;rotate:-87deg;filter:drop-shadow(1px 2px 1px #16223a55);pointer-events:none}
+html body .slipbody .psheet .pnote{grid-column:1/-1;position:relative;margin:18px 0 0 -6px;padding:14px 16px 12px;background:#fff1a8;rotate:-1deg;box-shadow:0 12px 14px -10px #16223a55,0 1px 2px #16223a2e}
+html body .slipbody .psheet .pnote:before{content:"";position:absolute;left:50%;top:-10px;width:70px;height:18px;translate:-50% 0;rotate:-2deg;background:#e8d8a0b3}
+html body .slipbody .psheet .pnote h4{margin:0 0 6px;font:500 17px "Shantell Sans",cursive;color:#14185a}
+html body .slipbody .psheet .pnote ul{margin:0 0 4px;padding:0;list-style:none;font:500 14px/1.5 "Shantell Sans",cursive;color:#14185a}
+html body .slipbody .psheet .pnote li{padding:2px 0;border-bottom:1px dashed #d9c466;line-height:1.5}
+html body .slipbody .psheet .pnote li:before{content:"– "}
+html body .slipbody .psheet .pnote a{display:inline-block;margin-top:4px;font-weight:700;color:inherit}
+}

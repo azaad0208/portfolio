@@ -8,7 +8,9 @@ import {clone as cloneSkinned} from 'three/addons/utils/SkeletonUtils.js';
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const root=document.documentElement;
 const css=n=>getComputedStyle(root).getPropertyValue(n).trim();
-const loaded=new GLTFLoader().loadAsync('assets/abhishek3.glb?v=1');
+/* the character is only fetched when its stage is near the screen; in the public page that stage is hidden, so it never downloads */
+const loadModel=()=>new GLTFLoader().loadAsync('assets/abhishek3.glb?v=2');
+const whenNear=el=>new Promise(res=>{const o=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){o.disconnect();res()}},{rootMargin:'900px'});o.observe(el)}).then(loadModel);
 
 const std=(color,o={})=>new THREE.MeshStandardMaterial({color,roughness:.7,...o});
 function part(parent,geo,color,x=0,y=0,z=0,sx=1,sy=1,sz=1){const m=new THREE.Mesh(geo,typeof color=='string'?std(color):color);m.position.set(x,y,z);m.scale.set(sx,sy,sz);m.castShadow=true;parent.add(m);return m}
@@ -142,7 +144,7 @@ function lights(scene,rim){
 
 /* ---------- about the player ---------- */
 const hero=document.querySelector('#mestage');
-if(hero)loaded.then(gltf=>stage(hero,new THREE.PerspectiveCamera(28,1,.1,60),(scene,camera)=>{
+if(hero)whenNear(hero).then(gltf=>stage(hero,new THREE.PerspectiveCamera(28,1,.1,60),(scene,camera)=>{
  const rim=lights(scene,true);const r=rig(gltf);scene.add(r.me);const doProps=props(scene,r);
  const disc=part(scene,new THREE.CylinderGeometry(1.08,1.2,.14,64),std('#222228',{roughness:.4}),0,-.075,0);disc.receiveShadow=true;
  const rings=[1.24,1.44].map((R,i)=>{const m=new THREE.Mesh(new THREE.TorusGeometry(R,.012,8,100,i?Math.PI*1.4:Math.PI*2),new THREE.MeshBasicMaterial());m.rotation.x=Math.PI/2;m.position.y=-.1;scene.add(m);return m});
@@ -513,7 +515,7 @@ const fireLight=new THREE.PointLight('#ff8a2a',6,9,1.6);fireLight.position.y=.8;
  const bike=group(scene,2.65,0,.55);bike.rotation.order='YXZ';bike.rotation.y=-.58;bike.rotation.x=-.1;bike.scale.setScalar(1.12);
  const lampMats=[],bikeEnv=new Set();let bikeModel=null;
  const fill=new THREE.PointLight('#cfe0ff',5,5,1.6);fill.position.set(1.5,1.6,1.9);scene.add(fill);
- new GLTFLoader().load('assets/bike4.glb?v=4',g=>{const pm=new THREE.PMREMGenerator(renderer),env=pm.fromScene(new RoomEnvironment(),.04).texture;bikeModel=g.scene;g.scene.traverse(o=>{if(!o.isMesh)return;o.castShadow=o.receiveShadow=true;o.userData.k='bike';o.material.envMap=env;o.material.envMapIntensity=.9;bikeEnv.add(o.material);if(/^(black|leather|rubber)$/.test(o.material.name)&&!o.material.userData.lifted&&(o.material.userData.lifted=true))o.material.color.lerp(new THREE.Color('#5a6172'),.22);if(o.material.name=='lamp')lampMats.push(o.material);if(o.material.metalness>.9)o.material.roughness=.22;o.userData.rough=o.material.roughness});bike.add(g.scene)});
+ new GLTFLoader().load('assets/bike4.glb?v=5',g=>{const pm=new THREE.PMREMGenerator(renderer),env=pm.fromScene(new RoomEnvironment(),.04).texture;bikeModel=g.scene;g.scene.traverse(o=>{if(!o.isMesh)return;o.castShadow=o.receiveShadow=true;o.userData.k='bike';o.material.envMap=env;o.material.envMapIntensity=.9;bikeEnv.add(o.material);if(/^(black|leather|rubber)$/.test(o.material.name)&&!o.material.userData.lifted&&(o.material.userData.lifted=true))o.material.color.lerp(new THREE.Color('#5a6172'),.22);if(o.material.name=='lamp')lampMats.push(o.material);if(o.material.metalness>.9)o.material.roughness=.22;o.userData.rough=o.material.roughness});bike.add(g.scene)});
  const beam=new THREE.SpotLight('#fff1c4',0,10,.46,.95,1.1);beam.position.set(.92,1.16,0);beam.target.position.set(4,.2,0);bike.add(beam,beam.target);
  const cone=new THREE.ConeGeometry(.5,2.4,28,1,true);cone.translate(0,-1.2,0);const ray=new THREE.Mesh(cone,glow('#fff1c4',{transparent:true,opacity:0,depthWrite:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending}));ray.position.set(.9,1.16,0);ray.rotation.z=Math.PI/2-.08;bike.add(ray);
  const bikeShadow=add(scene,new THREE.CircleGeometry(1,32),new THREE.MeshBasicMaterial({color:'#000',transparent:true,opacity:.22,depthWrite:false}),2.68,.014,.56);bikeShadow.rotation.x=-Math.PI/2;bikeShadow.scale.set(1.5,.45,1);bikeShadow.castShadow=false;bikeShadow.visible=false;

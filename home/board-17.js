@@ -70,6 +70,8 @@ $$('#prints .flags').forEach(f=>seeFlags.observe(f));
   btn.parentElement.hidden=true;sfx.paper&&sfx.paper()}}
 
 /* ---------- signpost: short notes, one subject each ---------- */
+/* true: cardboard folders and the clipped paper sheet. false: the wooden signpost and pinned notes come back (markup, pictures and styles are all still here) */
+const USE_FOLDERS=true;
 const flow=`<figure class="pinned shot sketch"><svg viewBox="0 0 320 214" role="img" aria-label="How an agent flows: a request comes in, the agent drafts, a person checks the changes, then it is applied and logged. If the input is unclear the agent stops and asks"><g fill="#fff8e6" stroke="#14185a" stroke-width="2"><rect x="8" y="18" width="88" height="40" rx="9"/><rect x="116" y="18" width="88" height="40" rx="9"/><rect x="224" y="18" width="88" height="40" rx="9" fill="#ffe0f0"/><rect x="224" y="118" width="88" height="40" rx="9" fill="#dff3df"/><rect x="116" y="118" width="88" height="40" rx="9"/></g><g stroke="#14185a" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M97 38h16m-6-5 6 5-6 5M205 38h16m-6-5 6 5-6 5M268 59v55m-5-6 5 6 5-6M223 138h-16m6-5-6 5 6 5"/><path d="M232 59c-14 30-60 32-72 3m-1 10 1-10 9 4" stroke-dasharray="5 5"/><path d="M115 138C70 138 52 100 52 64m-6 8 6-8 6 8" stroke-dasharray="5 5"/></g><g font-family="Shantell Sans, cursive" font-size="14" fill="#14185a" text-anchor="middle"><text x="52" y="43">Request</text><text x="160" y="43">Agent drafts</text><text x="268" y="43">You check</text><text x="268" y="143">Apply</text><text x="160" y="143">Logged</text><text x="196" y="102" font-size="12">Not right? Redo</text><text x="60" y="164" font-size="12">Trace it back</text><text x="160" y="198" font-size="13">Unclear input? It stops and asks.</text></g></svg><figcaption>A person stays in the loop</figcaption></figure>`;
 const photoNote=(src,name)=>`<figure class="pinned shot"><img src="${src}" alt="${name}"><figcaption>${name}</figcaption></figure>`;
 const walls11=[
@@ -78,9 +80,13 @@ const walls11=[
  {pic:photoNote(walls[1][0],'Hive'),d:'One source of truth that <mark>designers and developers</mark> can both trust: tokens, components and the rules around them.',t:'At work and in Hive',n:['At work: shared libraries cut training time <b>50%</b>','At work: the same libraries cut errors <b>75%</b>','Hive builds tokens and components in Figma','Hive exports to <b>CSS, SCSS, W3C JSON</b> and Style Dictionary'],a:['work/hive.html','See Hive']},
  {pic:photoNote(walls[3][0],'Vernac'),d:'Finding where people get stuck, then <mark>proving the fix</mark>. Language is a usability problem too.',t:'Fixes and checks',n:['New support ticket flow: team <b>25%+ faster</b>','Dealers off calls and WhatsApp: about <b>80%</b> less manual work','Vernac shows a layout in <b>another language</b> before build','Spot text that overflows; brand names stay as they are'],a:[builds[3].url,'See Vernac']}
 ];
+/* the opened document: title, text, a photo held on by a paper clip, and a sticky note. Used by the desktop panel and the phone slip. */
+const PCLIP='<svg class="pclip" viewBox="0 0 26 72" aria-hidden="true"><path d="M7 46V15a6 6 0 0 1 12 0v40a9 9 0 0 1-18 0V20" fill="none" stroke="#4a5273" stroke-width="3.6" stroke-linecap="round"/><path d="M7 46V15a6 6 0 0 1 12 0" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1" stroke-linecap="round"/></svg>';
+const addClips=root=>root.querySelectorAll('.pphoto').forEach(f=>{if(!f.querySelector('.pclip'))f.insertAdjacentHTML('beforeend',PCLIP)});
+const sheetInner=(w,i)=>`<div class="pmain"><h3>${skills[i][0]}</h3><p>${w.d}</p></div>${w.pic.replace('pinned shot','pphoto')}<div class="pnote"><h4>${w.t}</h4>${bullets(w.n)}${w.a?`<a href="${w.a[0]}"${w.a[0].startsWith('http')?' target="_blank" rel="noopener"':''}>${w.a[1]}</a>`:''}</div>`;
 sign=function(i){if(i==signAt)return;signAt=i;$$('#post button').forEach((b,k)=>b.setAttribute('aria-pressed',k==i));requestAnimationFrame(()=>$$('#post button').forEach(b=>b._run&&b._run()));const w=walls11[i];
- $('#postinfo').innerHTML=`${w.pic}<div class="pinned slip"><h3>${skills[i][0]}</h3><p>${w.d}</p></div><div class="pinned sticky"><h4>${w.t}</h4>${bullets(w.n)}${w.a?`<a href="${w.a[0]}"${w.a[0].startsWith('http')?' target="_blank" rel="noopener"':''}>${w.a[1]}</a>`:''}</div>`;
- $$('#postinfo .pinned').forEach(p=>tilt(p,9,'paper'));trail()&&knock(i)};
+ $('#postinfo').innerHTML=USE_FOLDERS?`<article class="psheet">${sheetInner(w,i)}</article>`:`${w.pic}<div class="pinned slip"><h3>${skills[i][0]}</h3><p>${w.d}</p></div><div class="pinned sticky"><h4>${w.t}</h4>${bullets(w.n)}${w.a?`<a href="${w.a[0]}"${w.a[0].startsWith('http')?' target="_blank" rel="noopener"':''}>${w.a[1]}</a>`:''}</div>`;
+ $$('#postinfo .pinned').forEach(p=>tilt(p,9,'paper'));if(USE_FOLDERS)addClips($('#postinfo'));trail()&&knock(i)};
 signAt=-1;sign(0);
 /* ---------- backpack: pick the job, the right tools hop out ---------- */
 const kit=[
@@ -127,15 +133,13 @@ $$('.roadcard').forEach(c=>tilt(c,6,'scratch'));
 /* ---------- signpost: one pole, boards fixed to it, a whole mound under it ---------- */
 removeEventListener('scroll',signs);signs=()=>{};
 const sp=$('#post');
-/* true: cardboard folders. false: the wooden signpost comes back (its markup, pictures and styles are all still here) */
-const USE_FOLDERS=true;
 const signpostMarkup=()=>`<i class="pole2" aria-hidden="true"></i>${skills.map((s,i)=>`<button aria-pressed="false" style="--i:${i}"><img src="assets/plank${i+1}.webp" alt=""><span>${s[0]}</span></button>`).join('')}<svg class="mound2" viewBox="0 0 240 70" aria-hidden="true"><ellipse cx="120" cy="61" rx="112" ry="8" fill="#16223a22"/><path d="M16 61C32 32 72 20 120 20s88 12 104 41q-104 9-208 0Z" fill="#6f9f4e"/><path d="M46 60c12-20 40-30 74-30s62 10 74 30q-74 6-148 0Z" fill="#86b65c"/><g stroke="#4f7f38" stroke-width="3" fill="none" stroke-linecap="round"><path d="M52 44l-4-12M56 43l2-13M60 44l7-10M176 40l-5-12M180 40l1-14M184 41l7-10M92 28l-3-9M96 28l3-10"/></g><g fill="#fff"><circle cx="76" cy="46" r="3"/><circle cx="158" cy="50" r="3"/></g><circle cx="140" cy="38" r="3" fill="#ff8cc6"/><ellipse cx="190" cy="55" rx="14" ry="8" fill="#a9a59c"/></svg>`;
 if(USE_FOLDERS){sp.className='sp folders';
- sp.innerHTML=skills.map((s,i)=>`<button type="button" aria-pressed="false" aria-label="${s[0]}" style="--i:${i}"><img src="assets/folders/folder${i}-4.webp" width="394" height="487" alt="" draggable="false"></button>`).join('')}
+ sp.innerHTML=skills.map((s,i)=>`<button type="button" aria-pressed="false" aria-label="${s[0]}" style="--i:${i}"><img src="assets/folders/folder${i}-4.webp" width="389" height="430" alt="" draggable="false"></button>`).join('')}
 else{sp.className='sp';sp.innerHTML=signpostMarkup()}
 const boards=$$('#post button');
 /* folders (desktop): the cover swings open a little and the papers rise, on hover and on the chosen one */
-if(USE_FOLDERS){const FR=8;
+if(USE_FOLDERS){const FR=6;
  boards.forEach((b,i)=>{const im=b.querySelector('img');b._c=0;b._hover=false;
   const draw=()=>{const f=Math.round(b._c*FR),src=f?`assets/folders/folder${i}-o${f}.webp`:`assets/folders/folder${i}-4.webp`;if(b._src!==src){b._src=src;im.src=src}};
   b._run=()=>{if(b._raf)return;const step=()=>{const goal=(b._hover||b.getAttribute('aria-pressed')=='true')?1:0;b._c=still?goal:b._c+Math.sign(goal-b._c)*Math.min(Math.abs(goal-b._c),.045);draw();b._raf=b._c!==goal?requestAnimationFrame(step):0};b._raf=requestAnimationFrame(step)};
@@ -297,11 +301,11 @@ const clampTo=(v,m)=>Math.max(-m,Math.min(m,v));
 /* which way: four wooden crates (rendered in Blender) that rock a little as you move the phone; tap one and a notebook slip opens */
 /* the crate pictures are kept too: USE_FOLDERS=false brings the wooden boxes back */
 const crateSrc=(i,k)=>USE_FOLDERS?`assets/folders/folder${i}-${k}.webp`:`assets/boxes/box${i}-${k}.webp`;
-const ways=el(`<div class="ways"><div class="crates">${walls11.map((w,i)=>`<button class="crate" type="button" data-i="${i}" aria-haspopup="dialog" aria-label="${skills[i][0]}"><img src="${crateSrc(i,4)}" width="${USE_FOLDERS?394:411}" height="${USE_FOLDERS?487:309}" alt="" draggable="false"></button>`).join('')}</div></div>`);
+const ways=el(`<div class="ways"><div class="crates">${walls11.map((w,i)=>`<button class="crate" type="button" data-i="${i}" aria-haspopup="dialog" aria-label="${skills[i][0]}"><img src="${crateSrc(i,4)}" width="${USE_FOLDERS?389:411}" height="${USE_FOLDERS?430:309}" alt="" draggable="false"></button>`).join('')}</div></div>`);
 $('#post').closest('.signs').after(ways);
 {const slip=el(`<dialog class="slip" aria-label="Details"><button class="slipx" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="slipbody"></div></dialog>`),body=slip.querySelector('.slipbody');document.body.append(slip);
  const crates=[...ways.querySelectorAll('.crate')],imgs=crates.map(c=>c.querySelector('img'));
- const open=i=>{const w=walls11[i];body.innerHTML=`<h3>${skills[i][0]}</h3><p class="slipd">${w.d}</p><h4>${w.t}</h4>${bullets(w.n)}${w.a?`<a class="slipa" href="${w.a[0]}"${w.a[0].startsWith('http')?' target="_blank" rel="noopener"':''}>${w.a[1]}</a>`:''}`;slip.showModal();body.scrollTop=0;sfx.paper();knock(i)};
+ const open=i=>{const w=walls11[i];body.innerHTML=USE_FOLDERS?`<div class="psheet">${sheetInner(w,i)}</div>`:`<h3>${skills[i][0]}</h3><p class="slipd">${w.d}</p><h4>${w.t}</h4>${bullets(w.n)}${w.a?`<a class="slipa" href="${w.a[0]}"${w.a[0].startsWith('http')?' target="_blank" rel="noopener"':''}>${w.a[1]}</a>`:''}`;if(USE_FOLDERS)addClips(body);slip.showModal();body.scrollTop=0;sfx.paper();knock(i)};
  crates.forEach((c,i)=>c.onclick=()=>open(i));
  slip.querySelector('.slipx').onclick=()=>{slip.close();sfx.paper()};
  slip.addEventListener('click',e=>{if(e.target===slip){slip.close();sfx.paper()}});
@@ -329,7 +333,7 @@ document.addEventListener('reader-state',e=>{const d=e.detail;bar.hidden=!d.open
 
 /* off the clock: a sagging rope, and photos that rustle against the wall as you scroll */
 const rope=$('#line'),ropeSvg=document.createElementNS('http://www.w3.org/2000/svg','svg');
-ropeSvg.setAttribute('class','rope');ropeSvg.setAttribute('aria-hidden','true');ropeSvg.innerHTML='<path fill="none" stroke="#8a6a47" stroke-width="3" stroke-linecap="round"/>';rope.append(ropeSvg);
+ropeSvg.setAttribute('class','rope');ropeSvg.setAttribute('aria-hidden','true');ropeSvg.innerHTML='<path fill="none" stroke="#8a6a47" stroke-width="3.6" stroke-linecap="round"/>';rope.append(ropeSvg);
 function drape(){if(!phone.matches){cards.forEach(c=>c.node.style.marginTop='');return}
  if(!rope.clientWidth)return;ropeSvg.style.width='0';cards.forEach(c=>c.node.style.marginTop='0px');
  const W=rope.scrollWidth,d=58;ropeSvg.style.width=W+'px';ropeSvg.setAttribute('viewBox',`0 0 ${W} 100`);
