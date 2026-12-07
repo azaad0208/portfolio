@@ -22,7 +22,7 @@ html body .crtscreen,html body .crtscreen button,html body .score,html body .qta
 html[data-world="game"] body .deskroom h1{font-size:clamp(56px,7.4vw,118px);line-height:.94;margin-bottom:22px}
 .deskroom .lead{background:none;box-shadow:none;max-width:42ch}
 .deskroom .crt{position:relative;width:min(100%,calc((100vh - var(--bar,56px) - 70px)*1.356));aspect-ratio:1600/1180;margin:0 auto;min-width:0}
-.deskroom .crt img{width:100%;height:100%;filter:drop-shadow(0 30px 30px #000a)}
+.deskroom .crt img{width:100%;height:100%;filter:drop-shadow(0 30px 30px #0000002e)}
 .deskroom .crtscreen{left:30.42%;top:15.47%;width:39.15%;height:38.26%;gap:clamp(6px,1.4vh,16px);border-radius:10px}
 .deskroom .crtscreen p{font-size:clamp(14px,1.9vw,30px);line-height:1}
 .deskroom .crtscreen b{font-size:clamp(16px,2.3vw,38px);font-weight:400}
@@ -45,12 +45,12 @@ html[data-world="game"] body .deskroom h1{font-size:clamp(56px,7.4vw,118px);line
 
 /* ---------- signpost: wooden planks rendered in Blender ---------- */
 html[data-world="trail"] body .post{position:relative;border:0;padding:30px 0 60px;gap:0;justify-items:start;min-height:440px;align-content:start}
-.post .pole{position:absolute;left:26px;bottom:0;height:106%;width:auto;filter:drop-shadow(8px 10px 8px #0003)}
-html[data-world="trail"] body .post button{position:relative;display:block;width:min(430px,100%);aspect-ratio:1000/240;padding:0;background:none;clip-path:none;margin:0 0 -4px 6px;filter:drop-shadow(0 8px 7px #0004)}
+.post .pole{position:absolute;left:26px;bottom:0;height:106%;width:auto;filter:drop-shadow(8px 10px 8px #00000012)}
+html[data-world="trail"] body .post button{position:relative;display:block;width:min(430px,100%);aspect-ratio:1000/240;padding:0;background:none;clip-path:none;margin:0 0 -4px 6px;filter:drop-shadow(0 8px 7px #00000018)}
 html[data-world="trail"] body .post button:nth-of-type(even){margin-left:34px}
 .post button img{width:100%;height:100%;display:block}
 .post button span{position:absolute;left:13%;right:14%;top:50%;translate:0 -52%;font:500 clamp(16px,1.7vw,23px)/1.15 "Shantell Sans",cursive;color:#fff8e8;text-shadow:0 2px 2px #3a1f0d,0 0 10px #3a1f0d88;text-align:left}
-html[data-world="trail"] body .post button[aria-pressed="true"]{background:none;translate:20px 0;filter:drop-shadow(0 14px 12px #0005) brightness(1.12) saturate(1.15)}
+html[data-world="trail"] body .post button[aria-pressed="true"]{background:none;translate:20px 0;filter:drop-shadow(0 14px 12px #0000001e) brightness(1.12) saturate(1.15)}
 
 /* ---------- tapes ---------- */
 .paper:before,.tape{width:128px!important;height:34px!important;top:-16px!important;left:31%!important;border-radius:0;

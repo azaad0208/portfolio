@@ -11,7 +11,7 @@ const builds=[
  {n:'Vivid',img:P+'vivid.webp',d:'Palettes from any image, with export.',t:'Figma, Gemini, VS Code',url:'https://www.figma.com/community/plugin/1573288416469934658/vivid-color-palette-generator',c:'#8cc4f0'},
  {n:'QuickBite',img:P+'quickbite.webp',d:'Restaurant operations and delivery. Coming soon.',t:'Gemini, AI Studio, ChatGPT',c:'#6d6890'}
 ];
-const link=b=>b.url?(b.url.startsWith('case')?`<a class="btn caselink" href="${b.url}">Read the ${b.n} case study</a>`:`<a class="btn" href="${b.url}" target="_blank" rel="noopener">Open ${b.n}</a>`):'<span class="btn ghost">Coming soon</span>';
+const link=b=>b.url?((b.url.startsWith('case')||b.url.startsWith('work/'))?`<a class="btn caselink" href="${b.url}">Read the ${b.n} case study</a>`:`<a class="btn" href="${b.url}" target="_blank" rel="noopener">Open ${b.n}</a>`):'<span class="btn ghost">Coming soon</span>';
 
 /* newest first, from the CV */
 const jobs=[
@@ -246,17 +246,10 @@ ringBox.addEventListener('pointerleave',()=>['--lx','--ly','--tx','--ty'].forEac
 
 /* ---------- off the clock (nature) ---------- */
 const C='https://thumb.wikimedia.org/wikipedia/commons/thumb/';
-const trips=[];const unusedTrips=[
- ['f/f0','Ladakh_motorcycling.jpg','Ladakh','Ville Hyvönen, CC BY-SA 2.0'],
- ['e/eb','Chicham_Bridge.jpg','Spiti','Shivendujha, CC BY-SA 4.0'],
- ['9/94','Rural_road_Uttarakhand_India.jpg','Uttarakhand','anurag agnihotri, CC BY 2.0'],
- ['4/45','Kollam-Paravur_Coastal_Road%2C_July_2015.jpg','Kerala','Arunvrparavur, CC BY-SA 3.0'],
- ['1/19','Havelock_Island%2C_Sandy_lagoon%2C_Andaman_Islands.jpg','Andaman','Vyacheslav Argenberg, CC BY 4.0']
-];
+const trips=[0,1,2,3,4].map(()=>[]);
 /* sample stories, not real memories */
 const stories=['Thin air, long straights, and tea at every stop.','A narrow bridge, a deep gorge, and one very slow crossing.','Fog so thick the road appeared a few metres at a time.','Sea on one side, palms on the other, no hurry at all.','The ride ended at the water, so we stayed for sunset.'
 ];
-$('#line').innerHTML=trips.map((t,i)=>`<button class="polaroid" style="--t:${[-4,3,-2,4,-3][i]}deg" aria-pressed="false"><img loading="lazy" src="${C+t[0]}/${t[1]}/960px-${t[1]}" alt="${t[2]}"><span class="front">${t[2]}<em>Tap to turn</em></span><span class="back"><b>${t[2]}</b>${stories[i]}<small>Sample story. ${t[3]}</small></span></button>`).join('');
 $$('.polaroid').forEach((p,i)=>{p.insertAdjacentHTML('afterbegin','<span class="peg" aria-hidden="true"></span>');
  const rest=[-3,2,-1.5,3,-2][i];let a=rest,v=0,raf=0;
  const swing=()=>{v+=(rest-a)*.018;v*=.965;a+=v;p.style.setProperty('--t',a+'deg');raf=Math.abs(v)+Math.abs(rest-a)>.02?requestAnimationFrame(swing):0};

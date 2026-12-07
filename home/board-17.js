@@ -59,6 +59,15 @@ $$('#prints .print').forEach((p,i)=>{const row=p.querySelector('.row');row.inser
  const shot=p.querySelector('.shot');shot.insertAdjacentHTML('afterbegin','<i class="washi" aria-hidden="true"></i>')});
 const seeFlags=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('draw',e.isIntersecting)),{threshold:.7});
 $$('#prints .flags').forEach(f=>seeFlags.observe(f));
+/* See more: a few more projects, in the same card */
+{const D='img/projects/',more=[
+  {n:'Designing for Deals',img:D+'discount-engine.webp',d:'A discount system for a luxury jewellery store.',url:'https://www.behance.net/gallery/208140321/Designing-for-Deals-A-Simple-Discount-System-Design',lab:'Read the case study on Behance',note:'Offers that show up where people already buy.',flags:['UX Design','User Research','Discount engine','Admin panel']},
+  {n:'Vernac',img:builds[3].img,d:builds[3].d,url:builds[3].url,lab:'Open Vernac',note:'See a layout in another language before build.',flags:['Figma plugin','Indic languages','Overflow check']},
+  {n:'Design Arcade',img:builds[2].img,d:builds[2].d,url:builds[2].url,lab:'Open Design Arcade',note:'Games, inside the design tool.',flags:['Figma plugin','Playable games']}];
+ const btn=$('#seemore');btn.onclick=()=>{btn.setAttribute('aria-expanded','true');
+  $('#prints').insertAdjacentHTML('beforeend',more.map(b=>`<article class="print more"><div class="shot"><img loading="lazy" src="${b.img}" alt="${b.n}"></div><div><h3>${b.n}</h3><p class="lead" style="margin-top:10px">${b.d}</p><p class="note">${b.note}</p><p class="flags">${b.flags.map(x=>`<span>${x}</span>`).join('')}</p><div class="row"><a class="btn" href="${b.url}" target="_blank" rel="noopener">${b.lab}</a></div></div></article>`).join(''));
+  $$('#prints .print.more').forEach(p=>{const s=p.querySelector('.shot');s.insertAdjacentHTML('afterbegin','<i class="washi" aria-hidden="true"></i>');tilt(s,8,'paper');const f=p.querySelector('.flags');seeFlags.observe(f)});
+  btn.parentElement.hidden=true;sfx.paper&&sfx.paper()}}
 
 /* ---------- signpost: short notes, one subject each ---------- */
 const flow=`<figure class="pinned shot sketch"><svg viewBox="0 0 320 214" role="img" aria-label="How an agent flows: a request comes in, the agent drafts, a person checks the changes, then it is applied and logged. If the input is unclear the agent stops and asks"><g fill="#fff8e6" stroke="#14185a" stroke-width="2"><rect x="8" y="18" width="88" height="40" rx="9"/><rect x="116" y="18" width="88" height="40" rx="9"/><rect x="224" y="18" width="88" height="40" rx="9" fill="#ffe0f0"/><rect x="224" y="118" width="88" height="40" rx="9" fill="#dff3df"/><rect x="116" y="118" width="88" height="40" rx="9"/></g><g stroke="#14185a" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M97 38h16m-6-5 6 5-6 5M205 38h16m-6-5 6 5-6 5M268 59v55m-5-6 5 6 5-6M223 138h-16m6-5-6 5 6 5"/><path d="M232 59c-14 30-60 32-72 3m-1 10 1-10 9 4" stroke-dasharray="5 5"/><path d="M115 138C70 138 52 100 52 64m-6 8 6-8 6 8" stroke-dasharray="5 5"/></g><g font-family="Shantell Sans, cursive" font-size="14" fill="#14185a" text-anchor="middle"><text x="52" y="43">Request</text><text x="160" y="43">Agent drafts</text><text x="268" y="43">You check</text><text x="268" y="143">Apply</text><text x="160" y="143">Logged</text><text x="196" y="102" font-size="12">Not right? Redo</text><text x="60" y="164" font-size="12">Trace it back</text><text x="160" y="198" font-size="13">Unclear input? It stops and asks.</text></g></svg><figcaption>A person stays in the loop</figcaption></figure>`;
@@ -172,7 +181,7 @@ readBook(0);
 
 /* ---------- clothes line: real turning, and the whole wire moves together ---------- */
 const turnNotes=stories;
-$('#line').innerHTML=trips.map((t,i)=>`<button class="snap" aria-pressed="false"><span class="peg" aria-hidden="true"></span><span class="flip"><span class="face a"><img loading="lazy" src="${C+t[0]}/${t[1]}/960px-${t[1]}" alt="${t[2]}"><b>${t[2]}</b><em>Tap to turn</em></span><span class="face z"><b>${t[2]}</b>${turnNotes[i]}<small>Sample story. ${t[3]}</small></span></span></button>`).join('');
+$('#line').innerHTML=trips.map((t,i)=>`<button class="snap" aria-label="Photo ${i+1}, coming soon"><span class="peg" aria-hidden="true"></span><span class="flip"><span class="face a"><span class="ph"><b>Coming soon</b></span></span></span></button>`).join('');
 /* ---------- hanging photos: each is a small pendulum, and the wire passes a little of each move along ---------- */
 const cards=$$('.snap').map((node,i)=>({node,rest:[-3,2,-1.5,2.5,-2][i],a:0,v:0,y:0,vy:0,push:0,lift:0}));
 const nudge=(i,k)=>{cards[i].v+=k};
@@ -180,7 +189,7 @@ cards.forEach((c,i)=>{const n=c.node;
  n.addEventListener('pointerenter',e=>{const r=n.getBoundingClientRect(),side=(e.clientX-r.left)/r.width-.5;c.lift=-8;nudge(i,side<0?-18:18);if(trail())hiss(.1,.06,2500,900)});
  n.addEventListener('pointermove',e=>{const r=n.getBoundingClientRect();c.push=Math.max(-.5,Math.min(.5,(e.clientX-r.left)/r.width-.5))*-5;c.v+=Math.max(-14,Math.min(14,e.movementX||0))*-.55});
  n.addEventListener('pointerleave',()=>{c.lift=0;c.push=0});
- n.onclick=()=>{n.setAttribute('aria-pressed',n.getAttribute('aria-pressed')!='true');sfx.paper();nudge(i,10);c.vy+=40}});
+ n.onclick=()=>{sfx.paper();nudge(i,10);c.vy+=40}});
 if(!still){let before=0;(function swing(ms){requestAnimationFrame(swing);const dt=Math.min(.033,(ms-before)/1000||.016);before=ms;if(!trail())return;const t=ms/1000;
  cards.forEach((c,i)=>{const near=[cards[i-1],cards[i+1]].filter(Boolean);
   /* gravity pulls to the rest angle, air slows it, the shared wire tugs it toward its neighbours */

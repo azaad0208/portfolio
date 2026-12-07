@@ -6,7 +6,7 @@
 .say-hi .chatbar{margin-top:18px}
 .hero.dots{min-height:700px}
 .crt{position:relative;width:min(330px,100%,calc(100vh - 400px));min-width:260px;aspect-ratio:1;margin:10px auto 0 0}
-.crt img{width:100%;height:100%;display:block;filter:drop-shadow(0 18px 24px #0008)}
+.crt img{width:100%;height:100%;display:block;filter:drop-shadow(0 18px 24px #0000002e)}
 .crtscreen{position:absolute;left:16.2%;top:12.4%;width:67.6%;height:47%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;text-align:center;padding:8px;overflow:hidden;border-radius:6px;background:radial-gradient(#14301f,#050a07);color:#8dffb4;font-family:"Pixelify Sans",monospace}
 .crtscreen:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(#0000 0 2px,#0006 3px 4px);pointer-events:none}
 .crtscreen p{margin:0;font-size:14px;line-height:1.25}
@@ -89,11 +89,11 @@ html[data-world="trail"] .signpin{display:flex}
 [data-world="trail"] .line{border-top:0;padding-top:34px;gap:30px;position:relative}
 [data-world="trail"] .line:before{content:"";position:absolute;left:-2%;right:-2%;top:6px;height:44px;border-top:3px solid #8a6a47;border-radius:50%/100% 100% 0 0;transform:scaleY(-1)}
 [data-world="trail"] .polaroid{transform-origin:50% -14px;transform:rotate(var(--t));transition:box-shadow .3s;margin-top:14px;border:0}
-[data-world="trail"] .polaroid:hover{transform:rotate(var(--t));box-shadow:0 26px 40px #16322a40;z-index:2}
+[data-world="trail"] .polaroid:hover{transform:rotate(var(--t));box-shadow:0 26px 40px #16322a16;z-index:2}
 [data-world="trail"] .polaroid:before{display:none}
-.peg{position:absolute;left:50%;top:-30px;width:18px;height:50px;margin-left:-9px;border-radius:4px 4px 7px 7px;background:linear-gradient(90deg,#c89a63 0 44%,#7d5a34 44% 56%,#d7ac74 56%);box-shadow:0 3px 5px #0004;z-index:3}
+.peg{position:absolute;left:50%;top:-30px;width:18px;height:50px;margin-left:-9px;border-radius:4px 4px 7px 7px;background:linear-gradient(90deg,#c89a63 0 44%,#7d5a34 44% 56%,#d7ac74 56%);box-shadow:0 3px 5px #00000018;z-index:3}
 .peg:after{content:"";position:absolute;left:-3px;right:-3px;top:21px;height:7px;border-radius:2px;background:linear-gradient(#eef0f2,#868d94)}
-.curl{position:absolute;right:0;bottom:0;width:0;height:0;background:linear-gradient(315deg,var(--bg) 0 49%,#c9c3b4 50%,#fff 62%,#e6e1d4);box-shadow:-4px -4px 10px #0002;border-radius:10px 0 0 0;transition:.35s}
+.curl{position:absolute;right:0;bottom:0;width:0;height:0;background:linear-gradient(315deg,var(--bg) 0 49%,#c9c3b4 50%,#fff 62%,#e6e1d4);box-shadow:-4px -4px 10px #0000000c;border-radius:10px 0 0 0;transition:.35s}
 .polaroid:hover .curl{width:42px;height:42px}
 .polaroid:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(160px at var(--gx,50%) var(--gy,50%),#ffffff55,#0000 70%);opacity:0;transition:opacity .3s}
 .polaroid:hover:after{opacity:1}

@@ -9,7 +9,7 @@
 
 /* road cards */
 [data-world="trail"] .road .stop{opacity:1}
-.roadcard{position:relative;background:#fffdf8;padding:18px 20px 14px;box-shadow:0 14px 26px -16px #16223a77;transition:box-shadow .3s,filter .3s}
+.roadcard{position:relative;background:#fffdf8;padding:18px 20px 14px;box-shadow:0 14px 26px -16px #16223a2a;transition:box-shadow .3s,filter .3s}
 .stop:not(.on) .roadcard{filter:saturate(.3) opacity(.7)}
 .roadcard small{display:block;font-size:13px;color:var(--soft)}
 html[data-world="trail"] body .roadcard h3{margin:2px 0}
@@ -59,15 +59,15 @@ html body .pinned.sticky{padding:14px 18px 12px}
 .unpack{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:36px;align-items:center;margin-top:12px}
 .bagarea{position:relative;height:clamp(410px,62vh,520px);border-radius:30px;background:radial-gradient(#2b3bd622 1.4px,#0000 1.6px) 0 0/20px 20px,#eef0fb}
 .bagarea>svg{position:absolute;left:50%;top:52%;translate:-50% -50%;height:74%}
-.bagarea .item{position:absolute;width:98px;height:88px;display:grid;place-content:center;justify-items:center;gap:6px;border:0;border-radius:18px;background:#fff;color:#14185a;font-size:12.5px;font-weight:700;cursor:pointer;box-shadow:0 10px 18px -8px #16223a66;animation:bob 4s ease-in-out var(--d) infinite;transition:scale .25s cubic-bezier(.3,1.8,.5,1),opacity .25s}
+.bagarea .item{position:absolute;width:98px;height:88px;display:grid;place-content:center;justify-items:center;gap:6px;border:0;border-radius:18px;background:#fff;color:#14185a;font-size:12.5px;font-weight:700;cursor:pointer;box-shadow:0 10px 18px -8px #16223a24;animation:bob 4s ease-in-out var(--d) infinite;transition:scale .25s cubic-bezier(.3,1.8,.5,1),opacity .25s}
 @keyframes bob{50%{translate:0 -9px;rotate:3deg}}
 .item .logo{width:36px;height:36px}
 .item:hover{scale:1.1}
-.item[aria-pressed="true"]{box-shadow:0 0 0 4px var(--mark),0 16px 24px -8px #16223a77;scale:1.12}
+.item[aria-pressed="true"]{box-shadow:0 0 0 4px var(--mark),0 16px 24px -8px #16223a2a;scale:1.12}
 .item.dim{opacity:.3}
 .bagarea .item.hop{animation:hop .8s cubic-bezier(.3,.7,.4,1),bob 4s ease-in-out .8s infinite;scale:1.14}
 @keyframes hop{35%{translate:0 -38px;rotate:-10deg}60%{translate:0 0}78%{translate:0 -14px;rotate:6deg}}
-.notebook-page{position:relative;min-height:440px;color:#14185a;padding:24px 26px 20px 46px;border-radius:6px 18px 18px 6px;background:repeating-linear-gradient(#0000 0 27px,#2b3bd61c 27px 28px),#fffdf8;box-shadow:0 22px 36px -20px #16223a88}
+.notebook-page{position:relative;min-height:440px;color:#14185a;padding:24px 26px 20px 46px;border-radius:6px 18px 18px 6px;background:repeating-linear-gradient(#0000 0 27px,#2b3bd61c 27px 28px),#fffdf8;box-shadow:0 22px 36px -20px #16223a2e}
 .notebook-page:before{content:"";position:absolute;left:-9px;top:16px;bottom:16px;width:30px;background:radial-gradient(circle at 22px 50%,#14185a44 0 5px,#0000 5.5px) 0 0/30px 34px,linear-gradient(#b9bfd0,#b9bfd0) 0 50%/0 0;}
 .notebook-page.flip{animation:leaf .45s ease-out}
 @keyframes leaf{from{transform:perspective(900px) rotateY(-24deg);transform-origin:left;opacity:.3}to{transform:perspective(900px) rotateY(0);transform-origin:left}}
@@ -98,7 +98,7 @@ html[data-world="trail"] body .camphead h2{margin:0;font-size:clamp(36px,5.4vw,6
 .found,.hint{position:absolute;margin:0;font:500 15px "Shantell Sans",cursive;background:#fffdf8e6;color:#14185a;border-radius:99px;padding:5px 16px;pointer-events:none}
 .found{right:18px;bottom:128px}.hint{left:18px;bottom:128px}
 .campbtns{position:absolute;left:50%;translate:-50% 0;bottom:78px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;width:max-content;max-width:calc(100% - 20px)}
-.campbtns button,.clock{font:600 13.5px var(--body);border:0;border-radius:99px;background:#fffdf8;color:#14185a;padding:9px 16px;box-shadow:0 8px 16px -8px #0008;cursor:pointer}
+.campbtns button,.clock{font:600 13.5px var(--body);border:0;border-radius:99px;background:#fffdf8;color:#14185a;padding:9px 16px;box-shadow:0 8px 16px -8px #0000002e;cursor:pointer}
 .clock{display:flex;gap:10px;align-items:center}.clock span{min-width:62px}.clock input{width:150px;accent-color:var(--accent)}
 .writing{padding:46px 16px 60px}
 html[data-world="trail"] body .writing .postcard{margin-top:0}

@@ -31,13 +31,13 @@
 
 
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Caveat:wght@600&family=Pixelify+Sans:wght@500;700&family=Space+Grotesk:wght@400;500;700&family=Unbounded:wght@500;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="home/board-2.css?v=1.1.0">
-<link rel="stylesheet" href="home/board-3.css?v=1.1.0">
-<link rel="stylesheet" href="home/board-4.css?v=1.1.0">
-<link rel="stylesheet" href="home/board-5.css?v=1.1.0">
-<link rel="stylesheet" href="home/board-6.css?v=1.1.0">
-<link rel="stylesheet" href="home/board-7.css?v=1.1.0">
-<link rel="stylesheet" href="home/board-8.css?v=1.1.0">
+<link rel="stylesheet" href="home/board-2.css?v=1.1.1">
+<link rel="stylesheet" href="home/board-3.css?v=1.1.1">
+<link rel="stylesheet" href="home/board-4.css?v=1.1.1">
+<link rel="stylesheet" href="home/board-5.css?v=1.1.1">
+<link rel="stylesheet" href="home/board-6.css?v=1.1.1">
+<link rel="stylesheet" href="home/board-7.css?v=1.1.1">
+<link rel="stylesheet" href="home/board-8.css?v=1.1.1">
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=tanker@400&display=swap">
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600,700&display=swap">
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=gambarino@400&display=swap">
@@ -45,15 +45,15 @@
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=panchang@600,700&display=swap">
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=zodiak@700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@500&family=Jersey+10&display=swap">
-<link rel="stylesheet" href="home/board-9.css?v=1.1.0">
+<link rel="stylesheet" href="home/board-9.css?v=1.1.1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap">
-<link rel="stylesheet" href="home/board-10.css?v=1.1.0">
-<link rel="stylesheet" href="home/board-11.css?v=1.1.0">
-<link rel="stylesheet" href="home/board-12.css?v=1.1.0">
-<link rel="stylesheet" href="home/board-13.css?v=1.1.0">
-<link rel="stylesheet" href="home/board-14.css?v=1.1.0">
-<link rel="stylesheet" href="home/board-17.css?v=1.1.0">
-<link rel="stylesheet" href="home/home-public.css?v=1.1.0">
+<link rel="stylesheet" href="home/board-10.css?v=1.1.1">
+<link rel="stylesheet" href="home/board-11.css?v=1.1.1">
+<link rel="stylesheet" href="home/board-12.css?v=1.1.1">
+<link rel="stylesheet" href="home/board-13.css?v=1.1.1">
+<link rel="stylesheet" href="home/board-14.css?v=1.1.1">
+<link rel="stylesheet" href="home/board-17.css?v=1.1.1">
+<link rel="stylesheet" href="home/home-public.css?v=1.1.1">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head>
 <body>
@@ -140,7 +140,7 @@
 
 <section id="work">
   <div class="wrap">
-    <div class="trail-only"><h2>Field notes from the work</h2><div id="prints"></div></div>
+    <div class="trail-only"><h2>Field notes from the work</h2><div id="prints"></div><p class="seemore"><button type="button" id="seemore" aria-expanded="false">See more</button></p></div>
     <div class="game-only">
       <h2>Open a case file</h2>
       <p class="lead">Pick a folder on the left. Its contents open on the right.</p>
@@ -204,11 +204,9 @@
   <div class="wrap">
     <div class="trail-only">
       <h2>Off the clock</h2>
-      <div class="soon" role="note">
-        <div class="frames" aria-hidden="true"><span><em>Coming soon</em></span><span><em>Coming soon</em></span><span><em>Coming soon</em></span></div>
-        <p class="soon-text">My experiences apart from work will be added here soon.</p>
-      </div>
-      <div hidden><div id="line"></div><div id="pocket"></div></div>
+      <p class="lead">My experiences apart from work will be added here soon.</p>
+      <div class="line" id="line"></div>
+      <div class="pocket" id="pocket"></div>
     </div>
     <div class="game-only">
       <h2 class="mid">About the player</h2>
@@ -273,8 +271,8 @@
   </div>
 </dialog>
 <nav class="dock2" aria-label="Sections"><a href="#top">Top</a><a href="#career" class="game-only">Experience</a><a href="#journey" class="trail-only">Experience</a><a href="#work">Work</a><a href="#stack">Tools</a><a href="#me">About</a><a href="#offclock" class="game-only">Life</a><a href="#contact">Contact</a></nav>
-<script src="home/board-10.js?v=1.1.0"></script>
-<script src="home/board-17.js?v=1.1.0"></script>
-<script type="module" src="home/board-14-3d.js?v=1.1.0"></script>
+<script src="home/board-10.js?v=1.1.1"></script>
+<script src="home/board-17.js?v=1.1.1"></script>
+<script type="module" src="home/board-14-3d.js?v=1.1.1"></script>
 </body>
 </html>

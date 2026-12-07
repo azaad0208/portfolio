@@ -4,7 +4,7 @@
 .dock2 a,.bar button,.postcard button,.campbtns button{translate:none}
 
 /* menu */
-html[data-world="trail"] body .dock2{z-index:60;background:#fbfbf799;-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);border:1px solid #ffffffcc;box-shadow:0 10px 30px #16223a33,0 0 0 1px #16223a14}
+html[data-world="trail"] body .dock2{z-index:60;background:#fbfbf799;-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);border:1px solid #ffffffcc;box-shadow:0 10px 30px #16223a12,0 0 0 1px #16223a07}
 html[data-world="trail"] body .dock2 a{color:#14185a;transition:background .2s,color .2s}
 html[data-world="trail"] body .dock2 a:hover{background:#14185a17;color:#14185a}
 html[data-world="trail"] body .dock2 a[aria-current]{background:var(--accent);color:var(--on)}
@@ -22,7 +22,7 @@ html[data-world="trail"] body .signs{align-items:center}
 .pole2:before{content:"";position:absolute;left:-4px;right:-4px;top:-4px;height:14px;border-radius:50%;background:#5a3820}
 html body .sp button{position:relative;z-index:1;display:block;width:calc(100% - var(--pole) + 54px);max-width:none;margin:0 0 10px calc(var(--pole) - 42px);padding:0;border:0;background:none;aspect-ratio:966/205;cursor:pointer;opacity:0;translate:-26px 0;transform:none;transform-origin:42px 50%;clip-path:none;transition:opacity .35s,translate .55s cubic-bezier(.3,1.7,.5,1),filter .2s}
 html body .sp button.up{opacity:1;translate:0 0}
-.sp button img{position:absolute;width:103.5%;height:117%;left:-1.55%;top:-8.8%;max-width:none;filter:drop-shadow(0 6px 5px #0004)}
+.sp button img{position:absolute;width:103.5%;height:117%;left:-1.55%;top:-8.8%;max-width:none;filter:drop-shadow(0 6px 5px #00000018)}
 .sp button span{position:absolute;left:16%;right:12%;top:50%;translate:0 -50%;text-align:left;font:500 clamp(14px,1.5vw,19px) "Shantell Sans",cursive;color:#fff;text-shadow:0 2px 2px #0008}
 html body .sp button[aria-pressed="true"]{translate:14px 0;filter:brightness(1.12)}
 .mound2{position:absolute;left:calc(var(--pole) - 104px);bottom:0;width:208px;z-index:2}
@@ -33,7 +33,7 @@ html body .sp button[aria-pressed="true"]{translate:14px 0;filter:brightness(1.1
 /* bookshelf */
 .shelfwrap{margin-top:26px;perspective:1200px}
 .shelf3{display:flex;align-items:flex-end;justify-content:center;gap:7px;padding:20px 20px 0;border-bottom:18px solid #8a5a30;border-radius:0 0 8px 8px;box-shadow:0 18px 22px -14px #16223a66,inset 0 -8px 10px -8px #0006}
-html body .spine3{position:relative;width:66px;height:var(--h);border:0;border-radius:7px 7px 2px 2px;padding:14px 0;display:flex;flex-direction:column;align-items:center;gap:12px;cursor:pointer;color:#fff;background:linear-gradient(90deg,#0005,#0000 18%,#ffffff2e 42%,#0000 70%,#0004),var(--c);box-shadow:3px 0 6px -3px #0007;transition:translate .3s cubic-bezier(.3,1.7,.5,1),rotate .3s}
+html body .spine3{position:relative;width:66px;height:var(--h);border:0;border-radius:7px 7px 2px 2px;padding:14px 0;display:flex;flex-direction:column;align-items:center;gap:12px;cursor:pointer;color:#fff;background:linear-gradient(90deg,#0005,#0000 18%,#ffffff2e 42%,#0000 70%,#0004),var(--c);box-shadow:3px 0 6px -3px #0000002a;transition:translate .3s cubic-bezier(.3,1.7,.5,1),rotate .3s}
 .spine3:before,.spine3:after{content:"";position:absolute;left:0;right:0;height:5px;background:#ffd98a;opacity:.8}
 .spine3:before{top:48px}.spine3:after{bottom:14px}
 .spine3 .logo{width:30px;height:30px;background:#fff;border-radius:50%;padding:4px;box-sizing:content-box;width:22px;height:22px}
@@ -43,7 +43,7 @@ html body .spine3{position:relative;width:66px;height:var(--h);border:0;border-r
 .plantpot{position:relative;width:54px;height:44px;margin-left:22px;border-radius:4px 4px 18px 18px;background:#c9603a}
 .plantpot u{position:absolute;bottom:40px;left:21px;width:14px;height:44px;border-radius:50% 50% 40% 40%;background:#4f8a4a;transform-origin:bottom}
 .plantpot u:nth-child(1){rotate:-34deg;height:36px}.plantpot u:nth-child(3){rotate:32deg;height:34px}
-.openbook{position:relative;display:grid;grid-template-columns:1fr 1fr;max-width:880px;margin:34px auto 0;padding:12px;border-radius:14px;background:var(--c);box-shadow:0 28px 40px -24px #16223a99;perspective:1800px;color:#14185a;transition:background .3s}
+.openbook{position:relative;display:grid;grid-template-columns:1fr 1fr;max-width:880px;margin:34px auto 0;padding:12px;border-radius:14px;background:var(--c);box-shadow:0 28px 40px -24px #16223a2e;perspective:1800px;color:#14185a;transition:background .3s}
 .leftpage,.rightpage{min-height:310px;padding:24px 30px;background:#fffdf6}
 .leftpage{border-radius:8px 0 0 8px;box-shadow:inset -28px 0 30px -24px #0005}
 .rightpage{border-radius:0 8px 8px 0;box-shadow:inset 28px 0 30px -24px #0005;display:flex;flex-direction:column}
@@ -58,7 +58,7 @@ html body .spine3{position:relative;width:66px;height:var(--h);border:0;border-r
 .turning.back{left:12px;transform-origin:right;animation:bwd .6s ease-in-out}
 @keyframes fwd{0%{opacity:1;transform:rotateY(0)}99%{opacity:1;transform:rotateY(-180deg)}100%{opacity:0}}
 @keyframes bwd{0%{opacity:1;transform:rotateY(0)}99%{opacity:1;transform:rotateY(180deg)}100%{opacity:0}}
-html body .openbook .turn{position:absolute;top:50%;translate:0 -50%;width:42px;height:42px;border-radius:50%;border:0;background:#fffdf6;color:#14185a;font-size:24px;box-shadow:0 6px 12px #0003;cursor:pointer}
+html body .openbook .turn{position:absolute;top:50%;translate:0 -50%;width:42px;height:42px;border-radius:50%;border:0;background:#fffdf6;color:#14185a;font-size:24px;box-shadow:0 6px 12px #00000012;cursor:pointer}
 .turn.prev{left:-20px}.turn.next{right:-20px}
 
 /* clothes line */
@@ -69,7 +69,7 @@ html[data-world="trail"] body .line .snap:nth-child(3){margin-top:38px}
 .snap .peg{z-index:3;top:-30px;height:46px}
 .flip{position:absolute;inset:0;display:block;transform-style:preserve-3d;transition:transform .75s cubic-bezier(.35,.1,.2,1)}
 .snap[aria-pressed="true"] .flip{transform:rotateY(180deg)}
-.face{position:absolute;inset:0;display:block;box-sizing:border-box;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 14px 22px -12px #16223a88}
+.face{position:absolute;inset:0;display:block;box-sizing:border-box;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 14px 22px -12px #16223a2e}
 .face.a{background:#fff;padding:9px 9px 0;display:flex;flex-direction:column;align-items:center}
 .face.a img{width:100%;flex:1;min-height:0;object-fit:cover}
 .face.a b{font:500 clamp(14px,1.5vw,20px) "Shantell Sans",cursive;padding-top:3px}
@@ -84,7 +84,7 @@ html[data-world="trail"] body .writing h2{margin:0}
 .cardwrap{max-width:780px;margin:26px auto 0;text-align:left}
 .cardwrap.tilt{transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translate(calc(var(--mx,0)*20px),calc(var(--my,0)*12px))}
 html[data-world="trail"] body .cardwrap .postcard{margin:0}
-html body .stampbox{width:86px;height:104px;padding:0;display:block;position:relative;background:#fffdf8;outline:0;border:5px dotted #fffdf8;box-shadow:0 3px 8px #0003}
+html body .stampbox{width:86px;height:104px;padding:0;display:block;position:relative;background:#fffdf8;outline:0;border:5px dotted #fffdf8;box-shadow:0 3px 8px #00000012}
 .stampbox svg{display:block;width:100%;height:100%}
 .stampbox b{position:absolute;left:0;right:0;bottom:3px;text-align:center;font:700 9.5px var(--body);color:#fff;letter-spacing:.04em;text-shadow:0 1px 2px #000a}
 .campsite{height:calc(100svh - var(--bar,56px));max-height:760px}

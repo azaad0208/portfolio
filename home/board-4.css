@@ -11,8 +11,8 @@
 @keyframes draw{to{stroke-dashoffset:0}}
 .paper{justify-self:center;width:320px;height:400px;perspective:1000px;position:relative}
 .paper:before{content:"";position:absolute;z-index:2;width:110px;height:28px;background:#ffd66bcc;top:-14px;left:35%;transform:rotate(-5deg) translateZ(60px)}
-.paper:after{content:"";position:absolute;left:8%;right:8%;bottom:-6px;height:20px;border-radius:50%;box-shadow:0 22px 28px #16322a40;z-index:-1;transition:.3s}
-.paper:hover:after{box-shadow:0 36px 36px #16322a33;left:2%;right:2%}
+.paper:after{content:"";position:absolute;left:8%;right:8%;bottom:-6px;height:20px;border-radius:50%;box-shadow:0 22px 28px #16322a16;z-index:-1;transition:.3s}
+.paper:hover:after{box-shadow:0 36px 36px #16322a12;left:2%;right:2%}
 .sheet3d{display:block;position:absolute;inset:0;transform-style:preserve-3d;transform:rotate(3deg) rotateY(var(--ry,0deg));transition:transform .15s}
 .sheet3d canvas{position:absolute;left:0;top:0;transform-origin:0 50%}
 
@@ -22,7 +22,7 @@
 .xp.cd header{background:#0f0e1a;border-bottom:2px solid var(--c)}
 .xp.cd .case{display:grid;grid-template-columns:1fr 210px;gap:20px;padding:20px 18px;align-items:center}
 .xp.cd .case .inlay{padding:0}
-.xp.cd .disc{width:200px;height:200px;border-radius:50%;padding:0;display:grid;place-items:center;position:relative;background:radial-gradient(circle,var(--bg) 0 11%,#cfcbe0 12% 17%,#0000 18%),conic-gradient(var(--c),#e8e6f4,#8fd6b5,var(--c),#a99bff,#e8e6f4,var(--c));transform:rotate(var(--spin,0deg));box-shadow:0 0 0 2px #0f0e1a,0 12px 26px #0008}
+.xp.cd .disc{width:200px;height:200px;border-radius:50%;padding:0;display:grid;place-items:center;position:relative;background:radial-gradient(circle,var(--bg) 0 11%,#cfcbe0 12% 17%,#0000 18%),conic-gradient(var(--c),#e8e6f4,#8fd6b5,var(--c),#a99bff,#e8e6f4,var(--c));transform:rotate(var(--spin,0deg));box-shadow:0 0 0 2px #0f0e1a,0 12px 26px #0000002e}
 .xp.cd .disc b{position:absolute;bottom:34px;font:700 22px var(--head);color:#171524}
 .xp.cd:hover .disc{animation:spin 1.2s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}

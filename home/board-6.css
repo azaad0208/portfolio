@@ -79,7 +79,7 @@ html[data-world="game"]{--head:"Unbounded",sans-serif;--body:"Instrument Sans",s
 #rail .on button{color:var(--ink)}
 #rail .on button:before{background:var(--c);transform:scale(1.6)}
 .cards{position:relative;height:430px;margin-top:50px}
-.job{position:absolute;inset:0;background:var(--panel);border:1px solid var(--line);border-top:10px solid var(--c);border-radius:28px;padding:28px 32px;box-shadow:0 -12px 30px #0007;transform-origin:50% 0;overflow:auto}
+.job{position:absolute;inset:0;background:var(--panel);border:1px solid var(--line);border-top:10px solid var(--c);border-radius:28px;padding:28px 32px;box-shadow:0 -12px 30px #0000002a;transform-origin:50% 0;overflow:auto}
 .job header{display:flex;justify-content:space-between;gap:14px;align-items:flex-start}
 .job header span{background:var(--c);color:#141414;border-radius:99px;padding:4px 14px;font-size:13px;font-weight:600;white-space:nowrap}
 .job .co{font-size:20px;margin-top:8px}.job .when{color:var(--soft);font-size:15px}
@@ -89,7 +89,7 @@ html[data-world="game"]{--head:"Unbounded",sans-serif;--body:"Instrument Sans",s
 .chips span{border:1px solid var(--c);border-radius:99px;padding:3px 12px;font-size:13px}
 
 /* floating dock */
-.dock2{position:fixed;z-index:15;left:50%;translate:-50% 0;bottom:14px;display:flex;gap:2px;padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:99px;box-shadow:0 10px 30px #0004;white-space:nowrap}
+.dock2{position:fixed;z-index:15;left:50%;translate:-50% 0;bottom:14px;display:flex;gap:2px;padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:99px;box-shadow:0 10px 30px #00000018;white-space:nowrap}
 .dock2 a{text-decoration:none;padding:7px 14px;border-radius:99px;font-size:14px;font-weight:600}
 .dock2 a:hover{background:var(--accent);color:var(--on)}
 body{padding-bottom:70px}
