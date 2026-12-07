@@ -125,8 +125,26 @@ function trail(panels){
  const items=[...list.children];
  items.forEach((li,i)=>{li.querySelector('span').textContent=panels[i].dataset.name;
   branches[i].forEach((h,n)=>{h.id=h.id||`${panels[i].id}-part-${n+1}`;const a=el('a','',(c=>{c.querySelectorAll('.work-pill').forEach(p=>p.remove());return c.textContent})(h.cloneNode(true)).replace(/^\s*\d+/,'').trim());a.href='#'+h.id;li.querySelector('ul').append(el('li','',a))})});
- const shut=()=>{nav.classList.remove('listed');here.setAttribute('aria-expanded','false')};
- here.onclick=()=>{const open=!nav.classList.contains('listed');nav.classList.toggle('listed',open);here.setAttribute('aria-expanded',open)};
+ /* phone menu: the panel grows and folds back by its real height, so closing is as soft as opening */
+ let slide=null;
+ const isOpen=()=>nav.classList.contains('listed')&&!nav.classList.contains('closing');
+ const setOpen=open=>{
+  if(open===isOpen())return;
+  here.setAttribute('aria-expanded',open);
+  const calm=!flat.matches||matchMedia('(prefers-reduced-motion:reduce)').matches||!way.animate;
+  if(slide){slide.cancel();slide=null}
+  if(calm){nav.classList.toggle('listed',open);nav.classList.remove('closing');return}
+  const ease='cubic-bezier(.22,.8,.2,1)',flat0={height:'0px',paddingTop:'0px',paddingBottom:'0px',opacity:0,transform:'translateY(-8px)'};
+  way.style.overflow='hidden';way.style.boxSizing='border-box';
+  if(open){nav.classList.remove('closing');nav.classList.add('listed')}
+  else nav.classList.add('closing');
+  const cs=getComputedStyle(way),full={height:way.getBoundingClientRect().height+'px',paddingTop:cs.paddingTop,paddingBottom:cs.paddingBottom,opacity:1,transform:'none'};
+  slide=way.animate(open?[flat0,full]:[full,flat0],{duration:open?460:380,easing:ease,fill:'forwards'});
+  const mine=slide;
+  mine.onfinish=()=>{if(slide!==mine)return;if(!open)nav.classList.remove('listed');nav.classList.remove('closing');way.style.overflow='';way.style.boxSizing='';mine.cancel();slide=null};
+ };
+ const shut=()=>setOpen(false);
+ here.onclick=()=>setOpen(!isOpen());
  list.addEventListener('click',e=>{if(e.target.closest('a'))shut()});
  addEventListener('keydown',e=>{if(e.key=='Escape')shut()});
  document.addEventListener('click',e=>{if(nav.classList.contains('listed')&&!e.target.closest('#trail'))shut()});

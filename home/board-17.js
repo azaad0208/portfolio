@@ -127,8 +127,12 @@ $$('.roadcard').forEach(c=>tilt(c,6,'scratch'));
 /* ---------- signpost: one pole, boards fixed to it, a whole mound under it ---------- */
 removeEventListener('scroll',signs);signs=()=>{};
 const sp=$('#post');sp.className='sp';
-sp.innerHTML=`<i class="pole2" aria-hidden="true"></i>${skills.map((s,i)=>`<button aria-pressed="false" style="--i:${i}"><img src="assets/plank${i+1}.webp" alt=""><span>${s[0]}</span></button>`).join('')}<svg class="mound2" viewBox="0 0 240 70" aria-hidden="true"><ellipse cx="120" cy="61" rx="112" ry="8" fill="#16223a22"/><path d="M16 61C32 32 72 20 120 20s88 12 104 41q-104 9-208 0Z" fill="#6f9f4e"/><path d="M46 60c12-20 40-30 74-30s62 10 74 30q-74 6-148 0Z" fill="#86b65c"/><g stroke="#4f7f38" stroke-width="3" fill="none" stroke-linecap="round"><path d="M52 44l-4-12M56 43l2-13M60 44l7-10M176 40l-5-12M180 40l1-14M184 41l7-10M92 28l-3-9M96 28l3-10"/></g><g fill="#fff"><circle cx="76" cy="46" r="3"/><circle cx="158" cy="50" r="3"/></g><circle cx="140" cy="38" r="3" fill="#ff8cc6"/><ellipse cx="190" cy="55" rx="14" ry="8" fill="#a9a59c"/></svg>`;
+sp.className='sp folders';
+sp.innerHTML=skills.map((s,i)=>`<button type="button" aria-pressed="false" aria-label="${s[0]}" style="--i:${i}"><img src="assets/folders/folder${i}-4.webp" width="394" height="452" alt="" draggable="false"></button>`).join('');
 const boards=$$('#post button');
+{const FR=9,pick=(b,k)=>{const im=b.querySelector('img'),i=boards.indexOf(b);k=Math.max(0,Math.min(FR-1,Math.round(k)));if(b._k!==k){b._k=k;im.src=`assets/folders/folder${i}-${k}.webp`}};
+ boards.forEach(b=>{b.addEventListener('pointermove',e=>{if(still)return;const r=b.getBoundingClientRect();pick(b,(e.clientX-r.left)/r.width*8)});b.addEventListener('pointerleave',()=>pick(b,4))});
+ new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting)return;o.disconnect();for(let k=0;k<FR;k++)for(let i=0;i<4;i++)new Image().src=`assets/folders/folder${i}-${k}.webp`},{threshold:.1}).observe(sp)}
 boards.forEach((b,i)=>{b.onclick=()=>sign(i);
  b.onpointerenter=()=>{if(!b.classList.contains('up'))return;sign(i);if(still)return;knock(i);b.animate([{rotate:'0deg'},{rotate:'-2.2deg'},{rotate:'1.5deg'},{rotate:'-.7deg'},{rotate:'0deg'}],{duration:640,easing:'ease-out'})}});
 new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting)return;o.disconnect();boards.forEach((b,i)=>setTimeout(()=>{b.classList.add('up');trail()&&knock(i)},still?0:i*240))},{threshold:.35}).observe(sp);
@@ -282,7 +286,7 @@ const phone=matchMedia('(max-width:760px)');
 const clampTo=(v,m)=>Math.max(-m,Math.min(m,v));
 
 /* which way: four wooden crates (rendered in Blender) that rock a little as you move the phone; tap one and a notebook slip opens */
-const ways=el(`<div class="ways"><div class="crates">${walls11.map((w,i)=>`<button class="crate" type="button" data-i="${i}" aria-haspopup="dialog" aria-label="${skills[i][0]}"><img src="assets/boxes/box${i}-4.webp" width="411" height="309" alt="" draggable="false"></button>`).join('')}</div></div>`);
+const ways=el(`<div class="ways"><div class="crates">${walls11.map((w,i)=>`<button class="crate" type="button" data-i="${i}" aria-haspopup="dialog" aria-label="${skills[i][0]}"><img src="assets/folders/folder${i}-4.webp" width="394" height="452" alt="" draggable="false"></button>`).join('')}</div></div>`);
 $('#post').closest('.signs').after(ways);
 {const slip=el(`<dialog class="slip" aria-label="Details"><button class="slipx" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="slipbody"></div></dialog>`),body=slip.querySelector('.slipbody');document.body.append(slip);
  const crates=[...ways.querySelectorAll('.crate')],imgs=crates.map(c=>c.querySelector('img'));
@@ -292,8 +296,8 @@ $('#post').closest('.signs').after(ways);
  slip.addEventListener('click',e=>{if(e.target===slip){slip.close();sfx.paper()}});
  /* tilt: frames 0..8 are the crate turned from left to right */
  let frame=4,target=4,shown=-1,seen=false,idle=0;const FR=9,still_=matchMedia('(prefers-reduced-motion:reduce)').matches;
- const show=k=>{k=Math.max(0,Math.min(FR-1,Math.round(k)));if(k==shown)return;shown=k;imgs.forEach((im,i)=>{im.src=`assets/boxes/box${i}-${k}.webp`})};
- const preload=()=>{for(let k=0;k<FR;k++)for(let i=0;i<4;i++)new Image().src=`assets/boxes/box${i}-${k}.webp`};
+ const show=k=>{k=Math.max(0,Math.min(FR-1,Math.round(k)));if(k==shown)return;shown=k;imgs.forEach((im,i)=>{im.src=`assets/folders/folder${i}-${k}.webp`})};
+ const preload=()=>{for(let k=0;k<FR;k++)for(let i=0;i<4;i++)new Image().src=`assets/folders/folder${i}-${k}.webp`};
  const aim=v=>{target=4+Math.max(-4,Math.min(4,v));idle=performance.now()};
  addEventListener('deviceorientation',e=>{if(e.gamma!=null)aim(e.gamma/6)},{passive:true});
  ways.addEventListener('pointermove',e=>{aim(((e.clientX/innerWidth)-.5)*9)},{passive:true});

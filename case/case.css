@@ -1830,3 +1830,10 @@ body[data-case=hive] .work-card.work-mini:has(>.hv-ico)>p{grid-column:2;margin-t
 body[data-case=hive] .work-card.work-mini:has(>.hv-ico){align-items:start;row-gap:0}
 body[data-case=hive] .work-card.work-mini:has(>.hv-ico)>.hv-ico{align-self:start}
 body[data-case=hive] .work-card.work-mini:has(>.hv-ico)>h3{align-self:center;min-height:28px;display:flex;align-items:center}
+/* round 20: phone menu is moved by case.js (height slide), so the CSS steps stay out of its way */
+@media(max-width:900px){
+ html body .trail.listed .way,html body .trail.closing .way{transition:none;transform:none}
+ html body .trail.closing{box-shadow:0 0 0 100vmax rgba(20,24,90,0),0 2px 8px -4px rgba(20,24,90,.12);transition:box-shadow .38s ease}
+ html body .trail.closing .way ol>li{transition:none}
+ html body .here[aria-expanded=false]:after{transition:rotate .38s cubic-bezier(.22,.8,.2,1),translate .38s ease}
+}
