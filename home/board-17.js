@@ -78,7 +78,7 @@ const walls11=[
  {pic:photoNote(walls[1][0],'Hive'),d:'One source of truth that <mark>designers and developers</mark> can both trust: tokens, components and the rules around them.',t:'At work and in Hive',n:['At work: shared libraries cut training time <b>50%</b>','At work: the same libraries cut errors <b>75%</b>','Hive builds tokens and components in Figma','Hive exports to <b>CSS, SCSS, W3C JSON</b> and Style Dictionary'],a:['work/hive.html','See Hive']},
  {pic:photoNote(walls[3][0],'Vernac'),d:'Finding where people get stuck, then <mark>proving the fix</mark>. Language is a usability problem too.',t:'Fixes and checks',n:['New support ticket flow: team <b>25%+ faster</b>','Dealers off calls and WhatsApp: about <b>80%</b> less manual work','Vernac shows a layout in <b>another language</b> before build','Spot text that overflows; brand names stay as they are'],a:[builds[3].url,'See Vernac']}
 ];
-sign=function(i){if(i==signAt)return;signAt=i;$$('#post button').forEach((b,k)=>b.setAttribute('aria-pressed',k==i));const w=walls11[i];
+sign=function(i){if(i==signAt)return;signAt=i;$$('#post button').forEach((b,k)=>b.setAttribute('aria-pressed',k==i));requestAnimationFrame(()=>$$('#post button').forEach(b=>b._run&&b._run()));const w=walls11[i];
  $('#postinfo').innerHTML=`${w.pic}<div class="pinned slip"><h3>${skills[i][0]}</h3><p>${w.d}</p></div><div class="pinned sticky"><h4>${w.t}</h4>${bullets(w.n)}${w.a?`<a href="${w.a[0]}"${w.a[0].startsWith('http')?' target="_blank" rel="noopener"':''}>${w.a[1]}</a>`:''}</div>`;
  $$('#postinfo .pinned').forEach(p=>tilt(p,9,'paper'));trail()&&knock(i)};
 signAt=-1;sign(0);
@@ -126,15 +126,24 @@ $$('.roadcard').forEach(c=>tilt(c,6,'scratch'));
 
 /* ---------- signpost: one pole, boards fixed to it, a whole mound under it ---------- */
 removeEventListener('scroll',signs);signs=()=>{};
-const sp=$('#post');sp.className='sp';
-sp.className='sp folders';
-sp.innerHTML=skills.map((s,i)=>`<button type="button" aria-pressed="false" aria-label="${s[0]}" style="--i:${i}"><img src="assets/folders/folder${i}-4.webp" width="394" height="452" alt="" draggable="false"></button>`).join('');
+const sp=$('#post');
+/* true: cardboard folders. false: the wooden signpost comes back (its markup, pictures and styles are all still here) */
+const USE_FOLDERS=true;
+const signpostMarkup=()=>`<i class="pole2" aria-hidden="true"></i>${skills.map((s,i)=>`<button aria-pressed="false" style="--i:${i}"><img src="assets/plank${i+1}.webp" alt=""><span>${s[0]}</span></button>`).join('')}<svg class="mound2" viewBox="0 0 240 70" aria-hidden="true"><ellipse cx="120" cy="61" rx="112" ry="8" fill="#16223a22"/><path d="M16 61C32 32 72 20 120 20s88 12 104 41q-104 9-208 0Z" fill="#6f9f4e"/><path d="M46 60c12-20 40-30 74-30s62 10 74 30q-74 6-148 0Z" fill="#86b65c"/><g stroke="#4f7f38" stroke-width="3" fill="none" stroke-linecap="round"><path d="M52 44l-4-12M56 43l2-13M60 44l7-10M176 40l-5-12M180 40l1-14M184 41l7-10M92 28l-3-9M96 28l3-10"/></g><g fill="#fff"><circle cx="76" cy="46" r="3"/><circle cx="158" cy="50" r="3"/></g><circle cx="140" cy="38" r="3" fill="#ff8cc6"/><ellipse cx="190" cy="55" rx="14" ry="8" fill="#a9a59c"/></svg>`;
+if(USE_FOLDERS){sp.className='sp folders';
+ sp.innerHTML=skills.map((s,i)=>`<button type="button" aria-pressed="false" aria-label="${s[0]}" style="--i:${i}"><img src="assets/folders/folder${i}-4.webp" width="394" height="487" alt="" draggable="false"></button>`).join('')}
+else{sp.className='sp';sp.innerHTML=signpostMarkup()}
 const boards=$$('#post button');
-{const FR=9,pick=(b,k)=>{const im=b.querySelector('img'),i=boards.indexOf(b);k=Math.max(0,Math.min(FR-1,Math.round(k)));if(b._k!==k){b._k=k;im.src=`assets/folders/folder${i}-${k}.webp`}};
- boards.forEach(b=>{b.addEventListener('pointermove',e=>{if(still)return;const r=b.getBoundingClientRect();pick(b,(e.clientX-r.left)/r.width*8)});b.addEventListener('pointerleave',()=>pick(b,4))});
- new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting)return;o.disconnect();for(let k=0;k<FR;k++)for(let i=0;i<4;i++)new Image().src=`assets/folders/folder${i}-${k}.webp`},{threshold:.1}).observe(sp)}
+/* folders (desktop): the cover swings open a little and the papers rise, on hover and on the chosen one */
+if(USE_FOLDERS){const FR=8;
+ boards.forEach((b,i)=>{const im=b.querySelector('img');b._c=0;b._hover=false;
+  const draw=()=>{const f=Math.round(b._c*FR),src=f?`assets/folders/folder${i}-o${f}.webp`:`assets/folders/folder${i}-4.webp`;if(b._src!==src){b._src=src;im.src=src}};
+  b._run=()=>{if(b._raf)return;const step=()=>{const goal=(b._hover||b.getAttribute('aria-pressed')=='true')?1:0;b._c=still?goal:b._c+Math.sign(goal-b._c)*Math.min(Math.abs(goal-b._c),.045);draw();b._raf=b._c!==goal?requestAnimationFrame(step):0};b._raf=requestAnimationFrame(step)};
+  b.addEventListener('pointerenter',e=>{if(e.pointerType=='touch'||!b.classList.contains('up'))return;b._hover=true;b._run()});
+  b.addEventListener('pointerleave',()=>{b._hover=false;b._run()})});
+ new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting)return;o.disconnect();for(let k=1;k<=FR;k++)for(let i=0;i<4;i++)new Image().src=`assets/folders/folder${i}-o${k}.webp`},{threshold:.1}).observe(sp)}
 boards.forEach((b,i)=>{b.onclick=()=>sign(i);
- b.onpointerenter=()=>{if(!b.classList.contains('up'))return;sign(i);if(still)return;knock(i);b.animate([{rotate:'0deg'},{rotate:'-2.2deg'},{rotate:'1.5deg'},{rotate:'-.7deg'},{rotate:'0deg'}],{duration:640,easing:'ease-out'})}});
+ b.onpointerenter=()=>{if(!b.classList.contains('up'))return;sign(i);if(USE_FOLDERS||still)return;knock(i);b.animate([{rotate:'0deg'},{rotate:'-2.2deg'},{rotate:'1.5deg'},{rotate:'-.7deg'},{rotate:'0deg'}],{duration:640,easing:'ease-out'})}});
 new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting)return;o.disconnect();boards.forEach((b,i)=>setTimeout(()=>{b.classList.add('up');trail()&&knock(i)},still?0:i*240))},{threshold:.35}).observe(sp);
 signAt=-1;sign(0);
 
@@ -286,7 +295,9 @@ const phone=matchMedia('(max-width:760px)');
 const clampTo=(v,m)=>Math.max(-m,Math.min(m,v));
 
 /* which way: four wooden crates (rendered in Blender) that rock a little as you move the phone; tap one and a notebook slip opens */
-const ways=el(`<div class="ways"><div class="crates">${walls11.map((w,i)=>`<button class="crate" type="button" data-i="${i}" aria-haspopup="dialog" aria-label="${skills[i][0]}"><img src="assets/folders/folder${i}-4.webp" width="394" height="452" alt="" draggable="false"></button>`).join('')}</div></div>`);
+/* the crate pictures are kept too: USE_FOLDERS=false brings the wooden boxes back */
+const crateSrc=(i,k)=>USE_FOLDERS?`assets/folders/folder${i}-${k}.webp`:`assets/boxes/box${i}-${k}.webp`;
+const ways=el(`<div class="ways"><div class="crates">${walls11.map((w,i)=>`<button class="crate" type="button" data-i="${i}" aria-haspopup="dialog" aria-label="${skills[i][0]}"><img src="${crateSrc(i,4)}" width="${USE_FOLDERS?394:411}" height="${USE_FOLDERS?487:309}" alt="" draggable="false"></button>`).join('')}</div></div>`);
 $('#post').closest('.signs').after(ways);
 {const slip=el(`<dialog class="slip" aria-label="Details"><button class="slipx" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="slipbody"></div></dialog>`),body=slip.querySelector('.slipbody');document.body.append(slip);
  const crates=[...ways.querySelectorAll('.crate')],imgs=crates.map(c=>c.querySelector('img'));
@@ -296,14 +307,13 @@ $('#post').closest('.signs').after(ways);
  slip.addEventListener('click',e=>{if(e.target===slip){slip.close();sfx.paper()}});
  /* tilt: frames 0..8 are the crate turned from left to right */
  let frame=4,target=4,shown=-1,seen=false,idle=0;const FR=9,still_=matchMedia('(prefers-reduced-motion:reduce)').matches;
- const show=k=>{k=Math.max(0,Math.min(FR-1,Math.round(k)));if(k==shown)return;shown=k;imgs.forEach((im,i)=>{im.src=`assets/folders/folder${i}-${k}.webp`})};
- const preload=()=>{for(let k=0;k<FR;k++)for(let i=0;i<4;i++)new Image().src=`assets/folders/folder${i}-${k}.webp`};
- const aim=v=>{target=4+Math.max(-4,Math.min(4,v));idle=performance.now()};
- addEventListener('deviceorientation',e=>{if(e.gamma!=null)aim(e.gamma/6)},{passive:true});
- ways.addEventListener('pointermove',e=>{aim(((e.clientX/innerWidth)-.5)*9)},{passive:true});
- let sy=scrollY;addEventListener('scroll',()=>{const d=scrollY-sy;sy=scrollY;if(seen)aim((target-4)*.85+Math.max(-3,Math.min(3,d/14)))},{passive:true});
- new IntersectionObserver(es=>{seen=es[0].isIntersecting;if(seen){preload();loop()}}).observe(ways);
- const loop=()=>{if(!seen)return;const now=performance.now();if(!still_){if(now-idle>1600)target=4+Math.sin(now/1500)*1.2;else target+=((4)-target)*.0}frame+=(target-frame)*.12;show(frame);requestAnimationFrame(loop)};
+ const show=k=>{k=Math.max(0,Math.min(FR-1,Math.round(k)));if(k==shown)return;shown=k;imgs.forEach((im,i)=>{im.src=crateSrc(i,k)})};
+ const preload=()=>{for(let k=0;k<FR;k++)for(let i=0;i<4;i++)new Image().src=crateSrc(i,k)};
+ const aim=v=>{target=4+Math.max(-1.5,Math.min(1.5,v));idle=performance.now()};
+ addEventListener('deviceorientation',e=>{if(e.gamma!=null)aim(Math.max(-1.5,Math.min(1.5,e.gamma/16)))},{passive:true});
+ ways.addEventListener('pointermove',e=>{aim(((e.clientX/innerWidth)-.5)*3)},{passive:true});
+  new IntersectionObserver(es=>{seen=es[0].isIntersecting;if(seen){preload();loop()}}).observe(ways);
+ const loop=()=>{if(!seen)return;const now=performance.now();if(!still_&&now-idle>900)target+=(4-target)*.04;frame+=(target-frame)*.1;show(frame);requestAnimationFrame(loop)};
  if(still_)show(4)}
 
 /* shelf: on a phone the 3D book opens itself; these are its page buttons */
