@@ -557,8 +557,8 @@ const fireLight=new THREE.PointLight('#ff8a2a',6,9,1.6);fireLight.position.y=.8;
  const starA=stars(260,.13,1,13),starB=stars(70,.28,2000,7);
  const cloudMat=new THREE.MeshStandardMaterial({fog:false,color:'#ffffff',roughness:1,emissive:'#93a3c4',emissiveIntensity:.35});
  const clouds=[[-12,9,-22],[3,11,-25],[13,8,-23],[-3,12.5,-27]].map(([x,y,z])=>{const g=group(scene,x,y,z);for(const [dx,dy,r] of [[0,0,.95],[.9,-.2,.68],[-.92,-.22,.66],[.4,.36,.66],[-.38,.26,.6],[1.55,-.36,.42],[-1.55,-.37,.4]]){const m=add(g,new THREE.SphereGeometry(r,28,20),cloudMat,dx,dy,0);m.castShadow=false;m.scale.z=.7}g.scale.y=.6;return g});
- const CLOUDS=[[.12,.72,.58,-25,1],[.73,.52,.86,-25,.85],[.34,.9,.64,-27,.75],[.95,.38,.9,-23,.6],[.05,.2,.4,-42,1.5],[.48,.27,.46,-44,1.3],[.8,.17,.36,-40,1.4],[.27,.1,.27,-15.5,.5],[.66,.06,.22,-16,.42]];  for(let i=clouds.length;i<CLOUDS.length;i++){const c=clouds[i%4].clone();scene.add(c);clouds.push(c)}  /* rain clouds: they gather one after another into a dense cover, and clear the same way */
- const stormMat=cloudMat.clone(),storm=Array.from({length:27},(_,i)=>{const c=clouds[i%4].clone();c.traverse(o=>{if(o.isMesh)o.material=stormMat});c.visible=false;scene.add(c);return c});let gather=0;
+ const CLOUDS=[[.12,.72,.58,-25,1],[.73,.52,.86,-25,.85],[.34,.9,.64,-27,.75],[.95,.38,.9,-23,.6],[.05,.2,.4,-42,1.5],[.48,.27,.46,-44,1.3],[.8,.17,.36,-40,1.4],[.27,.1,.27,-15.5,.5],[.66,.06,.22,-16,.42]];  for(let i=clouds.length;i<CLOUDS.length;i++){const c=clouds[i%4].clone();scene.add(c);clouds.push(c)}  /* rain brings more of the same clouds: extra ones drift in from the side, and drift away when it clears */
+ const extra=Array.from({length:18},(_,i)=>{const c=clouds[i%4].clone();c.visible=false;scene.add(c);return {c,on:false,x:0,y:0,size:1,v:0,z:0}});let nextCloud=0,sent=0;
  /* a small passenger plane with a soft vapour trail */
  const plane=group(scene,-18,10.5,-24),planeWhite=std('#f7f9fd',{roughness:.35,emissive:'#8d9ab5',emissiveIntensity:.3}),planeRed=std('#e0533a',{roughness:.4});
  add(plane,pill(.13,.95),planeWhite).rotation.z=Math.PI/2;add(plane,ball(.07),std('#33507a',{roughness:.15,metalness:.5}),.55,.045,0).scale.set(1.2,.8,1.3);
@@ -984,9 +984,9 @@ const fireLight=new THREE.PointLight('#ff8a2a',6,9,1.6);fireLight.position.y=.8;
   place(sun,nx,ny,-52);place(moon,nx,ny,-52);halo.position.copy(sun.position);
   const small=(tall?.6:1)*(camera.position.z+52)/(camera.position.z+27);sun.scale.setScalar(small);moon.scale.setScalar(small);halo.scale.setScalar(small);water.uniforms.uSunX.value=nx;
   clouds.forEach((c,i)=>{const [ph,yt0,yw0,z0,sz]=CLOUDS[i],z=-46-(i%4)*1.5,yt=Math.max(yt0,.3),yw=Math.max(yw0,.36),x=((ph+(still?0:t*(.004+(i%4)*.0017)))%1)*2.8-1.4;place(c,x,tall?yt:yw,z);const far_=(camera.position.z-z)/(camera.position.z+25)*sz*(tall?1.05:1);c.scale.set(far_,.6*far_,far_)});
-  gather=still?+(season==1):Math.max(0,Math.min(1,gather+(season==1?dt/9:-dt/5)));stormMat.color.copy(cloudMat.color).multiplyScalar(.82);stormMat.emissiveIntensity=cloudMat.emissiveIntensity;
-  storm.forEach((c,i)=>{const g=Math.max(0,Math.min(1,gather*1.9-((i*8)%27)/29));c.visible=g>0;if(!g)return;const k=g*g*(3-2*g),row=i%3,z=-41-row*1.4-(i%4)*.3,x=((Math.floor(i/3)/9+row*.037+(still?0:t*(.006+row*.002)))%1)*2.8-1.4;
-   place(c,x,(tall?.66:.67)+row*.12+((i*5)%7)*.008+(1-k)*.12,z);const f=(camera.position.z-z)/(camera.position.z+25)*(tall?1.6:2.15)*k;c.scale.set(f,.55*f,f)});
+  nextCloud-=dt;if(season!=1)nextCloud=0;else if(nextCloud<=0&&!still){const e=extra.find(e=>!e.on);if(e){const n=sent++;e.on=true;e.x=-1.28;e.y=[.84,.62,.95,.72,.52,.9,.67][n%7];e.size=[.9,.62,1.05,.75,.55][n%5];e.v=.075+(n%3)*.008;e.z=-46-(n%4)*1.5}nextCloud=2}
+  extra.forEach((e,i)=>{if(still){e.on=season==1&&i<10;e.x=-1+i*.22;e.y=[.84,.62,.95,.72,.52][i%5];e.size=.8;e.z=-46-(i%4)*1.5}else if(e.on){e.x+=e.v*dt;if(e.x>1.4)e.on=false}
+   e.c.visible=e.on;if(!e.on)return;place(e.c,e.x,tall?Math.max(e.y,.5):e.y,e.z);const f=(camera.position.z-e.z)/(camera.position.z+25)*e.size*(tall?1.05:1);e.c.scale.set(f,.6*f,f)});
   {const h=+hour.value,want=h<12?3:h<18.5?2:1;fleet.forEach((f,i)=>{const u=(still?f.start:t*f.speed+f.start),lap=Math.floor(u),k=u-lap;if(lap!==f.lap){f.lap=lap;f.on=i<want&&(season!=2||(!i&&Math.random()<.2))}if(season!=2&&i<want&&(k<.06||k>.94))f.on=true;
     f.o.visible=f.on;const x=k*2.7-1.35;place(f.o,f.dir>0?x:-x,tall?f.tall:f.y,-44);f.o.rotation.y=f.dir>0?0:Math.PI;f.o.scale.setScalar((tall?1:1.35)*f.size*(camera.position.z+44)/(camera.position.z-f.z));vapourStep(f,dt)})}}
 
