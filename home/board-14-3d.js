@@ -345,7 +345,7 @@ if(mapC)stage(mapC,new THREE.PerspectiveCamera(34,1,.1,90),(scene,camera)=>{
  for(const x of [-.07,.07]){part(lean,pill(.035,.15),'#27344f',x,.4,0).rotation.x=1.1;part(lean,pill(.03,.13),'#27344f',x,.31,.11).rotation.x=.25;part(lean,pill(.028,.17),'#f1ede4',x*1.6,.58,.09).rotation.x=1.2}
  bike.scale.setScalar(1.75);
  /* names sit above each town */
- const anchor=[[2.3,3.15,-3.9],[-2.9,2.2,-2.6],[2.55,2.35,-.2],[-2.9,2,1.6],[2.55,0,4.65]];
+ const anchor=[[2.3,3.15,-3.9],[-2.9,2.2,-2.6],[2.55,2.35,-.2],[-2.9,2,1.6],[2.55,2.55,3.55]];
  const labels=document.querySelector('#cities');labels.innerHTML=names.map(n=>`<span>${n}</span>`).join('');const tags=[...labels.children];
  let u=Math.min(1,(window.rideAt||0)/4),face=1,arrived=0;
  return(t,dt,aspect)=>{
