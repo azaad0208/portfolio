@@ -1848,3 +1848,7 @@ html body a.home-top:before,html body a.home-top:after,html body a.home-nav:befo
 
 /* phone: until the bar has reached the top it is only a title, with no arrow to open it */
 @media(max-width:900px){html body #trail:not(.stuck):not(.listed) #here:after{visibility:hidden}html body #trail:not(.stuck):not(.listed) #here{cursor:default}}
+
+/* pin pushed into the board: short, close shadow */
+.finale .tack{filter:drop-shadow(2px 3px 2px rgba(22,34,58,.25))}
+.finale .tack{top:-12px}

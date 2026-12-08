@@ -192,7 +192,7 @@ html[data-world="trail"] body .sp.folders button img{position:absolute!important
 html[data-world="trail"] body .sp.folders button[aria-pressed="true"]{translate:0 0}
 html[data-world="trail"] body .sp.folders button[aria-pressed="true"] img{filter:drop-shadow(18px 24px 13px rgba(20,24,90,.26))}
 html[data-world="trail"] body .crates .crate::before,html[data-world="trail"] body .sp.folders button::before{content:""!important;display:block!important;position:absolute!important;inset:auto!important;left:20%!important;top:2%!important;width:60%!important;height:46%!important;z-index:-1!important;pointer-events:none!important;border:0!important;transform:none!important;box-shadow:none!important;border-radius:0!important;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 100L50 0L100 100' fill='none' stroke='%238a6a47' stroke-width='2' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat!important}
-html[data-world="trail"] body .crates .crate::after,html[data-world="trail"] body .sp.folders button::after{content:""!important;display:block!important;position:absolute!important;inset:auto!important;left:calc(50% - 18px)!important;top:calc(2% - 25px)!important;width:33px!important;height:40px!important;z-index:2!important;border:0!important;transform:none!important;border-radius:0!important;box-shadow:none!important;pointer-events:none!important;background:url("../assets/pin.webp") 0 0/100% 100% no-repeat!important;filter:drop-shadow(4px 6px 4px rgba(20,24,90,.28))}
+html[data-world="trail"] body .crates .crate::after,html[data-world="trail"] body .sp.folders button::after{content:""!important;display:block!important;position:absolute!important;inset:auto!important;left:calc(50% - 18px)!important;top:calc(2% - 25px)!important;width:33px!important;height:40px!important;z-index:2!important;border:0!important;transform:none!important;border-radius:0!important;box-shadow:none!important;pointer-events:none!important;background:url("../assets/pin-in.webp") 0 0/100% 100% no-repeat!important;filter:drop-shadow(4px 6px 4px rgba(20,24,90,.28))}
 @media(prefers-reduced-motion:no-preference) and (hover:hover){
  html[data-world="trail"] body .sp.folders button.up:hover{animation:wallswing 2.2s ease-in-out}
  @keyframes wallswing{25%{transform:rotate(.55deg)}55%{transform:rotate(-.32deg)}80%{transform:rotate(.12deg)}}
@@ -220,3 +220,6 @@ html body dialog.slip>.pclip{position:absolute;left:0;margin:0;width:17px;height
 html body dialog.slip{overflow:visible}
 /* more room between the heading and the pins */
 html[data-world="trail"] body #skills .notehead{margin-bottom:48px}
+/* pins pushed into the wall: no metal point, and a short, close shadow */
+html body .tacked>.tack{filter:drop-shadow(2px 3px 2px #16223a40)}
+html[data-world="trail"] body .sp.folders button::after,html[data-world="trail"] body .crates .crate::after{filter:drop-shadow(2px 3px 2px #16223a4d)!important}

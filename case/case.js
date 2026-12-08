@@ -236,7 +236,7 @@ function enhance(doc){
 
  /* the finale of the story is one piece */
  const fin=qa('#learnings .work-section').find(s=>/Core Product Principle/.test(s.querySelector('h2').textContent));
- if(fin){const kids=qa(':scope>*:not(h2)',fin),box=el('div','finale');fin.append(box);box.append(...kids);const pin=el('img','tack');pin.src='../case/assets/pin.webp';pin.alt='';pin.setAttribute('aria-hidden','true');box.append(pin)}
+ if(fin){const kids=qa(':scope>*:not(h2)',fin),box=el('div','finale');fin.append(box);box.append(...kids);const pin=el('img','tack');pin.src='../case/assets/pin-in.webp';pin.alt='';pin.setAttribute('aria-hidden','true');box.append(pin)}
 
  /* storyboards: role tiles, and the line about the person goes under the pictures */
  qa('.sb>label').forEach(l=>l.insertAdjacentHTML('afterbegin',ic(roleKey(l.textContent))));

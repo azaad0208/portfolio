@@ -371,7 +371,7 @@ $$('.roadcard').forEach((c,i)=>{c.addEventListener('pointerdown',()=>{const h=hu
  const stop=c.closest('.stop');let was=stop.classList.contains('on');new MutationObserver(()=>{const now_=stop.classList.contains('on');if(now_&&!was&&!still){c.animate([{scale:.975,translate:'0 8px'},{scale:1,translate:'0 0'}],{duration:480,easing:'ease-out'});const h=hung.find(x=>x.node==c);if(h)h.v+=1.4;if(trail())sfx.paper()}was=now_}).observe(stop,{attributes:true,attributeFilter:['class']})});
 
 /* ---------- headings on a pinned note ---------- */
-const tack=()=>el('<img class="tack" src="assets/pin.webp" alt="" aria-hidden="true">');
+const tack=()=>el('<img class="tack" src="assets/pin-in.webp" alt="" aria-hidden="true">');
 const tackUp=(node,cls)=>{const w=el(`<div class="tacked ${cls}"></div>`);node.before(w);w.append(node,tack());return w};
 const noteHead=(h2,rest)=>{const w=tackUp(h2,'notehead'),paper=el('<div class="npaper"></div>');w.prepend(paper);paper.append(h2);hang(paper,rest,.8);return w};
 const workNote=noteHead($('#work .trail-only h2'),-.7);
