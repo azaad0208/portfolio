@@ -110,7 +110,7 @@ let amb=null,ambGain=null,ambTimer=0;
 function ambience(){const want=on&&trail()&&!document.hidden&&!$('#hud').open;
  if(!ac)return;
  if(!ambGain){ambGain=ac.createGain();ambGain.gain.value=0;ambGain.connect(master)}
- ambGain.gain.setTargetAtTime(want?1:0,ac.currentTime,want?1.2:.25);
+ ambGain.gain.setTargetAtTime(want?($('#campsite').getBoundingClientRect().top<innerHeight*.65?.26:1):0,ac.currentTime,want?1.2:.25);
  if(want&&!amb){
   /* a soft breeze */
   const wind=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain(),lfo=ac.createOscillator(),depth=ac.createGain();wind.buffer=noiseBuf;wind.loop=true;f.type='lowpass';f.frequency.value=420;g.gain.value=.05;lfo.frequency.value=.07;depth.gain.value=180;lfo.connect(depth).connect(f.frequency);wind.connect(f).connect(g).connect(ambGain);wind.start();lfo.start();amb=true;
@@ -120,6 +120,9 @@ function ambience(){const want=on&&trail()&&!document.hidden&&!$('#hud').open;
    note(bells[Math.floor(Math.random()*5)],2+Math.random()*2,2.6,.012);note(bells[Math.floor(Math.random()*5)],4.5+Math.random()*2,2.6,.009);
    if(Math.random()<.5)for(let i=0;i<3;i++)note(2700+Math.random()*500,3+i*.16,.12,.008)};
   phrase();ambTimer=setInterval(phrase,7000)}}
+/* at the camp the tune steps back, so the fire, birds, rain and thunder are heard; it never goes silent */
+setInterval(()=>{if(!ambGain||!(on&&trail()&&!document.hidden&&!$('#hud').open))return;const atCamp=$('#campsite').getBoundingClientRect().top<innerHeight*.65;
+ ambGain.gain.setTargetAtTime(atCamp?(window.campRain?.14:.26):1,ac.currentTime,.9)},300);
 const soundClick=$('.snd').onclick;$('.snd').onclick=e=>{soundClick.call($('.snd'),{target:$('.snd')});ambience()};
 $$('[data-w]').forEach(b=>b.addEventListener('click',ambience));document.addEventListener('visibilitychange',ambience);
 
@@ -261,7 +264,7 @@ $$('.campbtns button').forEach(b=>b.onclick=()=>document.dispatchEvent(new Custo
 let rainGain=null;
 setInterval(()=>{if(!ac)return;const want=on&&trail()&&!document.hidden&&window.campRain&&$('#campsite').getBoundingClientRect().top<innerHeight;
  if(!rainGain){if(!want)return;const s=ac.createBufferSource(),f=ac.createBiquadFilter();s.buffer=noiseBuf;s.loop=true;f.type='highpass';f.frequency.value=2400;rainGain=ac.createGain();rainGain.gain.value=0;s.connect(f).connect(rainGain).connect(master);s.start()}
- rainGain.gain.setTargetAtTime(want?.05:0,ac.currentTime,.4)},400);
+ rainGain.gain.setTargetAtTime(want?(performance.now()<(window.thunderUntil||0)?.018:.05):0,ac.currentTime,.4)},400);
 
 whereAmI();
 
@@ -446,14 +449,16 @@ for(let n=1;n<=7;n++)campSays['skip'+n]=n<3?[`${n} skip${n>1?'s':''}. Warming up
  let nextBird=0,nextFrog=0,nextCricket=0;
  setInterval(()=>{if(typeof ac=='undefined'||!ac)return;if(!bus)setup();
   const hear=on&&near&&!document.hidden,t=ac.currentTime,h=+hourEl.value,season=window.campSeason||0,night=h<18.8?0:h<28.3?1:.4;
-  bus.gain.setTargetAtTime(hear?1:0,t,.5);rainGain.gain.setTargetAtTime(season==1?(night?.09:.05):0,t,.8);
+  bus.gain.setTargetAtTime(hear?1:0,t,.5);rainGain.gain.setTargetAtTime(season==1?(night?.09:.05)*(performance.now()<(window.thunderUntil||0)?.4:1):0,t,.4);
   if(!hear)return;if(season==1){if(t>nextFrog){nextFrog=t+(night>=1?R(.2,.8):R(.9,2.4));frog(out(R(-.9,.9)),t+.05);if(Math.random()<(night>=1?.65:.25))frog(out(R(-.9,.9)),t+R(.15,.6))}return}if(season)return;
   if(night<1&&t>nextBird){nextBird=t+(h<11||h>28?R(1.2,3.4):R(4,9));birds[Math.floor(R(0,4))](out(R(-.9,.9)),t+.05);if(h<10&&Math.random()<.35)birds[Math.floor(R(0,4))](out(R(-.9,.9)),t+R(.4,.9))}
   if(night>=1){if(t>nextFrog){nextFrog=t+R(1.1,3.6);frog(out(R(-.8,.8)),t+.05)}if(t>nextCricket){nextCricket=t+R(.9,1.9);cricket(out(R(-1,1)),t+.05)}}
  },200);
  const hear=()=>typeof ac!='undefined'&&ac&&on&&near&&bus;
- document.addEventListener('camp-thunder',e=>{if(!hear())return;const {power,wait,pan}=e.detail,to=out(pan*.6),t=ac.currentTime+wait;
-  noise(to,t,.35,2600,300,.2*power,'lowpass',.03);noise(to,t+.05,R(2.6,3.8),420,60,.55*power,'lowpass',.06);noise(to,t+R(.5,.9),1.8,240,55,.32*power,'lowpass',.25)});
+ document.addEventListener('camp-thunder',e=>{if(!hear())return;const {wait,pan}=e.detail,power=Math.max(.7,e.detail.power),to=ac.createDynamicsCompressor(),t=ac.currentTime+wait;to.connect(out(pan*.6));
+  /* the rain draws back while the thunder rolls */
+  setTimeout(()=>window.thunderUntil=performance.now()+3200,wait*1000);
+  noise(to,t,.5,6000,700,.9*power,'lowpass',.03);noise(to,t+.05,R(2.8,4),1100,90,1.8*power,'lowpass',.05);noise(to,t+R(.5,.9),2.2,600,70,1.2*power,'lowpass',.25)});
  document.addEventListener('camp-fish',e=>{if(!hear())return;const to=out(R(-.6,.6)),t=ac.currentTime,up=e.detail=='up';noise(to,t,up?.16:.28,up?2400:1600,500,up?.035:.07,'lowpass');for(let i=0;i<(up?2:4);i++)note(to,t+R(.04,.3),.05,R(500,900),R(1000,1600),.012)});
 })();
 /* ---------- board 14 ---------- */
