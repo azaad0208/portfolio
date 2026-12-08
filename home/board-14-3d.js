@@ -123,7 +123,10 @@ function props(scene,r){
 /* a canvas that only draws while it is on screen */
 const LITE=matchMedia('(max-width:760px),(pointer:coarse)').matches;
 function stage(canvas,camera,setup){
- const near=new IntersectionObserver(es=>{if(es[es.length-1].isIntersecting){near.disconnect();build(canvas,camera,setup)}},{rootMargin:'900px'});near.observe(canvas);
+ let built=false;const go=()=>{if(built)return;built=true;near.disconnect();build(canvas,camera,setup)};
+ const near=new IntersectionObserver(es=>{if(es[es.length-1].isIntersecting)go()},{rootMargin:'900px'});near.observe(canvas);
+ /* the camp is the last thing on the page: get it ready quietly once the page has loaded, so nobody waits for it */
+ if(canvas.id=='campcanvas'){const soon=()=>setTimeout(()=>window.requestIdleCallback?requestIdleCallback(go,{timeout:3000}):go(),1500);document.readyState=='complete'?soon():addEventListener('load',soon,{once:true})}
 }
 function build(canvas,camera,setup){
  const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
@@ -131,7 +134,7 @@ function build(canvas,camera,setup){
  const scene=new THREE.Scene();
  const update=setup(scene,camera,renderer);let seen=false,last=0,w=0,h=0,time=0;
  new IntersectionObserver(es=>seen=es[0].isIntersecting).observe(canvas);
- renderer.setAnimationLoop(now=>{const dt=Math.min(.05,(now-last)/1000);last=now;if(!seen||!canvas.clientWidth)return;
+ renderer.setAnimationLoop(now=>{const dt=Math.min(.05,(now-last)/1000);last=now;const warm=canvas.id=='campcanvas'&&!window.campReady;if(!(seen||warm)||!canvas.clientWidth)return;
   if(canvas.clientWidth!=w||canvas.clientHeight!=h){w=canvas.clientWidth;h=canvas.clientHeight;renderer.setSize(w,h,false);if(camera.isPerspectiveCamera){camera.aspect=w/h;camera.updateProjectionMatrix()}}
   time+=dt;update(time,dt,w/h);renderer.render(scene,camera)});
 }
