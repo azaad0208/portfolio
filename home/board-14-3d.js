@@ -788,15 +788,16 @@ const fireLight=new THREE.PointLight('#ff8a2a',6,9,1.6);fireLight.position.y=.8;
   const h_=+hour.value,rest=season||(h_>=22&&h_<28.95);
   if(!still){
    if(rest&&(boatState=='sail'||boatState=='leave')){if(boatState=='sail')boatV=Math.abs(.48*Math.cos(boatClock*.12));boatState='dock';dockX=shore(boatDir)}
-   else if(!rest&&(boatState=='dock'||boatState=='moored')){boatState='leave';boatV=0;dockX=dockX>-3?1:-7}
+   else if(!rest&&(window.frost||0)<.15&&(boatState=='dock'||boatState=='moored')){boatState='leave';boatV=0;dockX=dockX>-3?1:-7}
    if(boatState=='sail'){boatClock+=dt;boatX=-3+Math.sin(boatClock*.12)*4;boatDir=Math.cos(boatClock*.12)>0?1:-1;boatV=Math.abs(.48*Math.cos(boatClock*.12))}
    else if(boatState=='dock'){if(glide(dockX,dt,2.2))boatState='moored'}
    else if(boatState=='leave'){if(glide(dockX,dt,1.4)){boatState='sail';boatClock=(dockX>-3?Math.PI/2:Math.PI*1.5)/.12}}}
   window.boatInfo={state:boatState,x:+boatX.toFixed(2),v:+boatV.toFixed(2)};
   /* on a tall phone screen the near edge is hidden by the tent and bike, so moor on the far bank */
   const berth=(boatState=='dock'||boatState=='moored')&&camera.aspect<.8?-8.6:-6;boat.position.z+=(berth-boat.position.z)*Math.min(1,dt*.7);
-  boat.position.x=boatX;boat.position.y=.05+Math.sin(t*1.6)*.02;boat.rotation.z=Math.sin(t*1.2)*(boatState=='moored'?.025:.04)-boatDir*Math.min(.06,boatV*.028);
-  water.uniforms.uWake.value=boatState=='moored'?.12:Math.min(1.5,.35+boatV)};
+  /* frozen water holds the boat still: no bob, rock or wake */
+  const loose=1-(window.frost||0);boat.position.x=boatX;boat.position.y=.05+Math.sin(t*1.6)*.02*loose;boat.rotation.z=Math.sin(t*1.2)*(boatState=='moored'?.025:.04)*loose-boatDir*Math.min(.06,boatV*.028);
+  water.uniforms.uWake.value=boatState=='moored'?.12*loose:Math.min(1.5,.35+boatV)};
  /* leaves and dust shaken out of a tree on a clear day */
  const leafShape=(()=>{const s=new THREE.Shape();s.moveTo(0,.07);s.quadraticCurveTo(.055,0,0,-.07);s.quadraticCurveTo(-.055,0,0,.07);return new THREE.ShapeGeometry(s,6)})();
  const leaves=Array.from({length:60},(_,i)=>{const o=new THREE.Mesh(leafShape,new THREE.MeshLambertMaterial({color:['#8fbf4a','#c9b13e','#5f9a45','#d98a35'][i%4],side:THREE.DoubleSide}));o.visible=false;scene.add(o);return {o,v:new THREE.Vector3(),age:9,seed:Math.random()*6}});
