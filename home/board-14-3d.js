@@ -1070,7 +1070,7 @@ if(shelfC)stage(shelfC,new THREE.PerspectiveCamera(28,1,.1,60),(scene,camera)=>{
   g.traverse(o=>o.userData.i=i);
   const row=i<4?0:1,n=i%4,before=thick.slice(row*4,row*4+n).reduce((a,b)=>a+b+.05,0);
   const home=new THREE.Vector3((row?-.7:-1.92)+before+w/2,(row?-2.13:.07)+h/2,-.02);g.position.copy(home);
-  return {g,home,h,k:0}});
+  return {g,home,h,w,face:back_.map.image,k:0}});
  /* toy figures: big heads, small bodies, with necks, hands and boots */
  const eyes=(head,y=0,c='#16181f',glow)=>{for(const x of [-.085,.085]){part(head,ball(.038),std(c,{roughness:.15,emissive:glow||'#000000',emissiveIntensity:glow?1.4:0}),x,y,.212);part(head,ball(.012),'#ffffff',x+.012,y+.014,.246)}};
  const blush=h=>{for(const x of [-.15,.15])part(h,ball(.03),std('#ff9a9a',{roughness:.8}),x,-.08,.18,1,.6,.4)};
@@ -1169,46 +1169,13 @@ if(shelfC)stage(shelfC,new THREE.PerspectiveCamera(28,1,.1,60),(scene,camera)=>{
  jar.traverse(m=>m.userData.toy=toys.length);toys.push({g:jar,base:-2.13,hit:0,jar:true});
  window.assetBag=Object.assign(window.assetBag||{},{shelf:{models:{'toy-astronaut':toys[0].g,'toy-bat-hero':toys[1].g,'toy-green-elder':toys[2].g,'toy-hunter':toys[3].g,'toy-motorcycle':toys[4].g,'fish-bowl':jar,'bookcase-full':scene},art:{'fighter-fish':betta.image}}});
  let sel=window.bookAt||0,hover=-1,now=0,over=-1;
- /* on a phone the picked book itself comes forward, its cover swings open, and the notes are on its pages */
- const PW=3,PH=4.1,narrow=matchMedia('(max-width:760px)');
- const reader=group(scene);reader.visible=false;
- const draw=(i,page)=>tex(600,820,(g,w,h)=>{const k=kit[i];g.fillStyle='#fffcf0';g.fillRect(0,0,w,h);const sh=g.createLinearGradient(0,0,70,0);sh.addColorStop(0,'#b9ae92');sh.addColorStop(1,'#fffcf000');g.fillStyle=sh;g.fillRect(0,0,70,h);
-  let y=70;const x=52,max=w-92;g.textBaseline='alphabetic';g.textAlign='left';
-  const wrap_=(text,font,color,lh,indent=0,dot)=>{g.font=font;g.fillStyle=color;let ln='',first=true;const flush=()=>{if(dot&&first){g.beginPath();g.arc(x+6,y-9,4.5,0,7);g.fill()}g.fillText(ln.trim(),x+indent,y);y+=lh;ln='';first=false};
-   for(const word of text.split(' ')){if(g.measureText(ln+word).width>max-indent&&ln)flush();ln+=word+' '}flush()};
-  const head=t=>{y+=22;wrap_(t,'600 34px "Shantell Sans",cursive',books[i],46)},body=t=>wrap_(t,'30px Georgia,serif','#1b1f4d',42),list=a=>a.forEach(t=>wrap_(t,'30px Georgia,serif','#1b1f4d',41,28,true));
-  if(!page){wrap_(k[0],'600 56px Georgia,serif','#14185a',58);wrap_(k[1],'italic 28px Georgia,serif','#565b86',38);g.fillStyle='#c9a24a';g.fillRect(x,y-10,150,4);y+=16;head('Why I reach for it');list(k[2]);head('Where it sits in my work');body(more[i][0])}
-  else{head('How I use it');list(k[3]);head('What I make with it');body(more[i][1]);head('One habit');body(more[i][2]);y+=18;g.font='500 29px "Shantell Sans",cursive';const words=k[4].split(' ');let n=1,l='';for(const wd of words){if(g.measureText(l+wd).width>max-30){n++;l=''}l+=wd+' '}
-   g.fillStyle='#fff1a8';g.fillRect(x-6,y-6,max+12,n*40+26);y+=34;const keep=x;wrap_(k[4],'500 29px "Shantell Sans",cursive','#14185a',40,12)}
-  g.font='22px Georgia,serif';g.fillStyle='#8a86a0';g.textAlign='center';g.fillText(page?'2':'1',w/2,h-24)});
- const flat_=t=>new THREE.MeshBasicMaterial({map:t,toneMapped:false}),cloth_=std('#ffffff',{roughness:.7});
- const slab=(p,w,h,d,m,x,y,z)=>{const o=new THREE.Mesh(box(w,h,d),m);o.position.set(x,y,z);p.add(o);return o};
- slab(reader,PW+.16,PH+.16,.07,cloth_,0,0,-.06);slab(reader,PW+.04,PH+.02,.1,std('#f0e8d2',{roughness:.9}),.02,0,.02);
- const sheet=new THREE.Mesh(new THREE.PlaneGeometry(PW,PH),flat_(null));sheet.position.z=.081;reader.add(sheet);
- const leafG=group(reader,-PW/2,0,.1),leafF=new THREE.Mesh(new THREE.PlaneGeometry(PW,PH),flat_(null)),leafB=new THREE.Mesh(new THREE.PlaneGeometry(PW,PH),new THREE.MeshBasicMaterial({color:'#efe8d4',toneMapped:false}));leafF.position.x=leafB.position.x=PW/2;leafB.rotation.y=Math.PI;leafG.add(leafF,leafB);leafG.visible=false;
- const hinge=group(reader,-PW/2-.04,0,.15),coverOut=std('#ffffff',{roughness:.6,metalness:.08}),endpaper=std('#e9dcc0',{roughness:.9});
- slab(hinge,PW+.12,PH+.16,.06,[cloth_,cloth_,cloth_,cloth_,coverOut,endpaper],(PW+.12)/2,0,0);
- const rd={open:false,i:0,page:0,k:0,turn:1,dir:1};
- const tell=()=>document.dispatchEvent(new CustomEvent('reader-state',{detail:{open:rd.open,page:rd.page,i:rd.i}}));
- const dress=i=>{rd.i=i;cloth_.map=tex(256,256,(g,a,b)=>cloth(g,a,b,books[i]));coverOut.map=coverTex(kit[i][0],kit[i][1],books[i]);cloth_.needsUpdate=coverOut.needsUpdate=true};
- const show=()=>{sheet.material.map=draw(rd.i,rd.page);sheet.material.needsUpdate=true};
- const openRead=()=>{if(!narrow.matches||rd.open)return;rd.open=true;rd.page=0;rd.k=0;rd.turn=1;dress(sel);show();reader.visible=true;swish(.07,700,2100,.4,.35);tell()};
- const flip=d=>{if(!rd.open)return;let n=rd.page+d,i=rd.i;if(n>1){document.dispatchEvent(new CustomEvent('book-pick',{detail:(i+1)%kit.length}));return}if(n<0){document.dispatchEvent(new CustomEvent('book-pick',{detail:(i+kit.length-1)%kit.length}));return}
-  const old=draw(rd.i,rd.page);rd.page=n;show();rd.dir=d;rd.turn=0;leafF.material.map=d>0?old:draw(rd.i,n);if(d<0){sheet.material.map=old}leafF.material.needsUpdate=true;swish(.06,900,2200,.3,0);tell()};
- document.addEventListener('book-open',openRead);document.addEventListener('book-close',()=>{if(!rd.open)return;rd.open=false;swish(.05,1800,600,.3,0);tell()});
- document.addEventListener('book-step',e=>flip(e.detail));narrow.addEventListener('change',()=>{rd.open=false;rd.k=0;reader.visible=false;tell()});
- const from_=new THREE.Vector3(),to_=new THREE.Vector3();
- const readStep=(t,dt)=>{if(!reader.visible){list.forEach(b=>b.g.visible=true);return}
-  rd.k=Math.max(0,Math.min(1,rd.k+(rd.open?dt/1.15:-dt/.7)));if(still)rd.k=rd.open?1:0;
-  if(!rd.open&&rd.k<=0){reader.visible=false;list.forEach(b=>b.g.visible=true);return}
-  const ease=x=>x*x*(3-2*x),come=ease(Math.min(1,rd.k/.5)),swing=ease(Math.max(0,(rd.k-.38)/.62)),b=list[rd.i];
-  list.forEach((o,n)=>o.g.visible=n!=rd.i);
-  from_.copy(b.g.position);to_.set(.1,.22,3.1);reader.position.lerpVectors(from_,to_,come);reader.scale.setScalar((b.h*1.12/PH)*(1-come)+come);reader.rotation.y=(still?0:Math.sin(t*.8)*.02);
-  hinge.rotation.y=-Math.PI*.96*swing;hinge.scale.x=Math.max(.001,1-ease(Math.max(0,(swing-.45)/.55)));
-  if(rd.turn<1){rd.turn=Math.min(1,rd.turn+dt/.65);const e=ease(rd.turn);leafG.visible=rd.turn<1;leafG.rotation.y=rd.dir>0?-Math.PI*e:-Math.PI*(1-e);if(rd.turn>=1&&rd.dir<0)show()}else leafG.visible=false};
-
+/* phones open books in book-phone.js; it asks here where each spine sits and hides the one that is out */
+ const narrow=matchMedia('(max-width:760px)');let outBook=-1;
+ window.shelfBook={face:i=>list[i].face,out:i=>{outBook=i},
+  rect:i=>{const b=list[i],z=b.home.z+.563,at=(x,y)=>{const v=new THREE.Vector3(x,y,z).project(camera);return {x:(v.x+1)/2*shelfC.clientWidth,y:(1-v.y)/2*shelfC.clientHeight}};
+   const a=at(b.home.x-b.w/2,b.home.y+b.h/2),c=at(b.home.x+b.w/2,b.home.y-b.h/2);return {x:a.x,y:a.y,w:c.x-a.x,h:c.y-a.y}}};
  const poke=i=>{const o=toys[i];if(!o||now-o.hit<.5&&o.hit)return;o.hit=now||.01;if(o.bike){tone(80,.18,.12,55,'sawtooth');tone(95,.14,.08,60,'sawtooth',.12)}else{tone(520+i*90,.09,.05,880+i*60,'sine');tone(700+i*60,.07,.03,500,'sine',.09)}};
- document.addEventListener('book-show',e=>{sel=e.detail;poke(Math.floor(Math.random()*4));if(!narrow.matches)return;if(!rd.open)setTimeout(openRead,380);else if(rd.i!=sel){dress(sel);rd.page=0;rd.k=0;rd.turn=1;show();swish(.06,700,2100,.35,0);tell()}});
+ document.addEventListener('book-show',e=>{sel=e.detail;poke(Math.floor(Math.random()*4))});
  const ray=new THREE.Raycaster(),ptr=new THREE.Vector2();
  const find=e=>{const r=shelfC.getBoundingClientRect();ptr.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(ptr,camera);
   const h=ray.intersectObjects([...list.map(b=>b.g),...toys.map(o=>o.g)],true)[0];return h?h.object.userData:{}};
@@ -1216,15 +1183,14 @@ if(shelfC)stage(shelfC,new THREE.PerspectiveCamera(28,1,.1,60),(scene,camera)=>{
  shelfC.addEventListener('pointermove',e=>{const r=shelfC.getBoundingClientRect();look=(e.clientX-r.left)/r.width-.5;const d=find(e),i=d.i??-1,toy=d.toy??-1;
   if(i!=hover){hover=i;if(i>=0)hiss(.05,.1,1500,700)}if(toy!=over){over=toy;if(toy>=0&&!toys[toy].jar)poke(toy)}shelfC.style.cursor=i>=0||toy>=0?'pointer':'default'});
  shelfC.addEventListener('pointerleave',()=>{hover=over=-1;look=0});
- shelfC.addEventListener('click',e=>{if(rd.open){const r=shelfC.getBoundingClientRect();return flip(e.clientX-r.left>r.width*.4?1:-1)}const d=find(e);if(d.toy!=null){const o=toys[d.toy];if(o.jar){if(++taps%3==0&&!still){feed();return}o.hit=now||.01;if(!still&&!trick){const jump=taps%3==2;trick={kind:jump?'jump':'look',k:0,len:jump?1.1:1.8};bowlSay(taps==1?['Oh, you noticed!']:jump?['Ta-da!','Did you see that jump?','Splash!']:['Oh, you noticed!','Hi there 👋','Blub blub','Yes? I’m listening'],jump?1200:1900)}const at=ray.intersectObject(o.g,true)[0];if(at){const v=o.g.worldToLocal(at.point.clone());tapAt.set(Math.max(-.19,Math.min(.19,v.x)),Math.max(.17,Math.min(.46,v.y)))}for(const [w,v] of [[0,1],[.17,.7]]){tone(2350,.16,.07*v,2300,'sine',w);tone(3870,.09,.035*v,3820,'sine',w);hiss(.012,.07*v,5200,4200,'bandpass',w,6)}}else poke(d.toy)}else if(d.i!=null)document.dispatchEvent(new CustomEvent(d.i==sel?'book-open':'book-pick',{detail:d.i}))});
+ shelfC.addEventListener('click',e=>{const d=find(e);if(d.toy!=null){const o=toys[d.toy];if(o.jar){if(++taps%3==0&&!still){feed();return}o.hit=now||.01;if(!still&&!trick){const jump=taps%3==2;trick={kind:jump?'jump':'look',k:0,len:jump?1.1:1.8};bowlSay(taps==1?['Oh, you noticed!']:jump?['Ta-da!','Did you see that jump?','Splash!']:['Oh, you noticed!','Hi there 👋','Blub blub','Yes? I’m listening'],jump?1200:1900)}const at=ray.intersectObject(o.g,true)[0];if(at){const v=o.g.worldToLocal(at.point.clone());tapAt.set(Math.max(-.19,Math.min(.19,v.x)),Math.max(.17,Math.min(.46,v.y)))}for(const [w,v] of [[0,1],[.17,.7]]){tone(2350,.16,.07*v,2300,'sine',w);tone(3870,.09,.035*v,3820,'sine',w);hiss(.012,.07*v,5200,4200,'bandpass',w,6)}}else poke(d.toy)}else if(d.i!=null){if(narrow.matches)document.dispatchEvent(new CustomEvent('book-phone',{detail:d.i}));else document.dispatchEvent(new CustomEvent(d.i==sel?'book-open':'book-pick',{detail:d.i}))}});
  let cx=0;
  return(t,dt,aspect)=>{now=t;
   const tan=Math.tan(camera.fov*Math.PI/360),dist=Math.max(2.68/tan,2.72/(tan*aspect))+.7;cx+=((still?0:look*.7)-cx)*.06;camera.position.set(cx,.25,dist);camera.lookAt(0,0,0);
   /* the picked book leaves the shelf, comes to the front and shows its whole cover */
-  list.forEach((b,i)=>{const want=i==sel?1:0;b.k+=(want-b.k)*(still?1:Math.min(1,dt*4.2));const k=b.k,out=Math.min(1,k*2),fly=Math.max(0,(k-.2)/.8),f=fly*fly*(3-2*fly),lift=i==hover&&i!=sel?1:0;
+  list.forEach((b,i)=>{const want=i==sel&&!narrow.matches?1:0;b.g.visible=!(narrow.matches&&i==outBook);b.k+=(want-b.k)*(still?1:Math.min(1,dt*4.2));const k=b.k,out=Math.min(1,k*2),fly=Math.max(0,(k-.2)/.8),f=fly*fly*(3-2*fly),lift=i==hover&&i!=sel?1:0;
    b.g.position.set(b.home.x,b.home.y+k*.09,b.home.z+k*.78+lift*.18);
    b.g.rotation.set(-lift*.1,0,0);b.g.scale.setScalar(1+k*.045)});
-  readStep(t,dt);
   /* stiff pop toys: they hop and rock in one piece */
   toys.forEach(o=>{const k=o.hit?t-o.hit:9,live=k<1.4&&!still,d=live?Math.exp(-k*3.2):0;
    if(o.jar){swimStep(t,dt,d);rippleStep(k);return}

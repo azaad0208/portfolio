@@ -1,0 +1,29 @@
+/* phone book: no 3D stacking, each moving part is drawn flat with its own perspective so nothing flickers through anything else */
+.shelfstage{position:relative}
+.pbook{position:absolute;z-index:6}
+.pbook[hidden]{display:none}
+.pwrap{position:absolute;left:50%;top:50%;width:0;height:0;transform-origin:0 0}
+.pbook .pb{position:absolute;left:-176px;top:-130px;width:352px;height:260px}
+.pbook .phalf,.pbook .pcover{position:absolute;top:0;width:176px;height:260px}
+.pbook .phalf{background:var(--c)}
+.pbook .phalf.r{left:176px;border-radius:0 7px 7px 0;transform-origin:0 50%}
+.pbook .phalf.l{left:0;border-radius:7px 0 0 7px;transform-origin:100% 50%}
+.pbook .pcover{left:176px;transform-origin:0 50%}
+.pbook .pcover canvas{display:block;width:100%;height:100%;border-radius:0 7px 7px 0}
+.pbook .pspine{position:absolute;left:0;top:0;transform-origin:0 0;border-radius:2px}
+.pbook .pfloor{position:absolute;left:8px;right:8px;bottom:-4px;height:20px;border-radius:50%;background:#0009;filter:blur(10px)}
+html body .pbook .ppage{position:absolute;overflow:hidden;background:#fffcf0;color:#14185a;font-family:Supreme,sans-serif;line-height:1.28;text-align:left}
+html body .pbook .r .ppage{inset:7px 8px 7px 0;box-shadow:inset 18px 0 16px -12px #0000004d,2px 0 0 #d9d3c0,3px 0 0 #fbf7ea,5px 0 0 #d9d3c0}
+html body .pbook .l .ppage{inset:7px 0 7px 8px;box-shadow:inset -18px 0 16px -12px #0000004d,-2px 0 0 #d9d3c0,-3px 0 0 #fbf7ea,-5px 0 0 #d9d3c0}
+html body .pbook .pfill{display:flow-root;padding:8px 9px 0 10px}
+html body .pbook .ppage :is(h5,h6,p,ul,li){margin:0;padding:0;font-size:1em;line-height:inherit;letter-spacing:0}
+html body .pbook .ppage h5{font:400 1.9em/1.05 Gambarino,serif;color:#14185a}
+html body .pbook .ppage .psub{color:#4d527f;margin-top:2px;padding-bottom:5px;border-bottom:1.2px solid #c9a24a}
+html body .pbook .ppage h6{font:500 1.04em/1.22 "Shantell Sans",cursive;color:#2b3bd6;margin-top:.5em}
+html body .pbook .r .pfill>h6:first-child{margin-top:0}
+html body .pbook .ppage ul{list-style:none}
+html body .pbook .ppage li{position:relative;padding-left:10px;margin-top:1px}
+html body .pbook .ppage li::before{content:"";position:absolute;left:1.5px;top:.52em;width:3.2px;height:3.2px;border-radius:50%;background:#ff8cc6}
+html body .pbook .ppage .phabit{font:500 1em/1.3 "Shantell Sans",cursive;background:#fff1a8;margin:6px -3px 0;padding:4px 5px}
+html body .pbook .ppage b{position:absolute;left:0;right:0;bottom:3px;text-align:center;font:400 8px Supreme,sans-serif;color:#8a86a0}
+@media (min-width:761px){.pbook{display:none}}
