@@ -71,4 +71,4 @@ dialog.slip{position:fixed;inset:0;margin:auto;height:fit-content}
 /* the place ribbon sits on top of the tape, never under it */
 html body .stop .flag{z-index:3}
 /* phone: the egg "Found" caption needs room to breathe (the egg box is zoomed down, so these are bigger than they look) */
-@media (max-width:760px){html body .campsite .eggdrop>.eggnote{padding:9px 16px;font-size:15px;line-height:1.35;border-radius:16px;text-wrap:balance}}
+@media (max-width:760px){html body #campsite .eggdrop>.eggnote{padding:9px 16px;font-size:15px;line-height:1.35;border-radius:16px;max-width:none;white-space:nowrap;text-align:center}}
