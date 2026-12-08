@@ -68,3 +68,5 @@ html body .tome .spread{background:var(--c)!important}
 html body .tome .spread>.pg.lft,html body .tome .opener>.inside>.pg{background:linear-gradient(90deg,#fffdf4 88%,#f4eedc 95%,#e2dac4)!important;box-shadow:none!important}
 html body .tome .spread>.pg.rgt,html body .tome .spread.shut>.pg.rgt{background:linear-gradient(270deg,#fffdf4 88%,#f4eedc 95%,#e2dac4)!important;box-shadow:none!important}
 dialog.slip{position:fixed;inset:0;margin:auto;height:fit-content}
+/* the place ribbon sits on top of the tape, never under it */
+html body .stop .flag{z-index:3}
