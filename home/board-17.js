@@ -109,7 +109,8 @@ const kit=[
 let amb=null,ambGain=null,ambTimer=0;
 function ambience(){const want=on&&trail()&&!document.hidden&&!$('#hud').open;
  if(!ac)return;
- if(!ambGain){ambGain=ac.createGain();ambGain.gain.value=0;ambGain.connect(master)}
+ /* the trim sets how loud the music is overall (1 = the old level) */
+ if(!ambGain){ambGain=ac.createGain();ambGain.gain.value=0;const trim=ac.createGain();trim.gain.value=.75;ambGain.connect(trim).connect(master)}
  ambGain.gain.setTargetAtTime(want?($('#campsite').getBoundingClientRect().top<innerHeight*.65?.26:1):0,ac.currentTime,want?1.2:.25);
  if(want&&!amb){
   /* a soft breeze */
