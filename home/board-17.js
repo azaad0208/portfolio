@@ -81,7 +81,7 @@ const walls11=[
  {pic:photoNote(walls[3][0],'Vernac'),d:'Finding where people get stuck, then <mark>proving the fix</mark>. Language is a usability problem too.',t:'Fixes and checks',n:['New support ticket flow: team <b>25%+ faster</b>','Dealers off calls and WhatsApp: about <b>80%</b> less manual work','Vernac shows a layout in <b>another language</b> before build','Spot text that overflows; brand names stay as they are'],a:[builds[3].url,'See Vernac']}
 ];
 /* the opened document: title, text, a photo held on by a paper clip, and a sticky note. Used by the desktop panel and the phone slip. */
-const PCLIP='<svg class="pclip" viewBox="0 0 26 72" aria-hidden="true"><path d="M7 46V15a6 6 0 0 1 12 0v40a9 9 0 0 1-18 0V20" fill="none" stroke="#4a5273" stroke-width="3.6" stroke-linecap="round"/><path d="M7 46V15a6 6 0 0 1 12 0" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1" stroke-linecap="round"/></svg>';
+const PCLIP='<svg class="pclip" viewBox="0 0 26 72" aria-hidden="true"><g transform="rotate(180 13 36)" fill="none" stroke-linecap="round"><path d="M7 46V15a6 6 0 0 1 12 0v40a9 9 0 0 1-18 0V48" stroke="#555c6d" stroke-width="2.8"/><path d="M7 46V15a6 6 0 0 1 12 0v40a9 9 0 0 1-18 0V48" stroke="#9aa1b1" stroke-width="1.7"/><path d="M7 46V15a6 6 0 0 1 12 0v40a9 9 0 0 1-18 0V48" stroke="#fff" stroke-width="0.65" stroke-opacity=".85" transform="translate(-.4 -.3)"/></g></svg>';
 const addClips=root=>root.querySelectorAll('.pphoto').forEach(f=>{if(!f.querySelector('.pclip'))f.insertAdjacentHTML('beforeend',PCLIP)});
 const sheetInner=(w,i)=>`<div class="pmain"><h3>${skills[i][0]}</h3><p>${w.d}</p></div>${w.pic.replace('pinned shot','pphoto')}<div class="pnote"><h4>${w.t}</h4>${bullets(w.n)}${w.a?`<a href="${w.a[0]}"${w.a[0].startsWith('http')?' target="_blank" rel="noopener"':''}>${w.a[1]}</a>`:''}</div>`;
 sign=function(i){if(i==signAt)return;signAt=i;$$('#post button').forEach((b,k)=>b.setAttribute('aria-pressed',k==i));requestAnimationFrame(()=>$$('#post button').forEach(b=>b._run&&b._run()));const w=walls11[i];
@@ -145,13 +145,13 @@ if(USE_FOLDERS){sp.className='sp folders';
 else{sp.className='sp';sp.innerHTML=signpostMarkup()}
 const boards=$$('#post button');
 /* folders (desktop): the cover swings open a little and the papers rise, on hover and on the chosen one */
-if(USE_FOLDERS){const FR=12,ease=x=>x*x*(3-2*x);
+if(USE_FOLDERS){const FR=12,ease=x=>1-(1-x)*(1-x),frames=[];
  boards.forEach((b,i)=>{const im=b.querySelector('img');b._c=0;b._hover=false;
   const draw=()=>{const f=Math.round(ease(b._c)*FR),src=f?`assets/folders/folder${i}-o${f}.webp?v=8`:`assets/folders/folder${i}-4.webp?v=8`;if(b._src!==src){b._src=src;im.src=src}};
-  b._run=()=>{if(b._raf)return;let was=performance.now();const step=now=>{const dt=Math.min(50,Math.max(0,(now||was)-was));was=now||was;const goal=(b._hover||b.getAttribute('aria-pressed')=='true')?1:0;b._c=still?goal:b._c+Math.sign(goal-b._c)*Math.min(Math.abs(goal-b._c),dt/520);draw();b._raf=b._c!==goal?requestAnimationFrame(step):0};b._raf=requestAnimationFrame(step)};
+  b._run=()=>{if(b._raf)return;let was=performance.now();const step=now=>{const dt=Math.min(50,Math.max(0,(now||was)-was));was=now||was;const goal=(b._hover||b.getAttribute('aria-pressed')=='true')?1:0;b._c=still?goal:b._c+Math.sign(goal-b._c)*Math.min(Math.abs(goal-b._c),dt/260);draw();b._raf=b._c!==goal?requestAnimationFrame(step):0};b._raf=requestAnimationFrame(step)};
   b.addEventListener('pointerenter',e=>{if(e.pointerType=='touch'||!b.classList.contains('up'))return;b._hover=true;b._run()});
   b.addEventListener('pointerleave',()=>{b._hover=false;b._run()})});
- new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting)return;o.disconnect();for(let k=1;k<=FR;k++)for(let i=0;i<4;i++)new Image().src=`assets/folders/folder${i}-o${k}.webp?v=8`},{threshold:.1}).observe(sp)}
+ new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting)return;o.disconnect();for(let k=1;k<=FR;k++)for(let i=0;i<4;i++){const f=new Image();f.src=`assets/folders/folder${i}-o${k}.webp?v=8`;f.decode().catch(()=>{});frames.push(f)}},{threshold:.1}).observe(sp)}
 boards.forEach((b,i)=>{b.onclick=()=>sign(i);
  b.onpointerenter=()=>{if(!b.classList.contains('up'))return;sign(i);if(USE_FOLDERS||still)return;knock(i);b.animate([{rotate:'0deg'},{rotate:'-2.2deg'},{rotate:'1.5deg'},{rotate:'-.7deg'},{rotate:'0deg'}],{duration:640,easing:'ease-out'})}});
 new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting)return;o.disconnect();boards.forEach((b,i)=>setTimeout(()=>{b.classList.add('up');trail()&&knock(i)},still?0:i*240))},{threshold:.35}).observe(sp);
@@ -311,7 +311,10 @@ const ways=el(`<div class="ways"><div class="crates">${walls11.map((w,i)=>`<butt
 $('#post').closest('.signs').after(ways);
 {const slip=el(`<dialog class="slip" aria-label="Details"><button class="slipx" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="slipbody"></div></dialog>`),body=slip.querySelector('.slipbody');document.body.append(slip);
  const crates=[...ways.querySelectorAll('.crate')],imgs=crates.map(c=>c.querySelector('img'));
- const open=i=>{const w=walls11[i];body.innerHTML=USE_FOLDERS?`<div class="psheet">${sheetInner(w,i)}</div>`:`<h3>${skills[i][0]}</h3><p class="slipd">${w.d}</p><h4>${w.t}</h4>${bullets(w.n)}${w.a?`<a class="slipa" href="${w.a[0]}"${w.a[0].startsWith('http')?' target="_blank" rel="noopener"':''}>${w.a[1]}</a>`:''}`;if(USE_FOLDERS)addClips(body);slip.showModal();body.scrollTop=0;sfx.paper();knock(i)};
+ /* phone: the clip sits on the slip itself, outside the scrolling part, so it can wrap the paper's edge */
+ const edgeClip=()=>{const c=body.querySelector('.pclip'),f=body.querySelector('.pphoto');if(!c||!f)return;slip.append(c);let y=f.offsetHeight*.4;for(let e=f;e&&e!==slip;e=e.offsetParent)y+=e.offsetTop;
+  const put=()=>{c.style.top=y-24-body.scrollTop+'px';c.style.opacity=body.scrollTop>f.offsetHeight*.6?0:1};put();body.onscroll=put;f.querySelector('img')?.addEventListener('load',()=>{if(!c.isConnected)return;y=f.offsetHeight*.4;for(let e=f;e&&e!==slip;e=e.offsetParent)y+=e.offsetTop;put()})};
+ const open=i=>{const w=walls11[i];body.innerHTML=USE_FOLDERS?`<div class="psheet">${sheetInner(w,i)}</div>`:`<h3>${skills[i][0]}</h3><p class="slipd">${w.d}</p><h4>${w.t}</h4>${bullets(w.n)}${w.a?`<a class="slipa" href="${w.a[0]}"${w.a[0].startsWith('http')?' target="_blank" rel="noopener"':''}>${w.a[1]}</a>`:''}`;slip.querySelectorAll(':scope>.pclip').forEach(c=>c.remove());if(USE_FOLDERS)addClips(body);slip.showModal();body.scrollTop=0;if(USE_FOLDERS)edgeClip();sfx.paper();knock(i)};
  crates.forEach((c,i)=>c.onclick=()=>open(i));
  /* the slip leaves as gently as it arrives */
  const shut=()=>{if(!slip.open||slip.classList.contains('bye'))return;sfx.paper();if(still)return slip.close();slip.classList.add('bye');setTimeout(()=>{slip.classList.remove('bye');slip.close()},280)};
