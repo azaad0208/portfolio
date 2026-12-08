@@ -489,7 +489,7 @@ if(campC)stage(campC,new THREE.PerspectiveCamera(36,1,.1,200),(scene,camera,rend
  const spill=new THREE.Mesh(new THREE.PlaneGeometry(1.9,1.5),new THREE.MeshBasicMaterial({map:spillTex,color:'#ffab45',transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending}));spill.rotation.x=-Math.PI/2;spill.position.set(0,.028,.6);tent.add(spill);
  const lantern=new THREE.PointLight('#ffb347',0,4,1.5);lantern.position.set(0,.7,.5);tent.add(lantern);tagAll(tent,'tent');
  /* campfire */
- const fire=group(scene,-.55,0,.9);
+ const fire=group(scene,-.55,0,.9);fire.renderOrder=10;/* flames paint over anything behind them (fish, ripples, ice cracks) */
  for(let i=0;i<11;i++){const a=i/11*Math.PI*2;add(fire,new THREE.DodecahedronGeometry(.13),flat('#8f8a82'),Math.cos(a)*.55,.07,Math.sin(a)*.55)}
  for(let i=0;i<4;i++){const l=add(fire,new THREE.CylinderGeometry(.075,.085,.85,8),flat('#6e4326'),0,.16,0);l.rotation.set(0,i*Math.PI/4,Math.PI/2-.18)}
  const flames=[['#ff5a1f',.3,.9,0,0],['#ff8a1f',.2,.72,.14,.06],['#ff9d2a',.18,.62,-.15,.02],['#ffc23d',.15,.6,.02,.1],['#fff0a8',.08,.36,0,.14]].map(([c,r,h,x,z])=>{const g=new THREE.ConeGeometry(r,h,9);g.translate(0,h/2,0);const m=new THREE.Mesh(g,glow(c,{transparent:true,opacity:.9}));m.position.set(x,.15,z);m.userData.k='fire';fire.add(m);return m});
