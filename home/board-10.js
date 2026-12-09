@@ -88,7 +88,7 @@ function music(){if(!on||root.dataset.world!='game'||document.hidden||$('#hud').
   if(s==0||s==8)tone(110,.12,.12,42,'sine',w);
   nextAt+=step;beat++}}
 $('.snd').onclick=e=>{if(!ac){ac=new AudioContext();master=ac.createGain();master.gain.value=.8;master.connect(ac.destination);noiseBuf=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate);const a=noiseBuf.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1}
- ac.resume();on=!on;e.target.textContent=on?'Sound on':'Turn sound on';e.target.setAttribute('aria-pressed',on);clearInterval(seq);if(on){nextAt=0;seq=setInterval(music,80);sfx.lock()}else ac.suspend()};
+ on=!on;/* iPhone: play even in silent mode, only while the visitor has sound switched on */if(navigator.audioSession)navigator.audioSession.type=on?'playback':'auto';ac.resume();e.target.textContent=on?'Sound on':'Turn sound on';e.target.setAttribute('aria-pressed',on);clearInterval(seq);if(on){nextAt=0;seq=setInterval(music,80);sfx.lock()}else ac.suspend()};
 let lastY=scrollY,lastTick=0;
 addEventListener('scroll',()=>{if(!on||root.dataset.world!='game')return;const now=performance.now();if(Math.abs(scrollY-lastY)>90&&now-lastTick>70){sfx.scrub();lastY=scrollY;lastTick=now}},{passive:true});
 
