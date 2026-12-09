@@ -159,8 +159,8 @@ if(USE_FOLDERS){const FR=12,ease=x=>1-(1-x)*(1-x),frames=[];
 boards.forEach((b,i)=>{b.onclick=()=>sign(i);
  b.onpointerenter=()=>{if(!b.classList.contains('up'))return;sign(i);if(USE_FOLDERS||still)return;knock(i);b.animate([{rotate:'0deg'},{rotate:'-2.2deg'},{rotate:'1.5deg'},{rotate:'-.7deg'},{rotate:'0deg'}],{duration:640,easing:'ease-out'})}});
 new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting)return;o.disconnect();boards.forEach((b,i)=>setTimeout(()=>{b.classList.add('up');trail()&&knock(i);
-  /* desktop: once, as each folder arrives, the same motion as on hover: the cover opens a little and it sways on its pin */
-  if(!still&&trail()&&innerWidth>760)setTimeout(()=>{b._hover=true;b._run();b.animate([{transform:'rotate(0deg)'},{transform:'rotate(.55deg)',offset:.25},{transform:'rotate(-.32deg)',offset:.55},{transform:'rotate(.12deg)',offset:.8},{transform:'rotate(0deg)'}],{duration:2200,easing:'ease-in-out'});setTimeout(()=>{b._hover=false;b._run()},900)},500)},still?0:i*240))},{threshold:.35}).observe(sp);
+  /* desktop: once, as each folder arrives, it sways on its pin (the cover does not open) */
+  if(!still&&trail()&&innerWidth>760)setTimeout(()=>{b.animate([{transform:'rotate(0deg)'},{transform:'rotate(.55deg)',offset:.25},{transform:'rotate(-.32deg)',offset:.55},{transform:'rotate(.12deg)',offset:.8},{transform:'rotate(0deg)'}],{duration:2200,easing:'ease-in-out'})},500)},still?0:i*240))},{threshold:.35}).observe(sp);
 signAt=-1;sign(0);
 
 /* ---------- tools: a 3D bookcase on the left, the open book on the right ---------- */
