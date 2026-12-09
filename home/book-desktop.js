@@ -4,7 +4,7 @@
 const tome=document.querySelector('#tome'),spread=document.querySelector('#spread');if(!tome||!spread)return;
 const usual=readBook,quiet=matchMedia('(prefers-reduced-motion:reduce)');
 /* the timeline, in ms: close, then the old one leaves while the new one comes down, then open */
-const CLOSE=700,AWAY=[540,600],DROP=[830,640],OPEN=[1530,1000],END=OPEN[0]+OPEN[1],P='perspective(6000px) ' /* a long lens: the turning cover grows only a little as it comes toward you */;
+const CLOSE=700,AWAY=[540,520],DROP=[900,600],OPEN=[1530,1000],END=OPEN[0]+OPEN[1],P='perspective(6000px) ' /* a long lens: the turning cover grows only a little as it comes toward you */;
 /* soft motion blur: strongest where a part moves fastest, none at rest */
 const blur=v=>v>.08?` blur(${v.toFixed(2)}px)`:'';
 let busy=false,want=0,seen=false,hold=null; /* hold: freezes one moment, for checking frames */
@@ -14,7 +14,7 @@ const style=document.createElement('style');style.textContent=`
 .rigbook{position:absolute;z-index:8;pointer-events:none}
 .rigbook>*{position:absolute;box-sizing:border-box}
 html body .tome .rigbook>.spread{left:0;top:0;width:100%;height:100%;margin:0;box-shadow:none;transition:none;transform-origin:50% 50%}
-.rigbook>.cast{top:100%;height:30px;right:0;background:radial-gradient(50% 100% at 50% 0,rgba(22,34,58,.32),rgba(22,34,58,.14) 55%,rgba(22,34,58,0))}
+.rigbook>.cast{top:calc(100% - 10px);height:42px;right:0;filter:blur(4px);background:radial-gradient(50% 100% at 50% 10px,rgba(22,34,58,.32),rgba(22,34,58,.14) 55%,rgba(22,34,58,0))} /* starts a little under the book and is soft, so no straight edge shows below a tilted or lifted book */
 .rigbook>.under{left:50%;top:0;bottom:0;width:50%;background:linear-gradient(90deg,#140f2e66,#140f2e1f 45%,#140f2e00 85%)}
 .rigbook>canvas{left:50%;top:0;width:50%;height:100%;border-radius:2px;transform-origin:left center}
 .rigbook>.edge{left:50%;top:2px;width:5px;height:calc(100% - 4px);border-radius:1px;transform-origin:0 50%;background:linear-gradient(90deg,#0000002e,#00000000 50%,#0000002e),var(--c);visibility:hidden}
@@ -56,7 +56,7 @@ function rig(i){const box=document.createElement('div');box.className='rigbook';
  const put=(x,y,size,tilt,high,seen,soft)=>{box.style.translate=x||y?`${x}px ${y}px`:'none';box.style.scale=size==1?'none':size;box.style.rotate=tilt?tilt+'deg':'none';
   box.style.opacity=seen;box.style.filter=blur(soft).trim()||'none';
   /* the shadow stays on the table: it falls further away and fades the higher the book is */
-  cast.style.transform=high?`translateY(${high*80}px) scaleX(${1-.18*high})`:'none';cast.style.opacity=1-.6*high};
+  cast.style.transform=high?`translateY(${high*80}px) scaleX(${1-.06*high})`:'none';cast.style.opacity=1-.6*high};
  return{box,set,put}}
 
 const sine=t=>(1-Math.cos(Math.PI*t))/2,ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,clamp=t=>Math.max(0,Math.min(1,t));
