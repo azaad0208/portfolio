@@ -35,7 +35,7 @@ function slot(){const r=window.shelfBook.rect(cur),z=fit();return {x:(r.x+r.w/2-
 /* soft motion blur: strongest where a part moves fastest, none at rest */
 const blur=v=>v>.08?` blur(${v.toFixed(2)}px)`:'';
 function render(p){P=p;const b=wrap.querySelector('.pb');if(!b||!window.shelfBook)return;const [floor,r,l,c,sp,bw]=b.children,bd=bw.firstChild,face=bd.children[1],back=bd.children[0],e=bd.children[2],o=slot();
- const f=io(clamp(p/FLY)),q=sine(clamp((p-FLY)/(1-FLY))),deg=q*180,flying=f<1;
+ const f=io(clamp(p/FLY)),q=io(clamp((p-FLY-.05)/(1-FLY-.05))) /* heavy: the book rests a moment facing you, the cover is slow to start, and it eases in at the end */,deg=q*180,flying=f<1;
  window.shelfBook.out(p>0?cur:-1);
  canvas.style.filter=Math.max(f,dim)?`brightness(${1-.62*Math.max(f,dim)})`:'';
  floor.style.opacity=clamp((f-.6)/.4)*.8;floor.style.left=8+176*(1-q)+'px';
@@ -63,13 +63,13 @@ function play(to,ms,done){cancelAnimationFrame(raf);const from=P,t0=performance.
  if(matchMedia('(prefers-reduced-motion:reduce)').matches)ms=1;
  const step=now=>{const t=clamp((now-t0)/ms);render(from+(to-from)*t);if(t<1)raf=requestAnimationFrame(step);else done&&done()};raf=requestAnimationFrame(step)}
 function reset(){cancelAnimationFrame(raf);busy=false;dim=0;P=0;wrap.innerHTML='';layer.hidden=true;bar.hidden=true;hint.hidden=false;canvas.style.filter='';window.shelfBook&&window.shelfBook.out(-1)}
-function open(i){if(!narrow.matches||!window.shelfBook)return;busy=false;dim=0;layer.hidden=false;bar.hidden=false;hint.hidden=true;cover_();make(i);trim();P=0;render(0);swish(.07,700,2100,.4,.35);play(1,1500)}
+function open(i){if(!narrow.matches||!window.shelfBook)return;busy=false;dim=0;layer.hidden=false;bar.hidden=false;hint.hidden=true;cover_();make(i);trim();P=0;render(0);swish(.07,700,2100,.4,.35);play(1,1750)}
 function shut(){if(layer.hidden)return;busy=false;dim=0;swish(.05,1800,600,.3,0);play(0,1600*P,reset)}
 /* another book: this one closes and goes back to its place on the shelf, then the next comes out and opens */
 function swap(i){i=(i+kit.length)%kit.length;if(layer.hidden||busy||i==cur)return;busy=true;dim=.6;
  window.bookAt=i;document.querySelectorAll('.chips button').forEach((c,n)=>c.setAttribute('aria-pressed',n==i));
  swish(.05,1800,600,.3,0);
- play(0,Math.max(1,1400*P),()=>{if(!busy)return;make(i);trim();render(0);swish(.07,700,2100,.4,.25);play(1,1250,()=>{busy=false;dim=0})})}
+ play(0,Math.max(1,1400*P),()=>{if(!busy)return;make(i);trim();render(0);swish(.07,700,2100,.4,.25);play(1,1500,()=>{busy=false;dim=0})})}
 const pick=i=>layer.hidden?open(i):swap(i);
 
 document.addEventListener('book-phone',e=>pick(e.detail));

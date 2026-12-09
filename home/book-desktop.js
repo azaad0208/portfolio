@@ -4,7 +4,7 @@
 const tome=document.querySelector('#tome'),spread=document.querySelector('#spread');if(!tome||!spread)return;
 const usual=readBook,quiet=matchMedia('(prefers-reduced-motion:reduce)');
 /* the timeline, in ms: close, then the old one leaves while the new one comes down, then open */
-const CLOSE=700,AWAY=[540,520],DROP=[900,600],LAND=.66 /* the share of the drop at which it touches the table */,OPEN=[1530,1000],END=OPEN[0]+OPEN[1],P='perspective(6000px) ' /* a long lens: the turning cover grows only a little as it comes toward you */;
+const CLOSE=700,AWAY=[540,520],DROP=[900,600],LAND=.66 /* the share of the drop at which it touches the table */,OPEN=[1530,1200],END=OPEN[0]+OPEN[1],P='perspective(6000px) ' /* a long lens: the turning cover grows only a little as it comes toward you */;
 /* soft motion blur: strongest where a part moves fastest, none at rest */
 const blur=v=>v>.08?` blur(${v.toFixed(2)}px)`:'';
 let busy=false,want=0,seen=false,hold=null; /* hold: freezes one moment, for checking frames */
@@ -82,8 +82,8 @@ async function change(i){
   old.set(c);old.put(mid*c-d*aside*g,10*g,1-.05*g,-d*4*g,0,1-ease(clamp(k*1.1-.08)),3.2*Math.sin(Math.PI*k));
   /* the new one: comes down from above, slows as it nears the table, then opens as it slides into place */
   /* a heavy book laid down on its back: it comes down from above toward the table, cover up (so it grows a little, then settles to its size), touches and stays put (a heavy book does not bounce: it only presses down a hair and the shadow spreads for a moment), then it opens */
-  const f=part(DROP,t),fall=clamp(f/LAND),h=1-fall*fall,bp=clamp((f-LAND)/(1-LAND)),press=Math.sin(bp*Math.PI)*(1-bp)*1.7,o=sine(part(OPEN,t));
-  next.set(1-o);next.box.style.transform=P+`rotateX(${(5*h).toFixed(2)}deg)`;next.put(mid*(1-o),-26*h+.8*press,1+.16*h-.008*press,d*3*h*(1-bp*bp),h-.06*press,ease(clamp(f*5)),3.4*h*h*h)};
+  const f=part(DROP,t),fall=clamp(f/LAND),h=1-fall*fall,bp=clamp((f-LAND)/(1-LAND)),press=Math.sin(bp*Math.PI)*(1-bp)*1.7,op=part(OPEN,t),o=ease(op),so=ease(clamp((op-.08)/.92)) /* heavy: the cover is slow to start, and the book follows a little behind it, then eases in at the end */;
+  next.set(1-o);next.box.style.transform=P+`rotateX(${(5*h).toFixed(2)}deg)`;next.put(mid*(1-so),-26*h+.8*press,1+.16*h-.008*press,d*3*h*(1-bp*bp),h-.06*press,ease(clamp(f*5)),3.4*h*h*h)};
  swish(.06,1800,700,.35,0);
  await new Promise(done=>{let t=0,last=performance.now();const tick=now=>{
    if(hold===null)t+=Math.min(64,Math.max(0,now-last));else t=hold;last=now;draw(t);
