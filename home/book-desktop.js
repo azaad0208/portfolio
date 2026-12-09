@@ -4,7 +4,7 @@
 const tome=document.querySelector('#tome'),spread=document.querySelector('#spread');if(!tome||!spread)return;
 const usual=readBook,quiet=matchMedia('(prefers-reduced-motion:reduce)');
 /* the timeline, in ms: close, then the old one leaves while the new one comes down, then open */
-const CLOSE=700,AWAY=[540,520],DROP=[900,600],OPEN=[1530,1000],END=OPEN[0]+OPEN[1],P='perspective(6000px) ' /* a long lens: the turning cover grows only a little as it comes toward you */;
+const CLOSE=700,AWAY=[540,520],DROP=[900,600],LAND=.66 /* the share of the drop at which it touches the table */,OPEN=[1530,1000],END=OPEN[0]+OPEN[1],P='perspective(6000px) ' /* a long lens: the turning cover grows only a little as it comes toward you */;
 /* soft motion blur: strongest where a part moves fastest, none at rest */
 const blur=v=>v>.08?` blur(${v.toFixed(2)}px)`:'';
 let busy=false,want=0,seen=false,hold=null; /* hold: freezes one moment, for checking frames */
@@ -55,8 +55,8 @@ function rig(i){const box=document.createElement('div');box.className='rigbook';
  /* where the whole book is: moved across and down, size, tilt, and how high above the table */
  const put=(x,y,size,tilt,high,seen,soft)=>{box.style.translate=x||y?`${x}px ${y}px`:'none';box.style.scale=size==1?'none':size;box.style.rotate=tilt?tilt+'deg':'none';
   box.style.opacity=seen;box.style.filter=blur(soft).trim()||'none';
-  /* the shadow stays on the table: it falls further away and fades the higher the book is */
-  cast.style.transform=high?`translateY(${high*80}px) scaleX(${1-.06*high})`:'none';cast.style.opacity=1-.6*high};
+  /* lying flat, the shadow sits just under the book: wider and fainter while it is held up, tight and dark once it touches */
+  cast.style.transform=high?`translateY(${high*30}px) scaleX(${1+.1*high})`:'none';cast.style.opacity=1-.6*high};
  return{box,set,put}}
 
 const sine=t=>(1-Math.cos(Math.PI*t))/2,ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,clamp=t=>Math.max(0,Math.min(1,t));
@@ -74,19 +74,21 @@ async function change(i){
  document.dispatchEvent(new CustomEvent('book-show',{detail:i}));
  const next=rig(i);next.set(1);next.box.style.opacity=0;
  /* closed, a book sits on the right half; this much to the left puts it in the middle of the table */
- const mid=-spread.getBoundingClientRect().width/4,aside=spread.getBoundingClientRect().width*.3;let s1=false,s2=false;
- const part=([at,ms],t)=>clamp((t-at)/ms),out3=t=>1-Math.pow(1-t,3);
+ const mid=-spread.getBoundingClientRect().width/4,aside=spread.getBoundingClientRect().width*.3;let s1=false,s2=false,s3=false;
+ const thud=()=>{if(typeof tone!='function')return;try{tone(92,.28,.26,38,'sine');tone(58,.2,.14,34,'sine',.025);hiss(.09,.32,900,160,'lowpass',0,.8)}catch(e){}},part=([at,ms],t)=>clamp((t-at)/ms),out3=t=>1-Math.pow(1-t,3);
  const draw=t=>{
   /* the old book: shuts, drifting to the middle, then glides aside and melts away well inside the page */
   const c=sine(clamp(t/CLOSE)),k=part(AWAY,t),g=ease(k);
   old.set(c);old.put(mid*c-d*aside*g,10*g,1-.05*g,-d*4*g,0,1-ease(clamp(k*1.1-.08)),3.2*Math.sin(Math.PI*k));
   /* the new one: comes down from above, slows as it nears the table, then opens as it slides into place */
-  const f=part(DROP,t),h=1-out3(f),o=sine(part(OPEN,t));
-  next.set(1-o);next.put(mid*(1-o),-110*h,1+.1*h,d*3*h,h,ease(clamp(f*3.2)),3.4*h*h)};
+  /* a heavy book laid down on its back: it comes down from above toward the table, cover up (so it grows a little, then settles to its size), touches and stays put (a heavy book does not bounce: it does not move at all, only the shadow spreads for a moment), then it opens */
+  const f=part(DROP,t),fall=clamp(f/LAND),h=1-fall*fall,bp=clamp((f-LAND)/(1-LAND)),press=Math.sin(bp*Math.PI)*(1-bp)*1.7,o=sine(part(OPEN,t));
+  next.set(1-o);next.box.style.transform=P+`rotateX(${(5*h).toFixed(2)}deg)`;next.put(mid*(1-o),-26*h,1+.16*h,d*3*h*h,h-.06*press,ease(clamp(f*5)),3.4*h*h*h)};
  swish(.06,1800,700,.35,0);
  await new Promise(done=>{let t=0,last=performance.now();const tick=now=>{
    if(hold===null)t+=Math.min(64,Math.max(0,now-last));else t=hold;last=now;draw(t);
    if(!s1&&t>DROP[0]){s1=true;swish(.05,700,2100,.35,0)}
+   if(!s3&&t>DROP[0]+DROP[1]*LAND){s3=true;thud()} /* the sound of a heavy book on a table */
    if(!s2&&t>OPEN[0]){s2=true;swish(.07,700,2100,.45,0)}
    t<END?requestAnimationFrame(tick):done()};requestAnimationFrame(tick)});
  spread.style.visibility='';old.box.remove();next.box.remove();busy=false;
