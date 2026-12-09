@@ -255,7 +255,7 @@ document.addEventListener('camp-hit',e=>{const k=e.detail,base=k.startsWith('tre
  if(k.startsWith('fire')){hiss(.9,.1,250,1100,'lowpass');for(let i=0;i<22;i++){const f=1400+Math.random()*3600;hiss(.008+Math.random()*.02,.04+Math.random()*.13,f,f*.5,'bandpass',.08+Math.random()*1.2,4)}if(k=='firerain')hiss(1.4,.09,7000,2500,'highpass',.1)}
  if(k=='bike'&&!window.bikeSound()){for(let i=0;i<7;i++){tone(130+i*4,.05,.07,90,'square',i*.075);hiss(.04,.06,900,500,'bandpass',i*.075)}let w=.56;for(let i=0;i<19;i++){const big=i<3?1.25:1;tone(78,.15,.34*big,34,'sine',w);tone(52,.12,.2*big,30,'sawtooth',w);hiss(.09,.17*big,420,90,'lowpass',w);hiss(.008,.035,4200,3000,'bandpass',w+.045,6);w+=i<3?.13:i<6?.17:(i%2?.15:.2)}}
  if(k=='star')[1568,2093,2637,3136].forEach((f,i)=>sweep(f,f*.99,1.1-i*.15,.018,i*.09));
- if(k=='tent')knock(3);
+ if(k=='tent'){/* a light switch: higher click for on, lower for off */const lamp=window.tentLamp=!window.tentLamp;hiss(.012,.5,lamp?3800:2600,lamp?3000:1800,'bandpass',0,5);tone(lamp?1500:900,.025,.1,lamp?1100:600,'square');hiss(.02,.3,lamp?2200:1500,900,'bandpass',.045,4)}
  if(k=='tree')for(let i=0;i<4;i++)chirp(i*.22+Math.random()*.08);
  if(k=='treesnow'){hiss(.5,.14,1400,300,'lowpass',.05);hiss(.18,.12,500,150,'lowpass',.5);chirp(.2)}
  if(k=='treerain')for(let i=0;i<26;i++){const f=900+Math.random()*1500;sweep(f,f*1.7,.035,.016,Math.random()*1.1)}
