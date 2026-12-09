@@ -769,14 +769,23 @@ const fireLight=new THREE.PointLight('#ff8a2a',6,9,1.6);fireLight.position.y=.8;
  /* lightning in the rain: one or two soft flashes, a bolt, then thunder after a pause */
  const sheet_=document.createElement('div');sheet_.className='flash';wrap.appendChild(sheet_);
  const boltGeo=new THREE.BufferGeometry(),bolt=new THREE.Line(boltGeo,new THREE.LineBasicMaterial({color:'#f4f8ff',transparent:true,fog:false}));bolt.frustumCulled=false;bolt.visible=false;scene.add(bolt);
- let nextStrike=2.5,strikeAt=-9,power_=0;
- const strike=()=>{strikeAt=clock;power_=.35+darkness()*.65;const nx=(Math.random()*1.5-.75),pts=[];let x=nx,y=1.05;
+ let nextStrike=2.5,strikeAt=-9,power_=0,near_=1,strokes=[],glowEnd=0;
+ /* each strike gets a made-up distance: the flash is instant, the thunder follows after distance / 343 m/s (never more than 11 s) */
+ const strike=()=>{strikeAt=clock;const dist=150+3850*Math.pow(Math.random(),1.2),nr=1-(dist-150)/3850; /* nr: 1 very close, 0 far away */
+  near_=nr;power_=(.35+darkness()*.65)*(.3+.7*nr);
+  /* 2 to 4 uneven strokes inside 0.2 to 0.45 s */
+  const span=.2+Math.random()*.25,n=2+Math.floor(Math.random()*3);strokes=[];
+  for(let i=0;i<n;i++){const at=i?span*(i/n)*(.7+Math.random()*.5)*(1-.15/n):0,len=.045+Math.random()*.05;strokes.push({at:Math.min(at,span-.05),len,amp:i?.3+Math.random()*.7:.65+Math.random()*.35})}
+  strokes.sort((a,b)=>a.at-b.at);glowEnd=span+.12;
+  const nx=(Math.random()*1.5-.75),pts=[];let x=nx,y=1.05;
   for(let i=0;i<9;i++){const v=new THREE.Vector3(x,y,.5).unproject(camera).sub(camera.position);pts.push(camera.position.clone().addScaledVector(v,(-24-camera.position.z)/v.z));x+=(Math.random()-.5)*.11;y-=.07+Math.random()*.03}
-  boltGeo.setFromPoints(pts);document.dispatchEvent(new CustomEvent('camp-thunder',{detail:{power:power_,wait:.35+Math.random()*1.4,pan:nx}}))};
+  boltGeo.setFromPoints(pts);document.dispatchEvent(new CustomEvent('camp-thunder',{detail:{power:power_,wait:Math.min(11,dist/343),dist,near:nr,pan:nx}}))};
  const stormStep=(t,dt)=>{if(season!=1||still){sheet_.style.opacity=0;bolt.visible=false;nextStrike=2.5;return}
   nextStrike-=dt;if(nextStrike<=0){const dark=darkness();nextStrike=(dark>.5?6:13)+Math.random()*(dark>.5?6:11);strike()}
-  const k=t-strikeAt,f=k<.12?1-k/.12:k>.22&&k<.5?.7*(1-(k-.22)/.28):0;
-  sheet_.style.opacity=(f*power_*.5).toFixed(3);bolt.visible=k<.2||(k>.22&&k<.34);bolt.material.opacity=.45+power_*.55;hemi.intensity=1.35-night*.85+f*power_*2.4};
+  const k=t-strikeAt;let f=0,sharp=0;
+  for(const s of strokes){const q=k-s.at;if(q>=0&&q<s.len){const v=s.amp*(1-q/s.len);if(v>f)f=v;sharp=1}}
+  if(k>0&&k<glowEnd){f=Math.max(f,.22*(1-k/glowEnd))} /* soft afterglow between and after the strokes */
+  sheet_.style.opacity=(f*power_*.5).toFixed(3);bolt.visible=sharp>0&&f>.05;bolt.material.opacity=(.2+.8*near_)*(.5+.5*power_);hemi.intensity=1.35-night*.85+f*power_*2.4};
  /* light that travels with the sun or moon, so shadows swing and stretch through the day */
  const lightStep=()=>{const arc=Math.sin(Math.PI*orbT);sunL.position.set((-8+16*orbT)*rise,2.6+6.4*arc,4.2)};
  /* the boat: in rain or snow it picks up speed, eases into the shore and stays moored */

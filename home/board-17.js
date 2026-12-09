@@ -462,10 +462,20 @@ for(let n=1;n<=7;n++)campSays['skip'+n]=n<3?[`${n} skip${n>1?'s':''}. Warming up
   if(night>=1){if(t>nextFrog){nextFrog=t+R(1.1,3.6);frog(out(R(-.8,.8)),t+.05)}if(t>nextCricket){nextCricket=t+R(.9,1.9);cricket(out(R(-1,1)),t+.05)}}
  },200);
  const hear=()=>typeof ac!='undefined'&&ac&&on&&near&&bus;
- document.addEventListener('camp-thunder',e=>{if(!hear())return;const {wait,pan}=e.detail,power=Math.max(.7,e.detail.power),to=ac.createDynamicsCompressor(),t=ac.currentTime+wait;to.connect(out(pan*.6));
+ /* thunder: further away means quieter and duller (a low-pass filter closes from ~6 kHz to ~400 Hz); timers are tracked so none are left behind */
+ const thunderTimers=new Set(),thunderNodes=new Set();
+ const stopThunder=()=>{thunderTimers.forEach(clearTimeout);thunderTimers.clear();thunderNodes.forEach(n=>{try{n.disconnect()}catch(e){}});thunderNodes.clear()};
+ addEventListener('pagehide',stopThunder);
+ document.addEventListener('camp-thunder',e=>{if(!hear())return;const {wait,pan}=e.detail,dist=e.detail.dist||600,nr=Math.max(0,Math.min(1,e.detail.near!=null?e.detail.near:.8)),
+   vol=.25+.75*Math.pow(nr,1.2),cut=dist<500?6000:Math.max(380,6000*Math.pow(380/6000,Math.min(1,(dist-500)/1700))), /* 6000 Hz under 500 m, down to 380 Hz past ~2200 m */
+   to=ac.createGain(),lp=ac.createBiquadFilter(),t=ac.currentTime+wait;
+  lp.type='lowpass';lp.frequency.value=cut;lp.Q.value=.5;to.gain.value=vol;to.connect(lp);lp.connect(out(pan*.6));thunderNodes.add(to);thunderNodes.add(lp);
+  const comp=ac.createDynamicsCompressor();comp.connect(to);
   /* the rain draws back while the thunder rolls */
-  setTimeout(()=>window.thunderUntil=performance.now()+3200,wait*1000);
-  noise(to,t,.5,6000,700,.9*power,'lowpass',.03);noise(to,t+.05,R(2.8,4),1100,90,1.8*power,'lowpass',.05);noise(to,t+R(.5,.9),2.2,600,70,1.2*power,'lowpass',.25)});
+  const id=setTimeout(()=>{thunderTimers.delete(id);window.thunderUntil=performance.now()+3200},wait*1000);thunderTimers.add(id);
+  const clean=setTimeout(()=>{thunderTimers.delete(clean);[to,lp].forEach(n=>{thunderNodes.delete(n);try{n.disconnect()}catch(e){}})},(wait+9)*1000);thunderTimers.add(clean);
+  const power=Math.max(.7,e.detail.power),roll=1+(1-nr)*.6; /* far thunder rolls longer */
+  noise(comp,t,.5,6000,700,.9*power,'lowpass',.03);noise(comp,t+.05,R(2.8,4)*roll,1100,90,1.8*power,'lowpass',.05);noise(comp,t+R(.5,.9),2.2*roll,600,70,1.2*power,'lowpass',.25)});
  document.addEventListener('camp-fish',e=>{if(!hear())return;const to=out(R(-.6,.6)),t=ac.currentTime,up=e.detail=='up';noise(to,t,up?.16:.28,up?2400:1600,500,up?.035:.07,'lowpass');for(let i=0;i<(up?2:4);i++)note(to,t+R(.04,.3),.05,R(500,900),R(1000,1600),.012)});
 })();
 /* ---------- board 14 ---------- */
