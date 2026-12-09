@@ -81,9 +81,9 @@ async function change(i){
   const c=sine(clamp(t/CLOSE)),k=part(AWAY,t),g=ease(k);
   old.set(c);old.put(mid*c-d*aside*g,10*g,1-.05*g,-d*4*g,0,1-ease(clamp(k*1.1-.08)),3.2*Math.sin(Math.PI*k));
   /* the new one: comes down from above, slows as it nears the table, then opens as it slides into place */
-  /* a heavy book laid down on its back: it comes down from above toward the table, cover up (so it grows a little, then settles to its size), touches and stays put (a heavy book does not bounce: it does not move at all, only the shadow spreads for a moment), then it opens */
+  /* a heavy book laid down on its back: it comes down from above toward the table, cover up (so it grows a little, then settles to its size), touches and stays put (a heavy book does not bounce: it only presses down a hair and the shadow spreads for a moment), then it opens */
   const f=part(DROP,t),fall=clamp(f/LAND),h=1-fall*fall,bp=clamp((f-LAND)/(1-LAND)),press=Math.sin(bp*Math.PI)*(1-bp)*1.7,o=sine(part(OPEN,t));
-  next.set(1-o);next.box.style.transform=P+`rotateX(${(5*h).toFixed(2)}deg)`;next.put(mid*(1-o),-26*h,1+.16*h,d*3*h*h,h-.06*press,ease(clamp(f*5)),3.4*h*h*h)};
+  next.set(1-o);next.box.style.transform=P+`rotateX(${(5*h).toFixed(2)}deg)`;next.put(mid*(1-o),-26*h+.8*press,1+.16*h-.008*press,d*3*h*(1-bp*bp),h-.06*press,ease(clamp(f*5)),3.4*h*h*h)};
  swish(.06,1800,700,.35,0);
  await new Promise(done=>{let t=0,last=performance.now();const tick=now=>{
    if(hold===null)t+=Math.min(64,Math.max(0,now-last));else t=hold;last=now;draw(t);
