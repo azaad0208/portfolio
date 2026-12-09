@@ -319,13 +319,13 @@ $('#post').closest('.signs').after(ways);
  const edgeClip=()=>{const c=body.querySelector('.pclip'),f=body.querySelector('.pphoto');if(!c||!f)return;slip.append(c);let y=f.offsetHeight*.4;for(let e=f;e&&e!==slip;e=e.offsetParent)y+=e.offsetTop;
   const put=()=>{c.style.top=y-24-body.scrollTop+'px';c.style.opacity=body.scrollTop>f.offsetHeight*.6?0:1};put();body.onscroll=put;f.querySelector('img')?.addEventListener('load',()=>{if(!c.isConnected)return;y=f.offsetHeight*.4;for(let e=f;e&&e!==slip;e=e.offsetParent)y+=e.offsetTop;put()})};
  const open=i=>{const w=walls11[i];body.innerHTML=USE_FOLDERS?`<div class="psheet">${sheetInner(w,i)}</div>`:`<h3>${skills[i][0]}</h3><p class="slipd">${w.d}</p><h4>${w.t}</h4>${bullets(w.n)}${w.a?`<a class="slipa" href="${w.a[0]}"${w.a[0].startsWith('http')?' target="_blank" rel="noopener"':''}>${w.a[1]}</a>`:''}`;slip.querySelectorAll(':scope>.pclip').forEach(c=>c.remove());if(USE_FOLDERS)addClips(body);slip.showModal();body.scrollTop=0;if(USE_FOLDERS)edgeClip();sfx.paper();knock(i)};
- /* the folders hang from a pin, so they swing a small, heavy sway like the desktop folders: when they first come into view, and again when one is tapped */
+ /* the folders hang from a pin, so they swing a small, heavy sway like the desktop folders: when they first come into view, and again when the paper is put back */
  const swing=(c,dir=1)=>{if(still_)return;const r=parseFloat(getComputedStyle(c).rotate)||0,e='ease-in-out';c.getAnimations().forEach(a=>a.cancel());
   c.animate([{rotate:r+'deg',offset:0,easing:e},{rotate:r+.55*dir+'deg',offset:.25,easing:e},{rotate:r-.32*dir+'deg',offset:.55,easing:e},{rotate:r+.12*dir+'deg',offset:.8,easing:e},{rotate:r+'deg',offset:1}],{duration:2200})};
  new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting)return;o.disconnect();crates.forEach((c,i)=>setTimeout(()=>{swing(c,i%2?-1:1);sfx.paper&&sfx.paper()},250+i*170))},{threshold:.55}).observe(ways);
- crates.forEach((c,i)=>c.onclick=()=>{swing(c,i%2?-1:1);open(i)});
+ let openI=-1;crates.forEach((c,i)=>c.onclick=()=>{openI=i;open(i)});
  /* the slip leaves as gently as it arrives */
- const shut=()=>{if(!slip.open||slip.classList.contains('bye'))return;sfx.paper();if(still)return slip.close();slip.classList.add('bye');setTimeout(()=>{slip.classList.remove('bye');slip.close()},280)};
+ const shut=()=>{if(!slip.open||slip.classList.contains('bye'))return;sfx.paper();/* the paper goes back into its folder, and the folder moves a little */const done=()=>{slip.close();const c=crates[openI];if(c)swing(c,openI%2?-1:1)};if(still)return done();slip.classList.add('bye');setTimeout(()=>{slip.classList.remove('bye');done()},280)};
  slip.addEventListener('cancel',e=>{e.preventDefault();shut()});
  slip.querySelector('.slipx').onclick=shut;
  slip.addEventListener('click',e=>{if(e.target===slip)shut()});
