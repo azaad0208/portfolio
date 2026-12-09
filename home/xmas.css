@@ -1,0 +1,13 @@
+/* Christmas mode (only loaded effects when home/xmas.js turns on html.xmas) */
+html.xmas #top{position:relative}
+html.xmas .xm-lights{position:absolute;left:0;right:0;top:0;height:64px;pointer-events:none;z-index:5;overflow:hidden}
+html.xmas .xm-lights svg{display:block}
+html.xmas .xh{transform-box:fill-box;transform-origin:center;animation:xmHalo 2.4s ease-in-out infinite}
+html.xmas .xg{animation:xmGlass 2.4s ease-in-out infinite}
+@keyframes xmHalo{0%,100%{opacity:.62;transform:scale(.86)}50%{opacity:1;transform:scale(1.12)}}
+@keyframes xmGlass{0%,100%{filter:brightness(.92) saturate(1.05)}50%{filter:brightness(1.32) saturate(1.25)}}
+html.xmas .xm-note{position:absolute;left:50%;top:12px;z-index:6;margin:0;padding:8px 16px;border-radius:999px;background:var(--elev,#fff);color:var(--text,#222);border:1px solid var(--line,#0002);font:500 14px/1.2 inherit;font-family:inherit;white-space:nowrap;pointer-events:none;opacity:0;transform:translate(-50%,-8px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1);box-shadow:0 8px 22px #0000001a}
+html.xmas .xm-note.in{opacity:1;transform:translate(-50%,0)}
+.xm-flake{position:fixed;z-index:9999;pointer-events:none;background:var(--xm-flake) center/contain no-repeat;filter:drop-shadow(0 1px 2px #1b3a5c40);will-change:transform,opacity}
+@media (max-width:760px){html.xmas .xm-lights{height:58px}html.xmas .xm-note{top:8px;font-size:13px;padding:7px 13px}}
+@media (prefers-reduced-motion:reduce){html.xmas .xh,html.xmas .xg{animation:none}html.xmas .xm-note{transition:opacity .2s}}

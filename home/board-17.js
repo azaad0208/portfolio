@@ -120,10 +120,35 @@ function ambience(){const want=on&&trail()&&!document.hidden&&!$('#hud').open;
   const phrase=()=>{if(!(on&&trail()&&!document.hidden))return;chords[n++%4].forEach((c,i)=>note(c,i*.35,8.5,.022));
    note(bells[Math.floor(Math.random()*5)],2+Math.random()*2,2.6,.012);note(bells[Math.floor(Math.random()*5)],4.5+Math.random()*2,2.6,.009);
    if(Math.random()<.5)for(let i=0;i<3;i++)note(2700+Math.random()*500,3+i*.16,.12,.008)};
-  phrase();ambTimer=setInterval(phrase,7000)}}
+  if(!window.XMAS){phrase();ambTimer=setInterval(phrase,7000)}}} /* in the Christmas weeks the carols below play instead of these chords and bells */
 /* at the camp the tune steps back, so the fire, birds, rain and thunder are heard; it never goes silent */
 setInterval(()=>{if(!ambGain||!(on&&trail()&&!document.hidden&&!$('#hud').open))return;const atCamp=$('#campsite').getBoundingClientRect().top<innerHeight*.65;
  ambGain.gain.setTargetAtTime(atCamp?(window.campRain?.14:.26):1,ac.currentTime,.9)},300);
+/* ---------- Christmas weeks: soft music-box carols instead of the usual music (public-domain tunes: Silent Night, We Wish You a Merry Christmas, Jingle Bells) ---------- */
+if(window.XMAS){
+ const NOTE={C:0,'C#':1,D:2,'D#':3,E:4,F:5,'F#':6,G:7,'G#':8,A:9,'A#':10,B:11},hz=n=>{const m=n.match(/^([A-G]#?)(\d)$/);return 440*Math.pow(2,((NOTE[m[1]]+12*(+m[2]+1))-69)/12)};
+ const tune=(unit,str)=>({unit,notes:str.trim().split(/\s+/).map(x=>{const [n,d]=x.split(':');return [hz(n),+d]})});
+ const carols=[
+  tune(.34,'G4:3 A4:1 G4:2 E4:6 G4:3 A4:1 G4:2 E4:6 D5:4 D5:2 B4:6 C5:4 C5:2 G4:6 A4:4 A4:2 C5:3 B4:1 A4:2 G4:3 A4:1 G4:2 E4:6 A4:4 A4:2 C5:3 B4:1 A4:2 G4:3 A4:1 G4:2 E4:6 D5:4 D5:2 F5:3 D5:1 B4:2 C5:6 E5:6 C5:3 G4:2 E4:3 G4:2 F4:3 D4:2 C4:9'),
+  tune(.5,'D4:1 G4:1 G4:.5 A4:.5 G4:.5 F#4:.5 E4:1 E4:1 E4:1 A4:1 A4:.5 B4:.5 A4:.5 G4:.5 F#4:1 D4:1 D4:1 B4:1 B4:.5 C5:.5 B4:.5 A4:.5 G4:1 E4:1 D4:.5 D4:.5 E4:1 A4:1 F#4:1 G4:3'),
+  tune(.4,'E4:1 E4:1 E4:2 E4:1 E4:1 E4:2 E4:1 G4:1 C4:1.5 D4:.5 E4:4 F4:1 F4:1 F4:1.5 F4:.5 F4:1 E4:1 E4:1 E4:.5 E4:.5 E4:1 D4:1 D4:1 E4:1 D4:2 G4:2 E4:1 E4:1 E4:2 E4:1 E4:1 E4:2 E4:1 G4:1 C4:1.5 D4:.5 E4:4 F4:1 F4:1 F4:1.5 F4:.5 F4:1 E4:1 E4:1 E4:.5 E4:.5 G4:1 G4:1 F4:1 D4:1 C4:4')
+ ];
+ let cg=null,send=null,started=false,idx=0;
+ const setup=()=>{cg=ac.createGain();cg.gain.value=0;const d=ac.createDelay(1),fb=ac.createGain(),wet=ac.createGain(),lp=ac.createBiquadFilter();d.delayTime.value=.33;fb.gain.value=.34;wet.gain.value=.3;lp.type='lowpass';lp.frequency.value=3200;
+  cg.connect(master);cg.connect(wet);wet.connect(d);d.connect(lp);lp.connect(fb);fb.connect(d);lp.connect(master);send=cg};
+ /* one music-box note: a bright strike that rings and fades, with a faint higher partial */
+ const box=(f,at,len,vol)=>{const a=ac.createOscillator(),b=ac.createOscillator(),ga=ac.createGain(),gb=ac.createGain();a.type=b.type='sine';a.frequency.value=f;b.frequency.value=f*4;
+  ga.gain.setValueAtTime(.0001,at);ga.gain.exponentialRampToValueAtTime(vol,at+.006);ga.gain.exponentialRampToValueAtTime(.0001,at+len);
+  gb.gain.setValueAtTime(.0001,at);gb.gain.exponentialRampToValueAtTime(vol*.22,at+.004);gb.gain.exponentialRampToValueAtTime(.0001,at+len*.35);
+  a.connect(ga).connect(send);b.connect(gb).connect(send);a.start(at);b.start(at);a.stop(at+len+.05);b.stop(at+len*.35+.05)};
+ const play=()=>{const c=carols[idx++%carols.length];let at=ac.currentTime+.4;
+  for(const [f,d] of c.notes){const dur=d*c.unit;box(f,at,Math.max(.9,dur*1.7),.05);at+=dur}
+  setTimeout(play,(at-ac.currentTime+7)*1000)}; /* a pause between carols */
+ setInterval(()=>{if(!ac||!master)return;if(!cg)setup();
+  const want=on&&!document.hidden&&!$('#hud').open,atCamp=trail()&&$('#campsite').getBoundingClientRect().top<innerHeight*.65;
+  cg.gain.setTargetAtTime(want?(atCamp?(window.campRain?.35:.55):1):0,ac.currentTime,want?1.2:.3);
+  if(want&&!started){started=true;play()}},300);
+}
 const soundClick=$('.snd').onclick;$('.snd').onclick=e=>{soundClick.call($('.snd'),{target:$('.snd')});ambience()};
 $$('[data-w]').forEach(b=>b.addEventListener('click',ambience));document.addEventListener('visibilitychange',ambience);
 
@@ -625,8 +650,9 @@ document.addEventListener('camp-ice',e=>{const {k,v=1}=e.detail;
 {let bytes=null,buf=null,src=null;
  fetch('assets/sfx/350cc-bike-firing.mp3').then(r=>r.ok?r.arrayBuffer():null).then(b=>bytes=b).catch(()=>{});
  const play=()=>{if(!on||!ac)return;if(src)src.stop();const t=ac.currentTime,g=ac.createGain();src=ac.createBufferSource();src.buffer=buf;
-  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.9,t+.05);g.gain.setValueAtTime(.9,t+2.7);g.gain.linearRampToValueAtTime(0,t+3.6);
-  src.connect(g).connect(master);src.start(t,0,3.6);window.bikeHeard=(window.bikeHeard||0)+1};
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.9,t+.05);g.gain.setValueAtTime(.9,t+6);g.gain.linearRampToValueAtTime(0,t+8.5); /* full for 6 s, then the engine winds down: quieter and lower */
+  src.playbackRate.setValueAtTime(1,t+6);src.playbackRate.linearRampToValueAtTime(.62,t+8.5);
+  src.connect(g).connect(master);src.start(t,0,8.6);window.bikeHeard=(window.bikeHeard||0)+1};
  window.bikeSound=()=>{if(!bytes&&!buf)return false;if(!on||!ac)return true;if(buf)play();else ac.decodeAudioData(bytes.slice(0)).then(b=>{buf=b;play()});return true}}
 
 /* ---------- the road and its run-on to the next heading, drawn as one single line ---------- */

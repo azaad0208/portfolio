@@ -79,7 +79,7 @@ function tilt(el,deg=9,sound){el.classList.add('tilt');el.addEventListener('poin
  el.addEventListener('pointerleave',()=>['--rx','--ry','--mx','--my'].forEach(k=>el.style.removeProperty(k)))}
 /* a quiet looping tune, dark world only */
 const bass=[55,55,65.4,49],lead=[440,0,523,659,0,587,523,0,440,523,0,659,784,0,659,523];
-function music(){if(!on||root.dataset.world!='game'||document.hidden||$('#hud').open){nextAt=0;return}
+function music(){if(!on||window.XMAS||root.dataset.world!='game'||document.hidden||$('#hud').open){nextAt=0;return} /* in the Christmas weeks the carols play instead */
  const step=60/104/4;if(!nextAt)nextAt=ac.currentTime+.05;
  while(nextAt<ac.currentTime+.25){const s=beat%16,bar=Math.floor(beat/16)%4,w=nextAt-ac.currentTime;
   if(s%4==0)tone(bass[bar]*2,step*3,.07,bass[bar]*2,'triangle',w);

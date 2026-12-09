@@ -346,6 +346,10 @@ if(mapC)stage(mapC,new THREE.PerspectiveCamera(34,1,.1,90),(scene,camera)=>{
  part(lean,pill(.085,.15),'#f1ede4',0,.57,-.05).rotation.x=.45;
  part(lean,ball(.095),std('#e8452c',{roughness:.2}),0,.79,.05);part(lean,box(.15,.04,.03),std('#9fd8ff',{metalness:.5,roughness:.15}),0,.79,.14);
  for(const x of [-.07,.07]){part(lean,pill(.035,.15),'#27344f',x,.4,0).rotation.x=1.1;part(lean,pill(.03,.13),'#27344f',x,.31,.11).rotation.x=.25;part(lean,pill(.028,.17),'#f1ede4',x*1.6,.58,.09).rotation.x=1.2}
+ if(window.XMAS){const hat=group(lean,0,.825,.05);hat.rotation.x=-.32;
+  part(hat,new THREE.TorusGeometry(.093,.024,8,20),'#ffffff',0,0,0).rotation.x=Math.PI/2;
+  part(hat,new THREE.ConeGeometry(.095,.22,14),std('#d6262e',{roughness:.6}),0,.11,0);
+  part(hat,ball(.036),'#ffffff',0,.235,0)}
  bike.scale.setScalar(1.75);
  /* names sit above each town */
  const anchor=[[2.3,3.15,-3.9],[-2.9,2.2,-2.6],[2.55,2.35,-.2],[-2.9,2,1.6],[2.55,2.55,3.55]];
@@ -529,6 +533,52 @@ const fireLight=new THREE.PointLight('#ff8a2a',6,9,1.6);fireLight.position.y=.8;
  const line=(a,b,c)=>{const l=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(...a),new THREE.Vector3(...b)]),new THREE.LineBasicMaterial({color:c}));scene.add(l);return l};
  for(const z of [-.12,-1.78])for(const s of [-1,1]){const a=new THREE.Vector3(s*.58,.89,z),b=new THREE.Vector3(s*1.7,.03,z);tent.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([a,b]),new THREE.LineBasicMaterial({color:'#efe3c6'})));add(tent,new THREE.CylinderGeometry(.022,.012,.16,6),flat('#5a3b22'),s*1.7,.06,z,'tent').rotation.z=s*.35}
  const bulbs=[];
+ /* Christmas (15 Dec to 1 Jan only): a string of lights on the tent and one decorated tree beside it, with ornaments and a star.
+    They are real objects in the scene, so the hour, clouds, rain and snow change how they look: small baubles by day, glowing at dusk and night. */
+ const xm={lights:[],star:null,starGlow:null};
+ if(window.XMAS){
+  const cols=['#ff4a4a','#ffd23f','#3fd17f','#4fa8ff','#fff0c2'],halo=cols.map(c=>dot(c)),core=dot('#ffffff');
+  /* one bulb: a dark socket, a glass drop, a hot white centre and a soft coloured halo */
+  const bulb=(p,x,y,z,i,{hang=0,r=.03,k=1}={})=>{const g=group(p,x,y,z),c=cols[i%5];
+   if(hang){add(g,new THREE.CylinderGeometry(.007,.007,hang,5),new THREE.MeshBasicMaterial({color:'#12281a'}),0,-hang/2,0);g.position.y=y;}
+   const by=-hang-r*.9;
+   if(hang)add(g,new THREE.CylinderGeometry(r*.5,r*.55,r*.7,8),new THREE.MeshBasicMaterial({color:'#1c3a28'}),0,-hang+r*.1,0);
+   const m=new THREE.Mesh(new THREE.SphereGeometry(r,12,10),new THREE.MeshBasicMaterial({color:c}));m.scale.set(.82,1.18,.82);m.position.set(0,by-r*.3,0);g.add(m);
+   const hs=sprite(halo[i%5]);hs.scale.setScalar(.24);hs.position.set(0,by-r*.3,.01);g.add(hs);
+   const cs=sprite(core);cs.scale.setScalar(.075);cs.position.set(0,by-r*.3,.012);g.add(cs);
+   xm.lights.push({g:hs,c:cs,k,ph:i*1.9+(i%5)*.8,sp:1.3+(i%4)*.5})};
+  const cable=new THREE.LineBasicMaterial({color:'#12281a'}),nailMat=new THREE.MeshBasicMaterial({color:'#aab2b8'});
+  const nail=(p,v)=>add(p,new THREE.SphereGeometry(.02,8,6),nailMat,v.x,v.y,v.z+.015);
+  /* tent: each front edge of the roof is a cable hung from small nails, three gentle swags with bulbs hanging below */
+  let n=0;
+  for(const s of [-1,1]){const base=new THREE.Vector3(s*1.27,.06,.07),peak=new THREE.Vector3(s*.04,1.64,.07),pts=[],nails=[0,1/3,2/3,1].map(t=>base.clone().lerp(peak,t));
+   for(const v of nails)nail(tent,v);
+   for(let q=0;q<3;q++){const A=nails[q],B=nails[q+1];
+    for(let k=0;k<=14;k++){const t=k/14,v=A.clone().lerp(B,t);v.y-=Math.sin(Math.PI*t)*.09;v.x+=s*Math.sin(Math.PI*t)*.012;pts.push(v)}
+    for(let k=1;k<=3;k++){const t=k/4,v=A.clone().lerp(B,t);v.y-=Math.sin(Math.PI*t)*.09;bulb(tent,v.x,v.y,v.z+.01,n++,{hang:.035})}}
+   tent.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),cable))}
+  /* one tree beside the tent is the Christmas tree: a spiral of lights, ornaments and a star on top */
+  /* on a wide screen it stands in the open space beside the tent; on a phone there is no room there, so it moves back and stands in front of the big tree behind the tent */
+  let back=null;for(const tr of trees){const p=tr.g.position;if(p.x<-4&&p.x>-8&&p.z>-9.6&&p.z<-3.5&&tr.g.scale.x>.85&&(!back||tr.g.scale.x>back.scale.x))back=tr.g}
+  const deskPos=new THREE.Vector3(-5.85,0,-.3),pine=group(scene,deskPos.x,0,deskPos.z);pine.scale.setScalar(1.2);
+  add(pine,new THREE.CylinderGeometry(.09,.13,.5,7),flat('#6b4529'),0,.25,0);[[.62,1,.75],[.5,.85,1.25],[.34,.7,1.72]].forEach(([r,h,y],k)=>add(pine,new THREE.ConeGeometry(r,h,8),flat(['#2f5b3c','#376a45','#43794e'][k]),0,y,0));
+  tagAll(pine,'tree');trees.push({g:pine,shake:0});xm.tree={g:pine,back,deskPos,narrow:null};
+  {
+   /* a loose string of lights: one cable wound down the tree, a few big bulbs with clear shapes (small halo), and only a handful of baubles */
+   const pts=[],tiers=[{base:.27,h:1,r:.62},{base:.84,h:.85,r:.5},{base:1.39,h:.7,r:.34}];
+   const surf=y=>{let r=0;for(const t of tiers)if(y>=t.base&&y<=t.base+t.h)r=Math.max(r,t.r*(1-(y-t.base)/t.h));return r};
+   const path=t=>{const y=.42+t*1.5,a=t*Math.PI*2*3.1+.6;return new THREE.Vector3(Math.cos(a)*(surf(y)+.03),y,Math.sin(a)*(surf(y)+.03))};
+   for(let k=0;k<=160;k++)pts.push(path(k/160));
+   pine.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),200,.01,5,false),new THREE.MeshBasicMaterial({color:'#12281a'})));
+   for(let k=1;k<=17;k++){const v=path(k/18);bulb(pine,v.x,v.y,v.z,k,{hang:.03,r:.05,k:.55})}
+   /* six baubles, hung from the front of the tree only, each with a gold cap and loop */
+   [[0,.62,.5,.22,'#d6262e'],[1,.5,2.05,.2,'#f1c04a'],[0,.62,2.65,.2,'#d6262e'],[1,.5,1.15,.14,'#d6262e'],[2,.34,1.6,.1,'#f1c04a'],[0,.62,1.35,.21,'#f1c04a']].forEach(([ti,rad,a,dy,c])=>{const t=tiers[ti],rr=rad*(1-dy/t.h)+.07,x=Math.cos(a)*rr,z=Math.sin(a)*rr,y=t.base+dy+.02;
+    add(pine,new THREE.CylinderGeometry(.014,.014,.05,6),new THREE.MeshBasicMaterial({color:'#e0b84c'}),x,y+.085,z);
+    add(pine,ball(.07),std(c,{roughness:.25,metalness:.15}),x,y,z)});
+   const st=new THREE.Shape();for(let k=0;k<10;k++){const a=Math.PI/2+k*Math.PI/5,r=k%2?.07:.17;k?st.lineTo(Math.cos(a)*r,Math.sin(a)*r):st.moveTo(Math.cos(a)*r,Math.sin(a)*r)}st.closePath();
+   const star=new THREE.Mesh(new THREE.ExtrudeGeometry(st,{depth:.04,bevelEnabled:false}),new THREE.MeshBasicMaterial({color:'#ffd84d'}));star.position.set(0,2.1,-.02);pine.add(star);
+   const sg=sprite(dot('#ffd84d'));sg.scale.setScalar(.6);sg.position.set(0,2.1,.05);pine.add(sg);xm.star=star;xm.starGlow=sg}
+ }
  /* an acoustic guitar leaning by the tent: body, neck, frets, six strings, pegs */
  const guitar=group(scene,-2.05,.02,-.55);guitar.rotation.set(-.16,.3,.2);guitar.scale.setScalar(.72);
  {const body=new THREE.Shape();body.moveTo(0,0);body.bezierCurveTo(.2,0,.32,.1,.31,.25);body.bezierCurveTo(.3,.37,.2,.4,.2,.47);body.bezierCurveTo(.2,.53,.245,.57,.23,.65);body.bezierCurveTo(.21,.76,.1,.78,0,.78);body.bezierCurveTo(-.1,.78,-.21,.76,-.23,.65);body.bezierCurveTo(-.245,.57,-.2,.53,-.2,.47);body.bezierCurveTo(-.2,.4,-.3,.37,-.31,.25);body.bezierCurveTo(-.32,.1,-.2,0,0,0);
@@ -593,8 +643,22 @@ const fireLight=new THREE.PointLight('#ff8a2a',6,9,1.6);fireLight.position.y=.8;
   return {g,w,live:false,p:new THREE.Vector3(),v:new THREE.Vector3(),aim:new THREE.Vector3(),think:0}});
  const spot=v=>v.set(roll(-6,6),roll(.7,1.9),roll(-5,-2.2));
  const flyOut=(from,n)=>{for(let i=0;i<n;i++){const b=birds.find(o=>o.at<0);if(!b)return;const a=Math.random()*Math.PI*2;b.from.copy(from);b.vel.set(Math.cos(a)*(1.2+Math.random()*1.8),1.1+Math.random()*1.4,Math.sin(a)*.8+.2);b.at=clock+i*.07}};
- const streakTex=(()=>{const cv=document.createElement('canvas');cv.width=256;cv.height=8;const g=cv.getContext('2d'),gr=g.createLinearGradient(0,0,256,0);gr.addColorStop(0,'#fff0');gr.addColorStop(1,'#fff');g.fillStyle=gr;g.fillRect(0,0,256,8);return new THREE.CanvasTexture(cv)})();
- const shoot=new THREE.Group();const tail=new THREE.Mesh(new THREE.PlaneGeometry(1,.09),new THREE.MeshBasicMaterial({map:streakTex,transparent:true,depthWrite:false,fog:false,blending:THREE.AdditiveBlending}));const head=new THREE.Mesh(new THREE.SphereGeometry(.12,12,10),glow('#ffffff',{transparent:true}));shoot.add(tail,head);scene.add(shoot);shoot.visible=false;
+ /* wish star: a tapered comet tail (thin and bright at the head, widening and fading behind), a glowing head with a twinkling cross flare, and a few sparkles that drift off the trail */
+ const streakTex=(()=>{const cv=document.createElement('canvas');cv.width=512;cv.height=64;const g=cv.getContext('2d');
+  for(let x=0;x<512;x++){const u=x/511,a=Math.pow(u,1.9),hh=2+Math.pow(u,1.25)*29,gr=g.createLinearGradient(0,32-hh,0,32+hh);
+   gr.addColorStop(0,'rgba(210,228,255,0)');gr.addColorStop(.5,`rgba(${Math.round(225+30*u)},${Math.round(236+19*u)},255,${a})`);gr.addColorStop(1,'rgba(210,228,255,0)');g.fillStyle=gr;g.fillRect(x,32-hh,1,hh*2)}
+  const t=new THREE.CanvasTexture(cv);t.colorSpace=THREE.SRGBColorSpace;return t})();
+ const flareTex=(()=>{const cv=document.createElement('canvas');cv.width=cv.height=128;const g=cv.getContext('2d');g.translate(64,64);
+  const ray=(w,l,a)=>{const gr=g.createLinearGradient(-l,0,l,0);gr.addColorStop(0,'rgba(255,255,255,0)');gr.addColorStop(.5,`rgba(255,255,255,${a})`);gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.beginPath();g.ellipse(0,0,l,w,0,0,Math.PI*2);g.fill()};
+  ray(2.2,62,.95);g.rotate(Math.PI/2);ray(2.2,62,.95);g.rotate(Math.PI/4);ray(1.4,34,.55);g.rotate(Math.PI/2);ray(1.4,34,.55);
+  const rg=g.createRadialGradient(0,0,0,0,0,26);rg.addColorStop(0,'rgba(255,255,255,1)');rg.addColorStop(.3,'rgba(220,235,255,.55)');rg.addColorStop(1,'rgba(200,220,255,0)');g.fillStyle=rg;g.fillRect(-64,-64,128,128);
+  const t=new THREE.CanvasTexture(cv);t.colorSpace=THREE.SRGBColorSpace;return t})();
+ const shoot=new THREE.Group();
+ const mkTail=h=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(1,h),new THREE.MeshBasicMaterial({map:streakTex,transparent:true,depthWrite:false,fog:false,blending:THREE.AdditiveBlending}));return m};
+ const tailSoft=mkTail(.75),tailCore=mkTail(.2),headGlow=sprite(dot('#cfe2ff')),flare=sprite(flareTex),headCore=sprite(dot('#ffffff'));
+ headGlow.scale.setScalar(1.9);flare.scale.setScalar(2.6);headCore.scale.setScalar(.7);
+ shoot.add(tailSoft,tailCore,headGlow,flare,headCore);scene.add(shoot);shoot.visible=false;
+ const sparks=Array.from({length:14},(_,i)=>{const m=sprite(dot(i%3?'#ffffff':'#ffe9a8'));m.visible=false;scene.add(m);return m});
  let shootAt=-1;const shootFrom=new THREE.Vector3(),shootDir=new THREE.Vector3();
  const boat=group(scene,-3,.05,-6);add(boat,new THREE.CylinderGeometry(.22,.12,.18,6),flat('#7a4a2a'),0,.08,0).scale.x=2.2;add(boat,new THREE.CylinderGeometry(.012,.012,.8,6),flat('#4a3322'),0,.55,0);add(boat,new THREE.ShapeGeometry(tri(.5,.65)),flat('#fff6e4',{side:THREE.DoubleSide}),.18,.25,0);
  let nextRing=0;
@@ -928,7 +992,7 @@ const fireLight=new THREE.PointLight('#ff8a2a',6,9,1.6);fireLight.position.y=.8;
  const act={
   guitar(){strum=2.2;say('guitar')},
   fire(){boost=Math.min(2,boost+(season==1?.8:1));say(season==1?'firerain':season==2?'firesnow':'fire')},
-  bike(){engine=3.2;say('bike')},
+  bike(){engine=8.5;say('bike')},
   star(at){if(night<.6)hour.value=22;const hills=scene.children.filter(o=>o.userData.peak),depth=-48,world=p=>{ray3.setFromCamera(p,camera);return ray3.ray.origin.clone().addScaledVector(ray3.ray.direction,(depth-ray3.ray.origin.z)/ray3.ray.direction.z)};
    const open=v=>{const q=v.clone().project(camera);ray3.setFromCamera(new THREE.Vector2(q.x,q.y),camera);return !ray3.intersectObjects(hills,false).length};
    /* pick a start whose whole trail crosses open sky */
@@ -993,8 +1057,17 @@ const fireLight=new THREE.PointLight('#ff8a2a',6,9,1.6);fireLight.position.y=.8;
   floor.material.opacity=(.07+night*.24)*power*(1-fireWet)+fireWet*(.34+Math.sin(t*2.1)*.07);floor.material.color.set('#ff7a1f').lerp(B.set('#e02a05'),fireWet);
   {const count=Math.min(NS,(season==1?18:14)*heat+boost*(season==1?3:34));for(let i=0;i<NS;i++){const life=(t*(.3+rnd(i)*.45+boost*.25)+rnd(i+7))%1,show=i<count&&rnd(i+Math.floor(t*6))>.12;
    sp[i*3]=Math.sin(i*12.9+t*2.6+life*5)*.3*life+(rnd(i+3)-.5)*.25+life*life*.5;sp[i*3+1]=show?.3+life*(.9+heat*.8+boost*1.3):-5;sp[i*3+2]=(rnd(i+5)-.5)*.3+Math.cos(i*7+t*2)*.12*life}sparkGeo.attributes.position.needsUpdate=true}
-  engine=Math.max(0,engine-dt);const run=engine>0;bike.position.y=run&&!still?Math.sin(t*70)*.006:0;lampMats.forEach(l=>l.emissiveIntensity=run?4:.4+night*.5);beam.intensity=run?20:0;ray.visible=false;puffs.forEach(p=>p.visible=false);
+  engine=Math.max(0,engine-dt);const run=engine>0,wind=Math.min(1,engine/2.5); /* runs 6 s, then winds down slowly over 2.5 s */
+  bike.position.y=run&&!still?Math.sin(t*(40+30*wind))*.006*wind:0;lampMats.forEach(l=>l.emissiveIntensity=run?(.4+night*.5)+(4-.4-night*.5)*wind:.4+night*.5);beam.intensity=run?20*wind:0;ray.visible=false;puffs.forEach(p=>p.visible=false);
   lantern.intensity+=((lit?1.7:night*.4)-lantern.intensity)*.12;doorMat.emissiveIntensity+=((lit?1.3:night*.25)-doorMat.emissiveIntensity)*.12;
+  if(xm.tree){const tt=xm.tree,half=Math.tan(camera.fov*Math.PI/360)*camera.aspect*(camera.position.z+.3),left=camX-half,room=left<=-6.4,key=room?'d'+((left-4.75)/2).toFixed(2):'b'; /* room: is there open ground between the screen edge and the tent? */
+   if(tt.key!==key){tt.key=key;if(room){tt.g.position.set((left-4.75)/2,0,-.3);tt.g.scale.setScalar(1.2)}else if(tt.back){tt.g.position.set(tt.back.position.x+.35,0,tt.back.position.z+.7);tt.g.scale.setScalar(tt.back.scale.x)}else tt.g.position.copy(tt.deskPos);
+    /* no tree may overlap the Christmas tree: first put every tree back where it started, then push away any tree whose trunk circle touches this one */
+    for(const o of trees){if(o.g===tt.g)continue;if(!o.home)o.home=o.g.position.clone();o.g.position.copy(o.home)}
+    const me=tt.g.position,mr=.66*tt.g.scale.x;
+    for(const o of trees){if(o.g===tt.g)continue;const p=o.g.position,dx=p.x-me.x,dz=p.z-me.z,d=Math.hypot(dx,dz),need=mr+.66*o.g.scale.x+.25;
+     if(d<need){const k=d<.01?1:need/d,ux=d<.01?-1:dx*k,uz=d<.01?0:dz*k;p.x=me.x+ux;p.z=me.z+uz}}}}
+  if(xm.lights.length){const dk=night,sky_=season==1?.82:1;xm.lights.forEach(l=>{const tw=still?1:.6+.4*Math.sin(t*l.sp+l.ph);l.g.material.opacity=(.16+.84*dk)*sky_*tw*(l.k<1?.7:1);l.g.scale.setScalar((.15+.13*dk)*l.k);if(l.c){l.c.material.opacity=(.3+.7*dk)*tw;l.c.scale.setScalar((.05+.04*dk)*l.k)}});if(xm.star){xm.starGlow.material.opacity=(.3+.7*dk)*sky_*(still?1:.8+.2*Math.sin(t*2.2));xm.star.rotation.y=still?0:Math.sin(t*.9)*.35}}
   bulbs.forEach((b,i)=>{b.material.opacity=.2+night*.8;b.scale.setScalar(.34+(still?0:Math.sin(t*2+i)*.03))});starA.forEach(m=>{m.opacity=(season?0:1)*night*(still?1:.25+.75*(.5+.5*Math.sin(t*m.userData.sp+m.userData.ph)))});starB.forEach(m=>{m.opacity=night*(still?1:.2+.8*(.5+.5*Math.sin(t*m.userData.sp*1.4+m.userData.ph)))});
    {const tall=aspect<.8;
   const place=(o,nx,ny,z)=>{const v=new THREE.Vector3(nx,ny,.5).unproject(camera).sub(camera.position);o.position.copy(camera.position).addScaledVector(v,(z-camera.position.z)/v.z)};
@@ -1012,7 +1085,16 @@ const fireLight=new THREE.PointLight('#ff8a2a',6,9,1.6);fireLight.position.y=.8;
   boatStep(t,dt);
   for(const tr of trees){tr.shake*=.95;tr.g.rotation.z=still?0:Math.sin(t*1.3+tr.g.position.x)*.012+Math.sin(t*22)*tr.shake*.09;if(season==2){tr.bare=Math.max(0,tr.bare-dt);tr.caps.visible=tr.bare<=0}}
   birds.forEach(b=>{const k=b.at<0?9:t-b.at;b.g.visible=b.at>=0&&k>=0;if(!b.g.visible)return;b.g.position.copy(b.from).addScaledVector(b.vel,k);b.g.position.y+=k*k*.18;{const v=b.g.position.clone().project(camera);if(Math.abs(v.x)>1.12||v.y>1.12||v.z>1){b.at=-1;b.g.visible=false;return}}b.g.rotation.y=-Math.atan2(b.vel.z,b.vel.x);const f=Math.sin(t*20+b.from.x+b.vel.x*9)*.8;b.w[0].rotation.x=f;b.w[1].rotation.x=-f});
-  const s=shootAt<0?9:(t-shootAt)/1.2;shoot.visible=s>=0&&s<1;if(shoot.visible){const run_=s*17,len=Math.min(6,run_+.1);shoot.position.copy(shootFrom).addScaledVector(shootDir,run_);shoot.rotation.z=Math.atan2(shootDir.y,shootDir.x);tail.scale.set(len,1.7,1);head.scale.setScalar(1.7);tail.position.x=-len/2;const o=1-s*s;tail.material.opacity=o;head.material.opacity=o}
+  {const D=1.0,s=shootAt<0?9:(t-shootAt)/D;shoot.visible=s>=0&&s<1;
+   if(shoot.visible){const run=u=>17*(1-Math.pow(1-u,1.45)),r0=run(s),fadeIn=Math.min(1,s/.07),fadeOut=1-Math.pow(Math.max(0,(s-.55)/.45),1.6),o=fadeIn*fadeOut,len=Math.min(8.5,r0+.2)*(.45+.55*fadeOut);
+    shoot.position.copy(shootFrom).addScaledVector(shootDir,r0);shoot.rotation.z=Math.atan2(shootDir.y,shootDir.x);
+    tailSoft.scale.set(len,1,1);tailSoft.position.x=-len/2;tailCore.scale.set(len*.7,1,1);tailCore.position.x=-len*.35;
+    tailSoft.material.opacity=o*.55;tailCore.material.opacity=o;
+    const tw=still?1:.85+.15*Math.sin(t*38);headGlow.material.opacity=o*.8;flare.material.opacity=o*tw;flare.material.rotation=still?0:t*.6;headCore.material.opacity=o;
+    flare.scale.setScalar((2.4+.5*Math.sin(t*22))*(.5+.5*fadeOut));
+    sparks.forEach((m,i)=>{const age=(s-.03*(i+1)-.02);if(age<0||age>.5){m.visible=false;return}const k=age/.5,u=Math.max(0,s-.03*(i+1)),px=Math.sin(i*7.3)*.3,py=Math.cos(i*5.1)*.22;
+     m.visible=true;m.position.copy(shootFrom).addScaledVector(shootDir,run(u));m.position.x+=px*(.4+k);m.position.y+=py-k*k*.9;m.scale.setScalar((.2+.16*((i*5)%3)/2)*(1-k*.6));m.material.opacity=(1-k)*o*(still?1:.6+.4*Math.sin(t*30+i*2))})}
+   else sparks.forEach(m=>m.visible=false)}
   rip.forEach((v,i)=>v.z=ripAt[i]<0?9:t-ripAt[i]);
   water.uniforms.uTime.value=still?0:t;water.uniforms.uBoat.value.set(boat.visible?boat.position.x:99,boat.position.z,boatDir);
   let n=0;for(const d of drops){if(d.life>0){d.life-=dt;d.v.y-=dt*(season==2?1.4:5);d.p.addScaledVector(d.v,dt);if(d.p.y<.04){d.p.y=.04;d.v.set(0,0,0)}if(d.life<=0)d.p.y=-9}dropPos.set([d.p.x,d.p.y,d.p.z],n);n+=3}dropGeo.attributes.position.needsUpdate=true;
