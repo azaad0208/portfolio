@@ -29,3 +29,5 @@ html body .pbook .ppage b{position:absolute;left:0;right:0;bottom:3px;text-align
 @media (min-width:761px){.pbook{display:none}}
 /* the buttons stay above the area around the open book, or a tap on them counts as "outside" and closes it */
 @media (max-width:760px){html body .readbar{z-index:7}}
+/* sideways swipes belong to the book; up and down still scrolls the page */
+.pbook{touch-action:pan-y;user-select:none;-webkit-user-select:none}

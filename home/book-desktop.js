@@ -1,9 +1,12 @@
-/* Wide screens, changing books: the book closes, slides away as the next one slides in, and opens.
+/* Wide screens, changing books: the book closes and slides aside, the next one is set down on the table from above, and opens.
    The real book is hidden while this runs; what is seen is drawn from copies of it, so it ends on the exact same picture. */
 (()=>{
 const tome=document.querySelector('#tome'),spread=document.querySelector('#spread');if(!tome||!spread)return;
 const usual=readBook,quiet=matchMedia('(prefers-reduced-motion:reduce)');
-const CLOSE=720,SLIDE=560,OPEN=860,P='perspective(2400px) ';
+/* the timeline, in ms: close, then the old one leaves while the new one comes down, then open */
+const CLOSE=700,AWAY=[540,600],DROP=[830,640],OPEN=[1530,900],END=OPEN[0]+OPEN[1],P='perspective(2400px) ';
+/* soft motion blur: strongest where a part moves fastest, none at rest */
+const blur=v=>v>.08?` blur(${v.toFixed(2)}px)`:'';
 let busy=false,want=0,seen=false,hold=null; /* hold: freezes one moment, for checking frames */
 new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){seen=true;o.disconnect()}},{threshold:.5}).observe(tome);
 
@@ -34,12 +37,18 @@ function rig(i){const box=document.createElement('div');box.className='rigbook';
  tome.append(box);
  /* shut: 0 is wide open, 1 is closed. One leaf turns about the spine the whole way */
  const set=shut=>{const a=shut*180,rad=a*Math.PI/180,cos=Math.cos(rad),sin=Math.sin(rad),over=a>90;
-  left.style.visibility=over?'hidden':'visible';left.style.transform=a?P+`rotateY(${Math.min(a,90)}deg)`:'none';left.style.filter=a?`brightness(${1-.22*sin})`:'none'; /* flat means no effect at all, so the text is drawn as in the real book */
+  left.style.visibility=over?'hidden':'visible';left.style.transform=a?P+`rotateY(${Math.min(a,90)}deg)`:'none';left.style.filter=a?`brightness(${1-.22*sin})`+blur(1.3*sin):'none'; /* flat means no effect at all, so the text is drawn as in the real book */
   cover.style.visibility=gloss.style.visibility=over?'visible':'hidden';
-  cover.style.transform=gloss.style.transform=P+`rotateY(${Math.min(0,a-180)}deg)`;cover.style.filter=`brightness(${1-.22*sin})`;
+  cover.style.transform=gloss.style.transform=P+`rotateY(${Math.min(0,a-180)}deg)`;cover.style.filter=`brightness(${1-.22*sin})`+blur(1.3*sin);
   right.style.visibility=shut>=1?'hidden':'visible';under.style.opacity=shut>=1?0:sin;
   cast.style.left=50*(1-Math.max(0,cos))+'%'};
- return{box,set}}
+ box.style.transformOrigin='75% 50%'; /* the middle of the closed book */
+ /* where the whole book is: moved across and down, size, tilt, and how high above the table */
+ const put=(x,y,size,tilt,high,seen,soft)=>{box.style.translate=x||y?`${x}px ${y}px`:'none';box.style.scale=size==1?'none':size;box.style.rotate=tilt?tilt+'deg':'none';
+  box.style.opacity=seen;box.style.filter=blur(soft).trim()||'none';
+  /* the shadow stays on the table: it falls further away and fades the higher the book is */
+  cast.style.transform=high?`translateY(${high*80}px) scaleX(${1-.18*high})`:'none';cast.style.opacity=1-.6*high};
+ return{box,set,put}}
 
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,clamp=t=>Math.max(0,Math.min(1,t));
 const ready=i=>Promise.race([Promise.all([window.logoImg(kit[i][0]),document.fonts.ready]),new Promise(r=>setTimeout(r,400))]).catch(()=>{});
@@ -55,19 +64,22 @@ async function change(i){
  document.querySelector('#bleft').innerHTML=leftOf(i);document.querySelector('#bright').innerHTML=rightOf(i);
  document.dispatchEvent(new CustomEvent('book-show',{detail:i}));
  const next=rig(i);next.set(1);next.box.style.opacity=0;
- const far=spread.offsetWidth*.56;let s1=false,s2=false;
+ /* closed, a book sits on the right half; this much to the left puts it in the middle of the table */
+ const mid=-spread.getBoundingClientRect().width/4,aside=spread.getBoundingClientRect().width*.3;let s1=false,s2=false;
+ const part=([at,ms],t)=>clamp((t-at)/ms),out3=t=>1-Math.pow(1-t,3);
  const draw=t=>{
-  old.set(ease(clamp(t/CLOSE)));
-  const k=ease(clamp((t-CLOSE)/SLIDE));
-  old.box.style.translate=`${-d*far*k}px 0`;old.box.style.opacity=1-clamp(k*1.5-.35);
-  next.box.style.translate=`${d*far*(1-k)}px 0`;next.box.style.opacity=clamp(k*1.5-.15);
-  next.set(1-ease(clamp((t-CLOSE-SLIDE)/OPEN)))};
+  /* the old book: shuts, drifting to the middle, then glides aside and melts away well inside the page */
+  const c=ease(clamp(t/CLOSE)),k=part(AWAY,t),g=ease(k);
+  old.set(c);old.put(mid*c-d*aside*g,10*g,1-.05*g,-d*4*g,0,1-ease(clamp(k*1.1-.08)),3.2*Math.sin(Math.PI*k));
+  /* the new one: comes down from above, slows as it nears the table, then opens as it slides into place */
+  const f=part(DROP,t),h=1-out3(f),o=ease(part(OPEN,t));
+  next.set(1-o);next.put(mid*(1-o),-110*h,1+.1*h,d*3*h,h,ease(clamp(f*3.2)),3.4*h*h)};
  swish(.06,1800,700,.35,0);
  await new Promise(done=>{let t=0,last=performance.now();const tick=now=>{
    if(hold===null)t+=Math.min(64,Math.max(0,now-last));else t=hold;last=now;draw(t);
-   if(!s1&&t>CLOSE){s1=true;swish(.05,700,2100,.35,0)}
-   if(!s2&&t>CLOSE+SLIDE){s2=true;swish(.07,700,2100,.45,0)}
-   t<CLOSE+SLIDE+OPEN?requestAnimationFrame(tick):done()};requestAnimationFrame(tick)});
+   if(!s1&&t>DROP[0]){s1=true;swish(.05,700,2100,.35,0)}
+   if(!s2&&t>OPEN[0]){s2=true;swish(.07,700,2100,.45,0)}
+   t<END?requestAnimationFrame(tick):done()};requestAnimationFrame(tick)});
  spread.style.visibility='';old.box.remove();next.box.remove();busy=false;
  if(want!==i)readBook(want)}
 
@@ -78,5 +90,5 @@ readBook=i=>{i=(i+kit.length)%kit.length;
  if(i==book)return;
  if(!seen||innerWidth<=900||quiet.matches||document.documentElement.dataset.world!='trail')return usual(i);
  mark();change(i)};
-window.deskBook={hold:t=>hold=t,times:[CLOSE,SLIDE,OPEN]};
+window.deskBook={hold:t=>hold=t,times:[CLOSE,AWAY,DROP,OPEN]};
 })();
