@@ -653,30 +653,6 @@ document.addEventListener('camp-ice',e=>{const {k,v=1}=e.detail;
  addEventListener('resize',()=>fresh=true);
  addEventListener('scroll',run,{passive:true});addEventListener('resize',lay);new ResizeObserver(lay).observe(document.body);lay()}
 
-/* as the line leaves the map its dot swells to a black screen, shrinks straight back into a thumbtack and goes into the note (all tied to the scroll) */
-if(!still){const cover=el('<div class="dotcover" aria-hidden="true"></div>'),fly=el('<img class="dottack" src="assets/pin-in.webp" alt="" aria-hidden="true">');document.body.append(cover,fly);workNote.classList.add('awaiting');
- const pin=workNote.querySelector('.tack'),dot=$('.oneline circle'),road_=$('#road');let stuck=false,queued=false;
- const clamp=v=>Math.max(0,Math.min(1,v)),mix=(a,b,k)=>a+(b-a)*k;
- const draw=()=>{queued=false;const n=workNote.getBoundingClientRect(),rr=road_.getBoundingClientRect();if(!trail()||!n.width){cover.style.display=fly.style.display='none';return}
-  const W=document.documentElement.clientWidth,H=innerHeight;
-  /* where the tack head sits (measured from the note, so the push-in animation cannot move the target) */
-  const tx=n.left+pin.offsetLeft+pin.offsetWidth/2,ty=n.top+pin.offsetTop+14,line=H*(innerWidth<=760?.8:.62);
-  /* 0 when the line leaves the map, 1 when the tack is home */
-  const from=ty+line-rr.bottom,p=clamp((from-ty)/(from-H*.24)),grow=clamp(p/.5),shrink=clamp((p-.5)/.5),done=p>=1;
-  if(p<=0||done)cover.style.display=fly.style.display='none';else{
-   const d=dot.getBoundingClientRect(),go=shrink*shrink*(3-2*shrink),x=mix(d.left+d.width/2,tx,go),y=mix(d.top+d.height/2,ty,go);
-   const full=Math.hypot(Math.max(x,W-x),Math.max(y,H-y))+4,r=shrink?mix(full,13,1-(1-shrink)**2):mix(11,full,grow*grow),red=clamp((shrink-.5)/.3),dark=clamp(grow*3)*(1-red);
-   const rgb=[[43,63,214],[14,16,24],[200,35,44]],c=i=>mix(mix(rgb[0][i],rgb[1][i],dark),rgb[2][i],red);
-   const turn=clamp((shrink-.72)/.18),w=Math.max(36,Math.min(110,r*2.1));
-   cover.style.display='block';cover.style.opacity=1-turn;cover.style.background=`rgb(${c(0)},${c(1)},${c(2)})`;cover.style.clipPath=`circle(${r}px at ${x}px ${y}px)`;
-   fly.style.display=turn?'block':'none';fly.style.opacity=turn;fly.style.width=w+'px';fly.style.left=x-w/2+'px';fly.style.top=y-w*14/36+'px'}
-  if(done&&!stuck){stuck=true;workNote.classList.remove('awaiting');
-   pin.animate([{translate:'0 -9px',scale:1.2},{translate:'0 3px',scale:.9,offset:.6},{translate:'0 0',scale:1}],{duration:300,easing:'ease-in'});
-   setTimeout(()=>{const h=hung.find(h=>h.node==workNote.firstElementChild);if(h)h.v+=1.8;if(trail())knock(1)},170)}
-  else if(!done&&stuck){stuck=false;workNote.classList.add('awaiting')}};
- const ask=()=>{if(!queued){queued=true;requestAnimationFrame(draw)}};
- addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);addEventListener('portfolio-theme-change',ask);new ResizeObserver(ask).observe(document.body);ask()}
-
 /* which way: a picked board gives the things on the wall a short shuffle; they stay stuck where they are */
 {const shuffle=()=>{if(still)return;$$('#postinfo .pinned').forEach((n,i)=>{const d=i%2?-1:1;n.style.transformOrigin='50% 12px';
   n.animate([0,2.6,-1.9,1.1,-.5,0].map(r=>({transform:`rotate(${r*d}deg)`})),{duration:900,delay:i*60,easing:'ease-in-out',composite:'add'})});if(trail())sfx.paper()};
