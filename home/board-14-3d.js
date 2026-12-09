@@ -780,7 +780,7 @@ const fireLight=new THREE.PointLight('#ff8a2a',6,9,1.6);fireLight.position.y=.8;
  /* light that travels with the sun or moon, so shadows swing and stretch through the day */
  const lightStep=()=>{const arc=Math.sin(Math.PI*orbT);sunL.position.set((-8+16*orbT)*rise,2.6+6.4*arc,4.2)};
  /* the boat: in rain or snow it picks up speed, eases into the shore and stays moored */
- let boatX=-3,boatDir=1,boatState='sail',boatClock=0,boatV=0,dockX=0;
+ let boatX=-3,boatDir=1,boatState='sail',boatClock=0,boatV=0,dockX=0,chop=0; /* chop: how rough the water is, 0 calm to 1 in rain */
  const shore=side=>{if(camera.aspect<.8)return side<0?-2.1:.3;const half=Math.tan(camera.fov*Math.PI/360)*camera.aspect*(camera.position.z+6);return side<0?Math.max(-7.9,camX-half+.9):Math.min(7.5,camX+half-.9)};
  const glide=(to,dt,top)=>{const gap=to-boatX;if(Math.abs(gap)<.015){boatX=to;boatV=0;return true}boatDir=Math.sign(gap);boatV=Math.min(boatV+dt*.4,top,Math.sqrt(1.2*Math.abs(gap))+.05);boatX+=boatDir*Math.min(Math.abs(gap),boatV*dt);return false};
  const boatStep=(t,dt)=>{
@@ -796,8 +796,11 @@ const fireLight=new THREE.PointLight('#ff8a2a',6,9,1.6);fireLight.position.y=.8;
   /* on a tall phone screen the near edge is hidden by the tent and bike, so moor on the far bank */
   const berth=(boatState=='dock'||boatState=='moored')&&camera.aspect<.8?-8.6:-6;boat.position.z+=(berth-boat.position.z)*Math.min(1,dt*.7);
   /* frozen water holds the boat still: no bob, rock or wake */
-  const loose=1-(window.frost||0);boat.position.x=boatX;boat.position.y=.05+Math.sin(t*1.6)*.02*loose;boat.rotation.z=Math.sin(t*1.2)*(boatState=='moored'?.025:.04)*loose-boatDir*Math.min(.06,boatV*.028);
-  water.uniforms.uWake.value=boatState=='moored'?.12*loose:Math.min(1.5,.35+boatV)};
+  const loose=1-(window.frost||0);chop+=((season==1?.3+.7*ss(6,22,hourNow()):0)-chop)*Math.min(1,dt*.6); /* rain stirs the water up over a couple of seconds, and it settles after; it is gentlest in the morning, grows through the day and is roughest at night (10 pm to 5 am) */
+  const bob=.02+.045*chop,roll=(boatState=='moored'?.025:.04)+.07*chop;
+  boat.position.x=boatX+(boatState=='moored'?Math.sin(t*.9)*.03*chop*loose:0);boat.position.y=.05+(Math.sin(t*1.6)*bob+Math.sin(t*3.1+1)*.014*chop)*loose;boat.rotation.z=(Math.sin(t*1.2)*roll+Math.sin(t*2.3)*.02*chop)*loose-boatDir*Math.min(.06,boatV*.028);boat.rotation.x=Math.sin(t*1.9+1)*.04*chop*loose;
+  window.boatInfo.chop=+chop.toFixed(2);window.boatInfo.y=+boat.position.y.toFixed(3);window.boatInfo.rz=+boat.rotation.z.toFixed(3);window.boatInfo.rx=+boat.rotation.x.toFixed(3);
+  water.uniforms.uWake.value=boatState=='moored'?(.12+.3*chop)*loose:Math.min(1.5,.35+boatV)};
  /* leaves and dust shaken out of a tree on a clear day */
  const leafShape=(()=>{const s=new THREE.Shape();s.moveTo(0,.07);s.quadraticCurveTo(.055,0,0,-.07);s.quadraticCurveTo(-.055,0,0,.07);return new THREE.ShapeGeometry(s,6)})();
  const leaves=Array.from({length:60},(_,i)=>{const o=new THREE.Mesh(leafShape,new THREE.MeshLambertMaterial({color:['#8fbf4a','#c9b13e','#5f9a45','#d98a35'][i%4],side:THREE.DoubleSide}));o.visible=false;scene.add(o);return {o,v:new THREE.Vector3(),age:9,seed:Math.random()*6}});
