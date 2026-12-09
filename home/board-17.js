@@ -640,10 +640,42 @@ document.addEventListener('camp-ice',e=>{const {k,v=1}=e.detail;
   const ex=n.left+n.width/2-rr.left,ey=n.top-rr.top+12,gap=ey-H,dy=gap*.35;end=ey;
   const d=`M${P(58,0)}C${P(100,130)} ${P(20,230)} ${P(58,350)}C${P(96,470)} ${P(96,580)} ${P(58,700)}C${P(20,820)} ${P(30,900)} ${P(58,1000)}C${ox+58*sx+28*sx*dy/(100*sy)} ${H+dy} ${ex} ${ey-gap*.5} ${ex} ${ey}`;
   svg.setAttribute('width',rr.width);svg.setAttribute('height',H);bg.setAttribute('d',d);fg.setAttribute('d',d);L=fg.getTotalLength();fg.style.strokeDasharray=L;run()};
- const run=()=>{if(!L)return;const rr=road_.getBoundingClientRect(),y=still?end:Math.max(0,Math.min(end,innerHeight*(innerWidth<=760?.8:.62)-rr.top));
-  const first=road_.querySelector('.stop'),at=lenAt(y),p=fg.getPointAtLength(lenAt(Math.max(y,first?first.offsetTop+18:0)));
-  fg.style.strokeDashoffset=y>=end?0:L-at;dot.setAttribute('cx',p.x);dot.setAttribute('cy',p.y);dot.style.opacity=y>=end?0:1};
+ /* the dot and the line glide toward the scroll position instead of jumping with every wheel tick */
+ let goal=0,cur=0,raf=0,last=0,fresh=true;
+ const paint=()=>{const first=road_.querySelector('.stop'),at=lenAt(cur),p=fg.getPointAtLength(lenAt(Math.max(cur,first?first.offsetTop+18:0)));
+  fg.style.strokeDashoffset=cur>=end-.01?0:L-at;dot.setAttribute('cx',p.x.toFixed(2));dot.setAttribute('cy',p.y.toFixed(2));dot.style.opacity=cur>=end-.01?0:1};
+ const glide=now=>{raf=0;const dt=Math.min(.05,Math.max(.001,(now-last)/1000));last=now;const gap=goal-cur;
+  if(Math.abs(gap)<.15){cur=goal;paint();return}
+  cur+=gap*(1-Math.exp(-dt*9));paint();raf=requestAnimationFrame(glide)};
+ const run=()=>{if(!L)return;const rr=road_.getBoundingClientRect();goal=still?end:Math.max(0,Math.min(end,innerHeight*(innerWidth<=760?.8:.62)-rr.top));
+  if(still||fresh){cur=goal;fresh=false;paint();return}
+  if(!raf){last=performance.now();raf=requestAnimationFrame(glide)}};
+ addEventListener('resize',()=>fresh=true);
  addEventListener('scroll',run,{passive:true});addEventListener('resize',lay);new ResizeObserver(lay).observe(document.body);lay()}
+
+/* as the line leaves the map its dot swells to a black screen, shrinks straight back into a thumbtack and goes into the note (all tied to the scroll) */
+if(!still){const cover=el('<div class="dotcover" aria-hidden="true"></div>'),fly=el('<img class="dottack" src="assets/pin-in.webp" alt="" aria-hidden="true">');document.body.append(cover,fly);workNote.classList.add('awaiting');
+ const pin=workNote.querySelector('.tack'),dot=$('.oneline circle'),road_=$('#road');let stuck=false,queued=false;
+ const clamp=v=>Math.max(0,Math.min(1,v)),mix=(a,b,k)=>a+(b-a)*k;
+ const draw=()=>{queued=false;const n=workNote.getBoundingClientRect(),rr=road_.getBoundingClientRect();if(!trail()||!n.width){cover.style.display=fly.style.display='none';return}
+  const W=document.documentElement.clientWidth,H=innerHeight;
+  /* where the tack head sits (measured from the note, so the push-in animation cannot move the target) */
+  const tx=n.left+pin.offsetLeft+pin.offsetWidth/2,ty=n.top+pin.offsetTop+14,line=H*(innerWidth<=760?.8:.62);
+  /* 0 when the line leaves the map, 1 when the tack is home */
+  const from=ty+line-rr.bottom,p=clamp((from-ty)/(from-H*.24)),grow=clamp(p/.5),shrink=clamp((p-.5)/.5),done=p>=1;
+  if(p<=0||done)cover.style.display=fly.style.display='none';else{
+   const d=dot.getBoundingClientRect(),go=shrink*shrink*(3-2*shrink),x=mix(d.left+d.width/2,tx,go),y=mix(d.top+d.height/2,ty,go);
+   const full=Math.hypot(Math.max(x,W-x),Math.max(y,H-y))+4,r=shrink?mix(full,13,1-(1-shrink)**2):mix(11,full,grow*grow),red=clamp((shrink-.5)/.3),dark=clamp(grow*3)*(1-red);
+   const rgb=[[43,63,214],[14,16,24],[200,35,44]],c=i=>mix(mix(rgb[0][i],rgb[1][i],dark),rgb[2][i],red);
+   const turn=clamp((shrink-.72)/.18),w=Math.max(36,Math.min(110,r*2.1));
+   cover.style.display='block';cover.style.opacity=1-turn;cover.style.background=`rgb(${c(0)},${c(1)},${c(2)})`;cover.style.clipPath=`circle(${r}px at ${x}px ${y}px)`;
+   fly.style.display=turn?'block':'none';fly.style.opacity=turn;fly.style.width=w+'px';fly.style.left=x-w/2+'px';fly.style.top=y-w*14/36+'px'}
+  if(done&&!stuck){stuck=true;workNote.classList.remove('awaiting');
+   pin.animate([{translate:'0 -9px',scale:1.2},{translate:'0 3px',scale:.9,offset:.6},{translate:'0 0',scale:1}],{duration:300,easing:'ease-in'});
+   setTimeout(()=>{const h=hung.find(h=>h.node==workNote.firstElementChild);if(h)h.v+=1.8;if(trail())knock(1)},170)}
+  else if(!done&&stuck){stuck=false;workNote.classList.add('awaiting')}};
+ const ask=()=>{if(!queued){queued=true;requestAnimationFrame(draw)}};
+ addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);addEventListener('portfolio-theme-change',ask);new ResizeObserver(ask).observe(document.body);ask()}
 
 /* which way: a picked board gives the things on the wall a short shuffle; they stay stuck where they are */
 {const shuffle=()=>{if(still)return;$$('#postinfo .pinned').forEach((n,i)=>{const d=i%2?-1:1;n.style.transformOrigin='50% 12px';
