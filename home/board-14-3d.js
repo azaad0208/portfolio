@@ -1006,9 +1006,12 @@ const fireLight=new THREE.PointLight('#ff8a2a',6,9,1.6);fireLight.position.y=.8;
    const crown=tr.g.position.clone().add(new THREE.Vector3(0,1.5*tr.g.scale.x,.5));
    if(season==0){const n=[0,0,2,2,3,5,6][Math.floor(Math.random()*7)];if(n)flyOut(crown,n);rustle(tr);say(n?'tree':'treedust')}else if(season==1){shed(tr,false);say('treerain')}else{const n=[0,0,0,1,2,3,5,6][Math.floor(Math.random()*8)];shed(tr,true);tr.bare=7;if(n)flyOut(crown,n);say(n?'treesnow':'treesnowonly')}},
   lake(p){if(!flight)throwStone(p?p.clone():new THREE.Vector3(-2.4+Math.random()*1.4,.02,-4))},stone(){if(flight)return;let z;do z=Math.floor(Math.random()*3)-1;while(z===lastZone);lastZone=z;const wide=campC.clientWidth<700?1.25:3.2;throwStone(new THREE.Vector3(camX+z*wide+(Math.random()-.5)*.8,.02,-3-Math.random()*2.2))},
-  season(){season=(season+1)%3;seasonBtn.textContent='Season: '+SEASONS[season];window.campRain=season==1;rain.visible=season==1;snowFall.o.visible=season==2;
-   trees.forEach(t=>t.caps.visible=season==2);ground.material.color.set(season==2?'#f4f8fd':season==1?'#3f6138':'#6f9350');ground.material.roughness=season==1?.78:.92;ground.material.metalness=season==1?.04:0;ground.material.needsUpdate=true;paintGrass(season);say('season'+season);flies.o.visible=!season}
+  season(){setSeason((season+1)%3);say('season'+season)}
  };
+ function setSeason(n){season=n;seasonBtn.textContent='Season: '+SEASONS[season];window.campRain=season==1;rain.visible=season==1;snowFall.o.visible=season==2;
+   trees.forEach(t=>t.caps.visible=season==2);ground.material.color.set(season==2?'#f4f8fd':season==1?'#3f6138':'#6f9350');ground.material.roughness=season==1?.78:.92;ground.material.metalness=season==1?.04:0;ground.material.needsUpdate=true;paintGrass(season);flies.o.visible=!season}
+ /* Christmas weeks open in snow; the Season button still changes it. No say(), so nothing counts as found */
+ if(window.XMAS)setSeason(2);
  document.addEventListener('camp-do',e=>act[e.detail]&&act[e.detail]());
  const ray3=new THREE.Raycaster(),ptr=new THREE.Vector2();
  const pick=e=>{const r=campC.getBoundingClientRect();ptr.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray3.setFromCamera(ptr,camera);
