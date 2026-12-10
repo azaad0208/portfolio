@@ -137,7 +137,7 @@ function build(canvas,camera,setup){
  const scene=new THREE.Scene();
  const update=setup(scene,camera,renderer);let seen=false,last=0,w=0,h=0,time=0,slow=0,count=0,skip=40;
  /* the road map keeps its smoothness on phones: it is a light scene and the bike is meant to glide */
- const cap=canvas.id=='ridemap'&&LEVEL=='lite'?60:Q.fps;
+ const cap=canvas.id=='ridemap'?(LEVEL=='min'?30:60):Q.fps;
  new IntersectionObserver(es=>seen=es[0].isIntersecting).observe(canvas);
  renderer.setAnimationLoop(now=>{const warm=canvas.id=='campcanvas'&&!window.campReady;if(!(seen||warm)||!canvas.clientWidth)return;
   const gap=now-last;if(gap<1000/cap-5)return;const dt=Math.min(.1,gap/1000);last=now;
@@ -362,7 +362,7 @@ if(mapC)stage(mapC,new THREE.PerspectiveCamera(34,1,.1,90),(scene,camera)=>{
  /* names sit above each town */
  const anchor=[[2.3,5,-3.65],[-2.9,2.2,-2.6],[2.55,2.35,-.2],[-2.9,2,1.6],[2.55,2.55,3.55]];
  const labels=document.querySelector('#cities');labels.innerHTML=names.map(n=>`<span>${n}</span>`).join('');const tags=[...labels.children];
- let u=Math.min(1,(window.rideAt||0)/4),face=1,arrived=0;
+ let u=Math.min(1,(window.rideAt||0)/4),goal=u,face=1,arrived=0,heading=null;
  /* Bengaluru is where I live now: a pin, spreading rings and a name tag that never leaves.
     On phones the road runs left to right, so all five cities stay on screen. */
  tags[0].textContent='Now in Bengaluru';tags[0].classList.add('blrhere');
@@ -380,9 +380,10 @@ if(mapC)stage(mapC,new THREE.PerspectiveCamera(34,1,.1,90),(scene,camera)=>{
   pin.position.y=(sideways?1.9:3.1)+Math.sin(T*2.2)*.16;
   pin.rotation.y=sideways?Math.atan2(camera.position.x-pin.position.x,camera.position.z-pin.position.z)+Math.sin(T*.9)*.12:Math.sin(T*.9)*.4};
  return(t,dt,aspect)=>{
-  const want=Math.min(1,Math.max(0,(window.rideAt||0)/4)),before=u;u+=(want-u)*(still?1:1-Math.exp(-dt*14));
+  /* two gentle steps after the scroll: a wheel notch becomes a smooth start and a smooth stop */
+  const want=Math.min(1,Math.max(0,(window.rideAt||0)/4)),before=u,ease=still?1:1-Math.exp(-dt*8);goal+=(want-goal)*ease;u+=(goal-u)*ease;window.rideU=u;
   const speed=u-before,p=curve.getPoint(u),tan=curve.getTangent(u);bike.position.set(p.x,.04,p.z);
-  if(Math.abs(speed)>.0004)face=Math.sign(speed);bike.rotation.y=Math.atan2(tan.x*face,tan.z*face);lean.rotation.z=still?0:Math.sin(t*2.2)*.03;
+  if(Math.abs(speed)>dt*.02)face=Math.sign(speed);const aim=Math.atan2(tan.x*face,tan.z*face);if(heading==null||still)heading=aim;else heading+=Math.atan2(Math.sin(aim-heading),Math.cos(aim-heading))*(1-Math.exp(-dt*9));bike.rotation.y=heading;lean.rotation.z=still?0:Math.sin(t*2.2)*.03;
   wheels.forEach(w=>w.rotation.x+=Math.abs(speed)*160);
   const near=sideways?Math.floor(u*4+.02):Math.round(u*4);if(near!==arrived&&(sideways||Math.abs(u*4-near)<.2)){arrived=near;document.dispatchEvent(new CustomEvent('ride-arrive',{detail:near}))}
   const T=still?0:t;seaMat.uniforms.uTime.value=riverMat.uniforms.uTime.value=T;

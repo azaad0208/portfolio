@@ -39,6 +39,12 @@ fetch(new URL(p+'.html',base)).then(r=>{if(!r.ok)throw 0;return r.text()}).then(
  if(!still){document.documentElement.classList.add('reveal-on');const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -6% 0px',threshold:.05});$$('#body .work-section').forEach(s=>io.observe(s))}
  const watch=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!still&&!slowNet)e.target.play().catch(()=>{});else e.target.pause()}),{threshold:.35});
  $$('video.work-loop').forEach(v=>{v.muted=true;watch.observe(v)});
+ /* a video the visitor started: when it leaves the screen, picture and sound fade away and it pauses where it is */
+ const fade=(v,on)=>{cancelAnimationFrame(v._fade);if(!on){if(v._vol!=null){v.volume=v._vol;v._vol=null}v.style.opacity='';return}
+  if(v.paused||v._vol!=null)return;v._vol=v.volume;const t0=performance.now();
+  const step=now=>{const k=Math.max(0,Math.min(1,(now-t0)/700));v.volume=v._vol*(1-k);v.style.opacity=1-.75*k;if(k<1)v._fade=requestAnimationFrame(step);else{v.pause();fade(v,false)}};v._fade=requestAnimationFrame(step)};
+ const leave=new IntersectionObserver(es=>es.forEach(e=>fade(e.target,e.intersectionRatio<.35)),{threshold:[0,.35]});
+ $$('video:not(.work-loop)').forEach(v=>leave.observe(v));
  $$('.work-quote').forEach(q=>{if(q.querySelector('mark'))return;const m=el('mark');m.append(...q.childNodes);q.append(m)});
  trail(panels);
  /* show the page only when the words, fonts and the first picture are ready, so nothing flickers or jumps */

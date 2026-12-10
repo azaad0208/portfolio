@@ -1839,7 +1839,7 @@ body[data-case=hive] .work-card.work-mini:has(>.hv-ico)>h3{align-self:center;min
 }
 
 /* the two Docs tools sit one step in */
-html body #trail #stops ul a[data-deep]{padding-left:20px;font-size:.92em}
+html body #trail #stops ul a[data-deep]{padding-left:20px}
 html body #subbar a[data-deep]{padding-left:10px}
 /* back links: an arrow in a ring beside the words. On hover the ring fills like ink, the arrow leans back and a yellow marker stroke is drawn under the words, as under the page headline */
 html body a.home-top,html body a.home-nav,html body a.home-end{display:inline-flex;align-items:center;justify-content:flex-start;gap:11px;width:max-content;min-height:44px;padding:0 8px 0 2px!important;border:0!important;border-radius:99px;background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none}
