@@ -1841,9 +1841,18 @@ body[data-case=hive] .work-card.work-mini:has(>.hv-ico)>h3{align-self:center;min
 /* the two Docs tools sit one step in */
 html body #trail #stops ul a[data-deep]{padding-left:20px;font-size:.92em}
 html body #subbar a[data-deep]{padding-left:10px}
-/* back links are plain tertiary buttons: icon and words, and the whole of that area is clickable */
-html body a.home-top,html body a.home-nav,html body a.home-end{display:inline-flex;align-items:center;justify-content:flex-start;gap:8px;width:max-content;min-height:44px;padding:0 8px!important;border:0!important;border-radius:8px;background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none}
-html body a.home-top:hover,html body a.home-nav:hover,html body a.home-end:hover{background:none!important;box-shadow:none!important;text-decoration:underline;text-underline-offset:4px;color:var(--accent)}
+/* back links: an arrow in a ring beside the words. On hover the ring fills like ink, the arrow leans back and a yellow marker stroke is drawn under the words, as under the page headline */
+html body a.home-top,html body a.home-nav,html body a.home-end{display:inline-flex;align-items:center;justify-content:flex-start;gap:11px;width:max-content;min-height:44px;padding:0 8px 0 2px!important;border:0!important;border-radius:99px;background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+html body a.home-top:hover,html body a.home-nav:hover,html body a.home-end:hover,html body a.home-top:focus-visible,html body a.home-nav:focus-visible,html body a.home-end:focus-visible{color:var(--accent)!important;text-decoration:none}
+html body :is(a.home-top,a.home-nav,a.home-end) svg{box-sizing:border-box;width:34px;height:34px;padding:8px;border-radius:50%;background:transparent;box-shadow:inset 0 0 0 1.5px #2b3bd640;translate:0;transition:background-color .45s ease,color .45s ease,box-shadow .45s ease,translate .55s cubic-bezier(.22,.8,.24,1)}
+html body :is(a.home-top,a.home-nav,a.home-end) span{padding:2px 3px;text-decoration:none;background:linear-gradient(transparent 52%,#ffe97a 52% 94%,transparent 94%) left center no-repeat;background-size:0% 100%;transition:background-size .55s cubic-bezier(.22,.8,.24,1)}
+html body :is(a.home-top,a.home-nav,a.home-end):is(:hover,:focus-visible,:active) svg{background:var(--accent);color:#fff!important;box-shadow:inset 0 0 0 1.5px var(--accent);translate:-2px 0;animation:backSquash .5s cubic-bezier(.3,.6,.3,1)}
+@keyframes backSquash{0%{scale:1}35%{scale:1.07 .93}65%{scale:.98 1.02}100%{scale:1}}
+html body :is(a.home-top,a.home-nav,a.home-end):active svg{scale:.95;animation:none}
+/* nothing may be clipped: an older rule hid whatever left the link's box */
+html body a.home-top,html body a.home-nav,html body a.home-end{overflow:visible!important;padding-left:4px!important;-webkit-tap-highlight-color:transparent}
+html body :is(a.home-top,a.home-nav,a.home-end):is(:hover,:focus-visible,:active) span{background-size:100% 100%}
+@media(prefers-reduced-motion:reduce){html body :is(a.home-top,a.home-nav,a.home-end) :is(svg,span){transition:none;animation:none!important}}
 html body a.home-top:before,html body a.home-top:after,html body a.home-nav:before,html body a.home-nav:after,html body a.home-end:before,html body a.home-end:after{content:none}
 
 /* phone: until the bar has reached the top it is only a title, with no arrow to open it */
