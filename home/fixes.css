@@ -42,3 +42,7 @@ html body #cities span.blrhere:before{content:"";display:inline-block;width:8px;
 @media (max-width:760px){html[data-world="trail"] body .mapside .mapbox{height:280px}
  html body #cities span.blrhere{font-size:11px;line-height:1.4;padding:1px 8px;scale:1;box-shadow:0 0 0 1.5px #fff,0 3px 8px #0003}
  html body #cities span.blrhere:before{width:6px;height:6px;margin-right:4px}}
+/* a soft block holds the place of each work picture until it arrives */
+html body .shot img,html body .clip img{background:#14185a0d}
+/* the dark theme is locked: only its locked screen may be seen. Remove this line when it is unlocked */
+html body header .game-only,html body main .game-only,html body footer .game-only{display:none!important}

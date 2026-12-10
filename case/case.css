@@ -1876,3 +1876,10 @@ html body a.home-top:before,html body a.home-top:after,html body a.home-nav:befo
 @media(min-width:901px){
  html body .trail a.home-nav{position:sticky;top:0;z-index:5;width:100%;margin:0 0 6px;padding-bottom:8px!important;padding-top:4px!important;border-radius:0;background:var(--bg)!important;box-shadow:0 -8px 0 var(--bg)!important}
 }
+/* skeletons: the shape of the page, and a soft block behind each picture or video until it arrives */
+body:not(.ready) .loader{align-content:center;justify-items:center;gap:22px}
+.loader .sk{display:grid;gap:14px;width:min(720px,86vw)}
+.loader .sk i,.work-figure img,.work-figure video{background:linear-gradient(100deg,#8883 40%,#8881 50%,#8883 60%) 0 0/250% 100%;animation:shimmer 1.4s linear infinite;border-radius:10px}
+.loader .sk i{height:18px}.loader .sk .a{height:42px;width:70%}.loader .sk .b{width:92%}.loader .sk .c{width:60%}.loader .sk .d{height:min(320px,38vh)}
+@keyframes shimmer{to{background-position:-250% 0}}
+@media(prefers-reduced-motion:reduce){.loader .sk i,.work-figure img,.work-figure video{animation:none}}

@@ -1,0 +1,5 @@
+# pictures, sounds and models: keep for a day, then check quietly in the background
+/assets/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/img/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800

@@ -122,19 +122,27 @@ function props(scene,r){
 
 /* a canvas that only draws while it is on screen */
 const LITE=matchMedia('(max-width:760px),(pointer:coarse)').matches;
+/* what each level is asked to draw */
+const LEVEL=window.TIER||'full',Q={full:{fps:60,dpr:1.6,shelf:2.5,sun:2048,refl:[1024,512,2],grass:1700},lite:{fps:30,dpr:1.35,shelf:1.75,sun:1024,refl:[512,256,0],grass:800},min:{fps:15,dpr:1,shelf:1.25,sun:0,refl:[256,128,0],grass:300}}[LEVEL];
+/* the bike model is sent packed (about a third of the size) and opened here; the plain file is the fallback */
+const bikeFile=async()=>{try{if(!window.DecompressionStream)throw 0;const r=await fetch('assets/bike4.glb.gz?v=5');if(!r.ok)throw 0;let b=await r.arrayBuffer();const h=new Uint8Array(b,0,2);if(h[0]==31&&h[1]==139)b=await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();return b}catch(e){return (await fetch('assets/bike4.glb?v=5')).arrayBuffer()}};
+const loadBike=(done,_,fail)=>bikeFile().then(b=>new GLTFLoader().parse(b,'',done,fail)).catch(fail||console.error);
 function stage(canvas,camera,setup){
  let built=false;const go=()=>{if(built)return;built=true;near.disconnect();build(canvas,camera,setup)};
- const near=new IntersectionObserver(es=>{if(es[es.length-1].isIntersecting)go()},{rootMargin:'900px'});near.observe(canvas);
- /* the camp is the last thing on the page: get it ready quietly once the page has loaded, so nobody waits for it */
- if(canvas.id=='campcanvas'){const soon=()=>setTimeout(()=>window.requestIdleCallback?requestIdleCallback(go,{timeout:3000}):go(),1500);document.readyState=='complete'?soon():addEventListener('load',soon,{once:true})}
+ const near=new IntersectionObserver(es=>{if(es[es.length-1].isIntersecting)go()},{rootMargin:LEVEL=='min'?'300px':canvas.id=='campcanvas'?'1600px':'900px'});near.observe(canvas);
 }
 function build(canvas,camera,setup){
- const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
- renderer.setPixelRatio(canvas.id=='shelfcanvas'?Math.min(Math.max(devicePixelRatio*1.4,2),2.5):Math.min(devicePixelRatio,LITE?1.35:1.6));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ let renderer;try{renderer=new THREE.WebGLRenderer({canvas,antialias:LEVEL!='min',alpha:true})}catch(e){/* no 3D on this device: the page carries on without it */document.documentElement.classList.add('nogl');if(canvas.id=='campcanvas'){window.campReady=true;document.dispatchEvent(new CustomEvent('camp-ready'))}return}
+ renderer.setPixelRatio(canvas.id=='shelfcanvas'?Math.min(Math.max(devicePixelRatio*1.4,LEVEL=='full'?2:1),Q.shelf):Math.min(devicePixelRatio,Q.dpr));renderer.shadowMap.enabled=Q.sun>0;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
  const scene=new THREE.Scene();
- const update=setup(scene,camera,renderer);let seen=false,last=0,w=0,h=0,time=0;
+ const update=setup(scene,camera,renderer);let seen=false,last=0,w=0,h=0,time=0,slow=0,count=0,skip=40;
+ /* the road map keeps its smoothness on phones: it is a light scene and the bike is meant to glide */
+ const cap=canvas.id=='ridemap'&&LEVEL=='lite'?60:Q.fps;
  new IntersectionObserver(es=>seen=es[0].isIntersecting).observe(canvas);
- renderer.setAnimationLoop(now=>{const dt=Math.min(.05,(now-last)/1000);last=now;const warm=canvas.id=='campcanvas'&&!window.campReady;if(!(seen||warm)||!canvas.clientWidth)return;
+ renderer.setAnimationLoop(now=>{const warm=canvas.id=='campcanvas'&&!window.campReady;if(!(seen||warm)||!canvas.clientWidth)return;
+  const gap=now-last;if(gap<1000/cap-5)return;const dt=Math.min(.1,gap/1000);last=now;
+  /* if the device cannot keep up, draw fewer pixels, a step at a time */
+  if(seen&&gap<400){if(skip)skip--;else{slow+=gap;if(++count==60){const avg=slow/count;(window.FPSNOW||(window.FPSNOW={}))[canvas.id]=Math.round(1000/avg)+' fps';if(avg>1000/cap*1.6&&renderer.getPixelRatio()>1){renderer.setPixelRatio(Math.max(1,renderer.getPixelRatio()-.25));w=0}slow=count=0}}}
   if(canvas.clientWidth!=w||canvas.clientHeight!=h){w=canvas.clientWidth;h=canvas.clientHeight;renderer.setSize(w,h,false);if(camera.isPerspectiveCamera){camera.aspect=w/h;camera.updateProjectionMatrix()}}
   time+=dt;update(time,dt,w/h);renderer.render(scene,camera)});
 }
@@ -256,7 +264,7 @@ if(level)stage(level,new THREE.PerspectiveCamera(30,1,.1,100),(scene,camera)=>{
 /* ---------- the map beside the road: the rider sits where the line on the left has reached ---------- */
 const mapC=document.querySelector('#ridemap');
 if(mapC)stage(mapC,new THREE.PerspectiveCamera(34,1,.1,90),(scene,camera)=>{
- scene.add(new THREE.HemisphereLight('#ffffff','#8fa97f',1.7));const sun=new THREE.DirectionalLight('#fff1d6',2);sun.position.set(5,9,4);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.normalBias=.02;Object.assign(sun.shadow.camera,{left:-8,right:8,top:9,bottom:-9});scene.add(sun);
+ scene.add(new THREE.HemisphereLight('#ffffff','#8fa97f',1.7));const sun=new THREE.DirectionalLight('#fff1d6',2);sun.position.set(5,9,4);sun.castShadow=true;sun.shadow.mapSize.setScalar(Math.max(512,Q.sun));sun.shadow.normalBias=.02;Object.assign(sun.shadow.camera,{left:-8,right:8,top:9,bottom:-9});scene.add(sun);
  const seed=n=>{const v=Math.sin(n*91.7)*43758.5;return v-Math.floor(v)};
  const mat=(c,o={})=>std(c,{roughness:.9,...o});
  const put=(p,geo,c,x,y,z)=>{const o=part(p,geo,typeof c=='string'?mat(c):c,x,y,z);o.receiveShadow=true;return o};
@@ -396,7 +404,7 @@ const campC=document.querySelector('#campcanvas');
 if(campC)stage(campC,new THREE.PerspectiveCamera(36,1,.1,200),(scene,camera,renderer)=>{
  const wrap=document.querySelector('#campsite'),hour=document.querySelector('#hour'),seasonBtn=document.querySelector('#season');
  const hemi=new THREE.HemisphereLight('#ffffff','#5d6b4a',1.3);scene.add(hemi);
- const sunL=new THREE.DirectionalLight('#ffe2b8',1.8);sunL.position.set(5,7,4);sunL.castShadow=true;sunL.shadow.mapSize.setScalar(LITE?1024:2048);sunL.shadow.radius=3;sunL.shadow.normalBias=.02;Object.assign(sunL.shadow.camera,{left:-9,right:9,top:8,bottom:-6});scene.add(sunL);
+ const sunL=new THREE.DirectionalLight('#ffe2b8',1.8);sunL.position.set(5,7,4);sunL.castShadow=true;sunL.shadow.mapSize.setScalar(Math.max(512,Q.sun));sunL.shadow.radius=3;sunL.shadow.normalBias=.02;Object.assign(sunL.shadow.camera,{left:-9,right:9,top:8,bottom:-6});scene.add(sunL);
  const flat=(c,o={})=>std(c,{roughness:.92,flatShading:true,...o});
  const glow=(c,o={})=>new THREE.MeshBasicMaterial({color:c,fog:false,...o});
  const add=(p,geo,mat,x=0,y=0,z=0,k)=>{const m=part(p,geo,mat,x,y,z);if(k)m.userData.k=k;return m};
@@ -406,7 +414,7 @@ if(campC)stage(campC,new THREE.PerspectiveCamera(36,1,.1,200),(scene,camera,rend
  const ground=add(scene,new THREE.CircleGeometry(30,64),flat('#6f9350'),0,0,3);ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;ground.castShadow=false;
  /* water: reflects the scene and the sky, with moving ripples, a boat wake, rain rings and a glitter path */
  const rip=Array.from({length:14},()=>new THREE.Vector3(0,0,9)),ripAt=rip.map(()=>-9);
- const lake=new Reflector(new THREE.CircleGeometry(1,96),{textureWidth:LITE?512:1024,textureHeight:LITE?256:512,clipBias:.003,multisample:LITE?0:2,shader:{name:'lake',
+ const lake=new Reflector(new THREE.CircleGeometry(1,96),{textureWidth:Q.refl[0],textureHeight:Q.refl[1],clipBias:.003,multisample:Q.refl[2],shader:{name:'lake',
   uniforms:{color:{value:null},tDiffuse:{value:null},textureMatrix:{value:null},uTime:{value:0},uTop:{value:new THREE.Color()},uBot:{value:new THREE.Color()},uNight:{value:0},uSunX:{value:0},uSunK:{value:1},uSunCol:{value:new THREE.Color()},uRain:{value:0},uIce:{value:0},uBoat:{value:new THREE.Vector3()},uWake:{value:1},uRip:{value:rip}},
   vertexShader:`uniform mat4 textureMatrix;varying vec4 vUv;varying vec3 vW;varying vec4 vClip;varying vec2 vL;
    void main(){vL=position.xy;vUv=textureMatrix*vec4(position,1.);vW=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);vClip=gl_Position;}`,
@@ -475,7 +483,7 @@ if(campC)stage(campC,new THREE.PerspectiveCamera(36,1,.1,200),(scene,camera,rend
  /* grass patches: tapered blades in clumps, some tall, some short */
  /* drawn grass: flat tapered blades with a darker foot, lit like the ground */
  const blade=(()=>{const g=new THREE.PlaneGeometry(.07,1,1,3);g.translate(0,.5,0);const p=g.attributes.position,n=g.attributes.normal,c=new Float32Array(p.count*3);for(let i=0;i<p.count;i++){const y=p.getY(i);p.setX(i,p.getX(i)*(1-y*.96)+y*y*.05);n.setXYZ(i,0,1,0);const k=.62+y*.5;c.set([k,k,k],i*3)}g.setAttribute('color',new THREE.BufferAttribute(c,3));return g})();
- const NB=LITE?800:1700,grass=new THREE.InstancedMesh(blade,new THREE.MeshLambertMaterial({side:THREE.DoubleSide,vertexColors:true}),NB);grass.frustumCulled=false;scene.add(grass);
+ const NB=Q.grass,grass=new THREE.InstancedMesh(blade,new THREE.MeshLambertMaterial({side:THREE.DoubleSide,vertexColors:true}),NB);grass.frustumCulled=false;scene.add(grass);
  const blades=[],dummy=new THREE.Object3D();
  for(let c=0;blades.length<NB&&c<700;c++){const cx=rnd(c+300)*18-9,cz=rnd(c+600)*7.4-1.9;if(Math.hypot(cx+.55,cz-.9)<.95||Math.hypot((cx+3.5)*.8,cz+.9)<1.3||(Math.abs(cx-2.65)<1.5&&Math.abs(cz-.55)<.45))continue;
   const high=rnd(c+41)>.82?.34:rnd(c+43)>.5?.2:.12;for(let b=0;b<9&&blades.length<NB;b++){const k=blades.length;blades.push({x:cx+(rnd(k+7)-.5)*.2,z:cz+(rnd(k+8)-.5)*.2,h:high*(.6+rnd(k+9)*.7),r:rnd(k+10)*6.28,lean:(rnd(k+11)-.5)*.7})}}
@@ -532,14 +540,14 @@ if(campC)stage(campC,new THREE.PerspectiveCamera(36,1,.1,200),(scene,camera,rend
  sparkGeo.userData.mat=new THREE.PointsMaterial({color:'#ffcf5a',size:.05,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false});fire.add(new THREE.Points(sparkGeo,sparkGeo.userData.mat));
  const coalTex=(()=>{const cv=document.createElement('canvas');cv.width=cv.height=64;const g=cv.getContext('2d'),gr=g.createRadialGradient(32,32,2,32,32,31);gr.addColorStop(0,'#ff7a1a');gr.addColorStop(.35,'#e81c00d0');gr.addColorStop(1,'#c0100000');g.fillStyle=gr;g.fillRect(0,0,64,64);return new THREE.CanvasTexture(cv)})();
 const coals=[[.95,.42,.13,.36],[1.5,.8,.22,.1]].map(([w,h,y,z])=>{const s=new THREE.Sprite(new THREE.SpriteMaterial({map:coalTex,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending,fog:false}));s.scale.set(w,h,1);s.position.set(0,y,z);s.userData.k='fire';fire.add(s);return s});
-const fireLight=new THREE.PointLight('#ff8a2a',6,9,1.6);fireLight.position.y=.8;fireLight.castShadow=!LITE;fireLight.shadow.mapSize.set(512,512);fireLight.shadow.bias=-.006;fireLight.shadow.camera.near=.2;fire.add(fireLight);
+const fireLight=new THREE.PointLight('#ff8a2a',6,9,1.6);fireLight.position.y=.8;fireLight.castShadow=!LITE&&LEVEL=='full';fireLight.shadow.mapSize.set(512,512);fireLight.shadow.bias=-.006;fireLight.shadow.camera.near=.2;fire.add(fireLight);
  const hit=add(fire,new THREE.CylinderGeometry(.62,.62,1.2,12),new THREE.MeshBasicMaterial({visible:false}),0,.6,0,'fire');hit.castShadow=false;
  /* a log to sit on, and a kettle */
  /* the motorcycle, modelled in Blender */
  const bike=group(scene,2.65,0,.55);bike.rotation.order='YXZ';bike.rotation.y=-.58;bike.rotation.x=-.1;bike.scale.setScalar(1.12);
  const lampMats=[],bikeEnv=new Set();let bikeModel=null;
  const fill=new THREE.PointLight('#cfe0ff',5,5,1.6);fill.position.set(1.5,1.6,1.9);scene.add(fill);
- new GLTFLoader().load('assets/bike4.glb?v=5',g=>{const pm=new THREE.PMREMGenerator(renderer),env=pm.fromScene(new RoomEnvironment(),.04).texture;bikeModel=g.scene;g.scene.traverse(o=>{if(!o.isMesh)return;o.castShadow=o.receiveShadow=true;o.userData.k='bike';o.material.envMap=env;o.material.envMapIntensity=.9;bikeEnv.add(o.material);if(/^(black|leather|rubber)$/.test(o.material.name)&&!o.material.userData.lifted&&(o.material.userData.lifted=true))o.material.color.lerp(new THREE.Color('#5a6172'),.22);if(o.material.name=='lamp')lampMats.push(o.material);if(o.material.metalness>.9)o.material.roughness=.22;o.userData.rough=o.material.roughness});bike.add(g.scene)});
+ loadBike(g=>{const pm=new THREE.PMREMGenerator(renderer),env=pm.fromScene(new RoomEnvironment(),.04).texture;bikeModel=g.scene;g.scene.traverse(o=>{if(!o.isMesh)return;o.castShadow=o.receiveShadow=true;o.userData.k='bike';o.material.envMap=env;o.material.envMapIntensity=.9;bikeEnv.add(o.material);if(/^(black|leather|rubber)$/.test(o.material.name)&&!o.material.userData.lifted&&(o.material.userData.lifted=true))o.material.color.lerp(new THREE.Color('#5a6172'),.22);if(o.material.name=='lamp')lampMats.push(o.material);if(o.material.metalness>.9)o.material.roughness=.22;o.userData.rough=o.material.roughness});bike.add(g.scene)});
  const beam=new THREE.SpotLight('#fff1c4',0,10,.46,.95,1.1);beam.position.set(.92,1.16,0);beam.target.position.set(4,.2,0);bike.add(beam,beam.target);
  const cone=new THREE.ConeGeometry(.5,2.4,28,1,true);cone.translate(0,-1.2,0);const ray=new THREE.Mesh(cone,glow('#fff1c4',{transparent:true,opacity:0,depthWrite:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending}));ray.position.set(.9,1.16,0);ray.rotation.z=Math.PI/2-.08;bike.add(ray);
  const bikeShadow=add(scene,new THREE.CircleGeometry(1,32),new THREE.MeshBasicMaterial({color:'#000',transparent:true,opacity:.22,depthWrite:false}),2.68,.014,.56);bikeShadow.rotation.x=-Math.PI/2;bikeShadow.scale.set(1.5,.45,1);bikeShadow.castShadow=false;bikeShadow.visible=false;

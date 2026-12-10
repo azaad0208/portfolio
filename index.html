@@ -28,27 +28,41 @@
   <link href="/img/favicon.svg" rel="icon" type="image/svg+xml" />
 
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Caveat:wght@600&family=Pixelify+Sans:wght@500;700&family=Space+Grotesk:wght@400;500;700&family=Unbounded:wght@500;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="home/home.min.css?v=1.1.27">
 <link rel="stylesheet" href="home/book-phone.css?v=1.1.29">
-<link rel="stylesheet" href="home/fixes.css?v=1.1.49">
+<link rel="stylesheet" href="home/fixes.css?v=1.1.52">
 <link rel="stylesheet" href="home/xmas.css?v=1.1.42">
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=tanker@400&display=swap">
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600,700&display=swap">
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=gambarino@400&display=swap">
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=supreme@400,500,700&display=swap">
-<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=panchang@600,700&display=swap">
-<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=zodiak@700&display=swap">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=panchang@600,700&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=zodiak@700&display=swap" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@500&family=Jersey+10&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap">
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-<script>document.documentElement.classList.add('booting')</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap" media="print" onload="this.media='all'">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script>try{if(!localStorage.getItem('portfolio-seen'))document.documentElement.classList.add('booting')}catch(e){document.documentElement.classList.add('booting')}</script>
+<script>/* decides how much this device and connection should be asked to do: full, lite or min.  Test with ?level=min and &stats=1 */
+(function(){var q=new URLSearchParams(location.search),n=navigator,c=n.connection||{},t='full',m=n.deviceMemory,k=n.hardwareConcurrency,e=c.effectiveType||'';
+ if(matchMedia('(max-width:760px),(pointer:coarse)').matches||m<=4||k<=4||e=='3g'||(c.downlink&&c.downlink<1.5))t='lite';
+ if(c.saveData||/2g/.test(e)||m<=2||(k<=2&&!/iPhone|iPad/.test(n.userAgent)))t='min';
+ if(/^(full|lite|min)$/.test(q.get('level')))t=q.get('level');
+ window.TIER=t;window.SLOWNET=!!(c.saveData||/(2g|3g)/.test(e)||t=='min');document.documentElement.setAttribute('data-tier',t);
+ if(q.get('stats'))addEventListener('load',function(){var b=document.createElement('div');b.id='stats';b.style.cssText='position:fixed;left:8px;top:8px;z-index:100000;background:#14185a;color:#fff;font:600 13px/1.5 monospace;padding:6px 10px;border-radius:8px;pointer-events:none;white-space:pre';document.body.appendChild(b);
+  setInterval(function(){var kb=performance.getEntriesByType('resource').reduce(function(a,r){return a+(r.encodedBodySize||0)},0)/1024;var f=window.FPSNOW||{};
+   b.textContent='level: '+window.TIER+'\ndownloaded: '+(kb/1024).toFixed(2)+' MB\n'+Object.keys(f).map(function(i){return i+': '+f[i]}).join('\n')},700)})})();</script>
 <script src="home/xmas.js?v=1.1.42"></script>
 <style>
 /* loading screen: shown at once, before any other style arrives */
 #loadscreen{display:none}
 html.booting{overflow:hidden;background:#fbfbf7}
-html.booting #loadscreen{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;padding:24px;box-sizing:border-box;background:#fbfbf7 radial-gradient(#d9dbef 1px,transparent 1.4px) 0 0/22px 22px;color:#14185a;text-align:center;transition:opacity .6s ease,visibility 0s .6s}
+html.booting #loadscreen{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;padding:24px;box-sizing:border-box;background:#fbfbf7 radial-gradient(#d9dbef 1px,transparent 1.4px) 0 0/22px 22px;color:#14185a;text-align:center;transition:opacity .35s ease,visibility 0s .35s}
 html.booting #loadscreen.done{opacity:0;visibility:hidden;pointer-events:none}
 #loadscreen .in{display:grid;gap:18px;justify-items:center;max-width:520px}
 #loadscreen .nm{font:400 clamp(30px,5vw,46px)/1.1 "Gambarino",Georgia,serif;letter-spacing:.2px}
@@ -66,18 +80,19 @@ html.booting #loadscreen.done{opacity:0;visibility:hidden;pointer-events:none}
 <div id="loadscreen" role="status"><div class="in"><div class="nm">Abhishek Bhowmick</div><div class="say" aria-hidden="true"><span id="bootsay">Setting up the canvas…</span></div><div class="dots" aria-hidden="true"><i></i><i></i><i></i></div><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Loading the portfolio</span></div></div>
 <script>
 (function(){
+ if(!document.documentElement.classList.contains('booting')){document.getElementById('loadscreen').remove();return}
  var d=document.documentElement,boot=document.getElementById('loadscreen'),say=document.getElementById('bootsay'),t0=Date.now(),i=0,gone=false;
  var lines=['Setting up the canvas…','Sticking the notes…','Checking if everything is working…','Dusting my shelf…','Cleaning the boxes…','I like how excited you are!','Setting up my camp…'];
  var tick=setInterval(function(){i=(i+1)%lines.length;swap(lines[i])},1000);
  function swap(txt){var s=say.cloneNode(false);s.id='bootsay';s.textContent=txt;say.replaceWith(s);say=s}
- function leave(){if(gone)return;gone=true;clearInterval(tick);swap('Okay, it looks good now.');
-  setTimeout(function(){boot.classList.add('done');d.classList.remove('booting');setTimeout(function(){boot.remove()},800)},700)}
- var ready=[new Promise(function(r){if(document.readyState!='loading')r();else document.addEventListener('DOMContentLoaded',r)}),
-  document.fonts&&document.fonts.ready,
-  new Promise(function(r){var m=new Image();m.onload=m.onerror=r;m.src='img/abhishek-bhowmick.webp';if(m.decode)m.decode().then(r,r)}),
-  new Promise(function(r){if(document.readyState=='complete')r();else addEventListener('load',r)})];
- Promise.all(ready).then(function(){setTimeout(leave,Math.max(0,1700-(Date.now()-t0)))});
- setTimeout(leave,7000);
+ function leave(){if(gone)return;gone=true;clearInterval(tick);try{localStorage.setItem('portfolio-seen','1')}catch(e){}
+  boot.classList.add('done');d.classList.remove('booting');setTimeout(function(){boot.remove()},500)}
+ /* only the first screen is waited for: the page being built, its fonts and the photo */
+ var ready=new Promise(function(r){addEventListener('site-built',r,{once:true})}).then(function(){
+  var m=new Image();m.src='img/abhishek-bhowmick.webp';
+  return Promise.all([document.fonts&&document.fonts.ready,m.decode?m.decode().catch(function(){}):0])});
+ ready.then(function(){setTimeout(leave,Math.max(0,600-(Date.now()-t0)))});
+ setTimeout(leave,2500);
 })();
 </script>
 <div class="bar">
@@ -117,7 +132,7 @@ html.booting #loadscreen.done{opacity:0;visibility:hidden;pointer-events:none}
       </div>
     </div>
     <div class="crt" id="crt">
-      <img src="assets/desk2.webp" alt="An old desktop computer on a wooden desk with a joystick, floppy disks, a plant and a steaming mug">
+      <img loading="lazy" src="assets/desk2.webp" alt="An old desktop computer on a wooden desk with a joystick, floppy disks, a plant and a steaming mug">
       <div class="crtscreen" id="screen" data-state="off">
         <div class="boot" id="boot" aria-hidden="true"></div>
         <div class="menu"><p>Take a break, play some games I made</p>
@@ -294,10 +309,11 @@ html.booting #loadscreen.done{opacity:0;visibility:hidden;pointer-events:none}
   </div>
 </dialog>
 <nav class="dock2" aria-label="Sections"><a href="#top">Top</a><a href="#career" class="game-only">Experience</a><a href="#journey" class="trail-only">Experience</a><a href="#work">Work</a><a href="#stack">Tools</a><a href="#me">About</a><a href="#offclock" class="game-only">Life</a><a href="#contact">Contact</a></nav>
-<script src="home/board-10.js?v=1.1.42"></script>
-<script src="home/board-17.js?v=1.1.48"></script>
+<script src="home/board-10.js?v=1.1.52"></script>
+<script src="home/board-17.js?v=1.1.52"></script>
 <script src="home/book-phone.js?v=1.1.36"></script>
 <script src="home/book-desktop.js?v=1.1.36"></script>
-<script type="module" src="home/board-14-3d.js?v=1.1.49"></script>
+<script>dispatchEvent(new Event('site-built'))</script>
+<script type="module" src="home/board-14-3d.js?v=1.1.52"></script>
 </body>
 </html>

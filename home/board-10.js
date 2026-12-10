@@ -154,7 +154,7 @@ openFile(0);
 
 /* ---------- specialities ---------- */
 const seen=['Seen in FitOS.','Seen in Hive.','Seen in Hive.','Part of how I check every flow.'];
-$('#post').innerHTML='<img class="pole" src="assets/pole.webp" alt=""><img class="base" src="assets/base.webp" alt="">'+skills.map((s,i)=>`<button aria-pressed="false"><img src="assets/plank${i+1}.webp" alt=""><span>${s[0]}</span></button>`).join('');
+$('#post').innerHTML='<img loading="lazy" class="pole" src="assets/pole.webp" alt=""><img loading="lazy" class="base" src="assets/base.webp" alt="">'+skills.map((s,i)=>`<button aria-pressed="false"><img loading="lazy" src="assets/plank${i+1}.webp" alt=""><span>${s[0]}</span></button>`).join('');
 let signAt=-1;
 const walls=[[P+'Fitos-gym_ecosystem.webp','FitOS','work/fitos.html'],[P+'hive.webp','Hive','work/hive.html'],[P+'vivid.webp','Vivid',builds[4].url],[P+'vernac.webp','Vernac',builds[3].url]];
 function sign(i){if(i==signAt)return;signAt=i;$$('#post button').forEach((b,k)=>b.setAttribute('aria-pressed',k==i));const x=walls[i];
@@ -397,4 +397,4 @@ function pals(){const w=root.dataset.world;$('#pals').innerHTML=sets[w].map((s,i
 /* ---------- world switch ---------- */
 function world(w){root.dataset.world=w;$$('[data-w]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w==w));if(w!='game')stop();pals();road();deckScroll();loadScroll();signs();fontLabel()}
 $$('[data-w]').forEach(b=>b.onclick=()=>world(b.dataset.w));
-world(new URLSearchParams(location.search).get('world')||'game');
+world(new URLSearchParams(location.search).get('world')||'trail'); /* the dark theme is locked: never start in it, not even for a moment */

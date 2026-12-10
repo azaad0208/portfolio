@@ -1,3 +1,5 @@
+/* tells a moving thing whether it is near the screen, so it can rest when it is not */
+function seenBox(el){const o={v:true};if(el)new IntersectionObserver(es=>o.v=es[es.length-1].isIntersecting,{rootMargin:'150px'}).observe(el);return o}
 /* Board 13, light theme only. Runs after board-10.js and rewrites the light sections. */
 const trail=()=>root.dataset.world=='trail';
 const el=(html)=>{const t=document.createElement('template');t.innerHTML=html.trim();return t.content.firstChild};
@@ -23,12 +25,12 @@ const knock=(i=0)=>{hiss(.05,.4,700,420,'bandpass',0,5);tone(210-i*14,.09,.2,120
 
 /* ---------- things stuck on a wall with tape: they breathe, and swing when touched ---------- */
 const hung=[];
-function hang(node,rest,amount=1){const h={node,rest,a:0,v:0,ph:hung.length*1.7,amount};hung.push(h);
+function hang(node,rest,amount=1){const h={node,rest,a:0,v:0,ph:hung.length*1.7,amount,vis:seenBox(node)};hung.push(h);
  node.addEventListener('pointerenter',e=>{const r=node.getBoundingClientRect();h.v+=(e.clientX<r.left+r.width/2?-1:1)*.55*amount;trail()&&sfx.paper()});
  node.addEventListener('pointermove',e=>{if(Math.abs(e.movementX)>5)h.v-=e.movementX*.006*amount});
  node.addEventListener('pointerdown',()=>h.v+=.7*amount);return h}
 if(!still)(function sway(ms){requestAnimationFrame(sway);if(!trail())return;const t=(ms||0)/1000;
- for(let i=hung.length-1;i>=0;i--){const h=hung[i];if(!h.node.isConnected){hung.splice(i,1);continue}
+ for(let i=hung.length-1;i>=0;i--){const h=hung[i];if(!h.node.isConnected){hung.splice(i,1);continue}if(!h.vis.v)continue;
   h.v+=-h.a*.03;h.v*=.9;h.a=Math.max(-1,Math.min(1,h.a+h.v));
   /* pinned paper barely moves; now and then a breeze catches the loose edge */
   const gust=Math.pow(Math.max(0,Math.sin(t*.5+h.ph)),8)*Math.sin(t*6+h.ph)*.14,idle=(Math.sin(t*.9+h.ph)*.09+gust)*h.amount;
@@ -170,17 +172,18 @@ removeEventListener('scroll',signs);signs=()=>{};
 const sp=$('#post');
 const signpostMarkup=()=>`<i class="pole2" aria-hidden="true"></i>${skills.map((s,i)=>`<button aria-pressed="false" style="--i:${i}"><img src="assets/plank${i+1}.webp" alt=""><span>${s[0]}</span></button>`).join('')}<svg class="mound2" viewBox="0 0 240 70" aria-hidden="true"><ellipse cx="120" cy="61" rx="112" ry="8" fill="#16223a22"/><path d="M16 61C32 32 72 20 120 20s88 12 104 41q-104 9-208 0Z" fill="#6f9f4e"/><path d="M46 60c12-20 40-30 74-30s62 10 74 30q-74 6-148 0Z" fill="#86b65c"/><g stroke="#4f7f38" stroke-width="3" fill="none" stroke-linecap="round"><path d="M52 44l-4-12M56 43l2-13M60 44l7-10M176 40l-5-12M180 40l1-14M184 41l7-10M92 28l-3-9M96 28l3-10"/></g><g fill="#fff"><circle cx="76" cy="46" r="3"/><circle cx="158" cy="50" r="3"/></g><circle cx="140" cy="38" r="3" fill="#ff8cc6"/><ellipse cx="190" cy="55" rx="14" ry="8" fill="#a9a59c"/></svg>`;
 if(USE_FOLDERS){sp.className='sp folders';
- sp.innerHTML=skills.map((s,i)=>`<button type="button" aria-pressed="false" aria-label="${s[0]}" style="--i:${i}"><img src="assets/folders/folder${i}-4.webp?v=8" width="389" height="430" alt="" draggable="false"></button>`).join('')}
+ sp.innerHTML=skills.map((s,i)=>`<button type="button" aria-pressed="false" aria-label="${s[0]}" style="--i:${i}"><img loading="lazy" src="assets/folders/folder${i}-4.webp?v=8" width="389" height="430" alt="" draggable="false"></button>`).join('')}
 else{sp.className='sp';sp.innerHTML=signpostMarkup()}
 const boards=$$('#post button');
 /* folders (desktop): the cover swings open a little and the papers rise, on hover and on the chosen one */
 if(USE_FOLDERS){const FR=12,ease=x=>1-(1-x)*(1-x),frames=[];
  boards.forEach((b,i)=>{const im=b.querySelector('img');b._c=0;b._hover=false;
   const draw=()=>{const f=Math.round(ease(b._c)*FR),src=f?`assets/folders/folder${i}-o${f}.webp?v=8`:`assets/folders/folder${i}-4.webp?v=8`;if(b._src!==src){b._src=src;im.src=src}};
-  b._run=()=>{if(b._raf)return;let was=performance.now();const step=now=>{const dt=Math.min(50,Math.max(0,(now||was)-was));was=now||was;const goal=(b._hover||b.getAttribute('aria-pressed')=='true')?1:0;b._c=still?goal:b._c+Math.sign(goal-b._c)*Math.min(Math.abs(goal-b._c),dt/260);draw();b._raf=b._c!==goal?requestAnimationFrame(step):0};b._raf=requestAnimationFrame(step)};
+  b._run=()=>{if(b._raf)return;/* the opening frames are fetched only for a folder that is actually opened */if(!still&&!b._ready&&(b._hover||b.getAttribute('aria-pressed')=='true')){b._load();return}let was=performance.now();const step=now=>{const dt=Math.min(50,Math.max(0,(now||was)-was));was=now||was;const goal=(b._hover||b.getAttribute('aria-pressed')=='true')?1:0;b._c=still?goal:b._c+Math.sign(goal-b._c)*Math.min(Math.abs(goal-b._c),dt/260);draw();b._raf=b._c!==goal?requestAnimationFrame(step):0};b._raf=requestAnimationFrame(step)};
   b.addEventListener('pointerenter',e=>{if(e.pointerType=='touch'||!b.classList.contains('up'))return;b._hover=true;b._run()});
   b.addEventListener('pointerleave',()=>{b._hover=false;b._run()})});
- new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting)return;o.disconnect();for(let k=1;k<=FR;k++)for(let i=0;i<4;i++){const f=new Image();f.src=`assets/folders/folder${i}-o${k}.webp?v=8`;f.decode().catch(()=>{});frames.push(f)}},{threshold:.1}).observe(sp)}
+ const seenSp=new Promise(r=>new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting)return;o.disconnect();r()},{threshold:.1}).observe(sp));
+ boards.forEach((b,i)=>{b._load=()=>b._p||(b._p=seenSp.then(()=>Promise.all(Array.from({length:FR},(_,k)=>{const f=new Image();f.src=`assets/folders/folder${i}-o${k+1}.webp?v=8`;frames.push(f);return f.decode().catch(()=>{})}))).then(()=>{b._ready=true;b._run()}))})}
 boards.forEach((b,i)=>{b.onclick=()=>sign(i);
  b.onpointerenter=()=>{if(!b.classList.contains('up'))return;sign(i);if(USE_FOLDERS||still)return;knock(i);b.animate([{rotate:'0deg'},{rotate:'-2.2deg'},{rotate:'1.5deg'},{rotate:'-.7deg'},{rotate:'0deg'}],{duration:640,easing:'ease-out'})}});
 new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting)return;o.disconnect();boards.forEach((b,i)=>setTimeout(()=>{b.classList.add('up');trail()&&knock(i);
@@ -245,7 +248,7 @@ cards.forEach((c,i)=>{const n=c.node;
  n.addEventListener('pointermove',e=>{const r=n.getBoundingClientRect();c.push=Math.max(-.5,Math.min(.5,(e.clientX-r.left)/r.width-.5))*-5;c.v+=Math.max(-14,Math.min(14,e.movementX||0))*-.55});
  n.addEventListener('pointerleave',()=>{c.lift=0;c.push=0});
  n.onclick=()=>{n.setAttribute('aria-pressed',n.getAttribute('aria-pressed')!='true');sfx.paper();nudge(i,10);c.vy+=40}});
-if(!still){let before=0;(function swing(ms){requestAnimationFrame(swing);const dt=Math.min(.033,(ms-before)/1000||.016);before=ms;if(!trail())return;const t=ms/1000;
+if(!still){let before=0;const vis=seenBox(cards[0]&&cards[0].node.parentElement);(function swing(ms){requestAnimationFrame(swing);const dt=Math.min(.033,(ms-before)/1000||.016);before=ms;if(!trail()||!vis.v)return;const t=ms/1000;
  cards.forEach((c,i)=>{const near=[cards[i-1],cards[i+1]].filter(Boolean);
   /* gravity pulls to the rest angle, air slows it, the shared wire tugs it toward its neighbours */
   let aa=-26*(c.a-c.push)-2.6*c.v,ay=-90*(c.y-c.lift)-11*c.vy;
@@ -388,13 +391,13 @@ function drape(){if(!phone.matches){cards.forEach(c=>c.node.style.marginTop='');
  cards.forEach(c=>{const u=(c.node.offsetLeft+c.node.offsetWidth/2)/W;c.node.style.marginTop=(4*d*u*(1-u))+'px';c.rest=clampTo((1-2*u)*7,5)})}
 addEventListener('resize',drape);new ResizeObserver(drape).observe(rope);drape();
 if(!still){let lastY=scrollY,lastX=0,rustled=0,before=0,live=false;
- cards.forEach(c=>{c.b=0;c.bv=0});
+ cards.forEach(c=>{c.b=0;c.bv=0});const vis=seenBox(rope);
  const stir=d=>{if(!phone.matches||!trail())return;const r=rope.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
   const k=clampTo(d,60);cards.forEach((c,i)=>{c.bv+=k*(1.5+(i%3)*.5);c.v+=k*(i%2?-.28:.28)});
   if(Math.abs(k)>6&&performance.now()-rustled>220){rustled=performance.now();hiss(.09,.035,3200,1400,'bandpass')}};
  addEventListener('scroll',()=>{stir(scrollY-lastY);lastY=scrollY},{passive:true});
  rope.addEventListener('scroll',()=>{stir(rope.scrollLeft-lastX);lastX=rope.scrollLeft},{passive:true});
- (function flutter(ms){requestAnimationFrame(flutter);const dt=Math.min(.033,(ms-before)/1000||.016);before=ms;
+ (function flutter(ms){requestAnimationFrame(flutter);const dt=Math.min(.033,(ms-before)/1000||.016);before=ms;if(!vis.v)return;
   if(!phone.matches){if(live){live=false;cards.forEach(c=>c.node.style.transform='')}return}live=true;
   cards.forEach(c=>{c.bv+=(-55*c.b-4.2*c.bv)*dt;c.b=clampTo(c.b+c.bv*dt,22);c.node.style.transform=`perspective(600px) rotateX(${c.b.toFixed(2)}deg)`})})(0)}
 
@@ -648,7 +651,8 @@ document.addEventListener('camp-ice',e=>{const {k,v=1}=e.detail;
 
 /* the bike starting: the first few seconds of a real 350cc recording; the made sound stays as the fallback */
 {let bytes=null,buf=null,src=null;
- fetch('assets/sfx/350cc-bike-firing.mp3').then(r=>r.ok?r.arrayBuffer():null).then(b=>bytes=b).catch(()=>{});
+ /* fetched only when the visitor is getting near the camp */
+ new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting)return;o.disconnect();fetch('assets/sfx/350cc-bike-firing.mp3').then(r=>r.ok?r.arrayBuffer():null).then(b=>bytes=b).catch(()=>{})},{rootMargin:'900px'}).observe($('#campsite'));
  const play=()=>{if(!on||!ac)return;if(src)src.stop();const t=ac.currentTime,g=ac.createGain();src=ac.createBufferSource();src.buffer=buf;
   g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.9,t+.05);g.gain.setValueAtTime(.9,t+6);g.gain.linearRampToValueAtTime(0,t+8.5); /* full for 6 s, then the engine winds down: quieter and lower */
   src.playbackRate.setValueAtTime(1,t+6);src.playbackRate.linearRampToValueAtTime(.62,t+8.5);
@@ -683,8 +687,8 @@ document.addEventListener('camp-ice',e=>{const {k,v=1}=e.detail;
 {const shuffle=()=>{if(still)return;$$('#postinfo .pinned').forEach((n,i)=>{const d=i%2?-1:1;n.style.transformOrigin='50% 12px';
   n.animate([0,2.6,-1.9,1.1,-.5,0].map(r=>({transform:`rotate(${r*d}deg)`})),{duration:900,delay:i*60,easing:'ease-in-out',composite:'add'})});if(trail())sfx.paper()};
  const before_=sign;sign=function(i){const same=i==signAt;before_(i);if(!same)shuffle()}}
-/* the wall pictures are fetched early, so a new one is simply there */
-walls11.forEach(w=>{const m=String(w.pic).match(/src="([^"]+)"/);if(m){const i=new Image();i.src=m[1];i.decode&&i.decode().catch(()=>{})}});
+/* the wall pictures are fetched a little before the wall is reached, so a new one is simply there */
+new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting)return;o.disconnect();walls11.forEach(w=>{const m=String(w.pic).match(/src="([^"]+)"/);if(m){const i=new Image();i.src=m[1];i.decode&&i.decode().catch(()=>{})}})},{rootMargin:'600px'}).observe($('#post'));
 
 {const last=$('#pocket').lastElementChild;last.querySelector('p').textContent='Learning something new, or exploring a fresh idea or thought, keeps me curious.'}
 
@@ -732,7 +736,7 @@ if(!new URLSearchParams(location.search).has('peek')){
  d.innerHTML=`<h2 id="cookh">The dark side is still cooking</h2>
  <p>I'm still designing the experience for this theme, and how it feels.</p>
  <p class="level">A game world, built level by level.</p>
- <div class="machine" aria-hidden="true"><img src="assets/cooking-computer.webp?v=2" width="956" height="852" alt=""><div class="work"><div class="log"></div><div class="ask"><span></span><b></b></div></div></div>
+ <div class="machine" aria-hidden="true"><img loading="lazy" src="assets/cooking-computer.webp?v=2" width="956" height="852" alt=""><div class="work"><div class="log"></div><div class="ask"><span></span><b></b></div></div></div>
  <p>Come back <mark>soon to check it out.</mark></p>
  <button type="button" autofocus>Go back to the light</button>`;
  /* me typing, the AI answering: runs only while the note is open */
