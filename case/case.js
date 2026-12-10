@@ -240,8 +240,10 @@ function enhance(doc){
 
  /* storyboards: role tiles, and the line about the person goes under the pictures */
  qa('.sb>label').forEach(l=>l.insertAdjacentHTML('afterbegin',ic(roleKey(l.textContent))));
- qa('.sb').forEach(sb=>{const labels=[...sb.querySelectorAll(':scope>label')],inputs=[...sb.querySelectorAll(':scope>input')],w=Object.assign(document.createElement('sb-tabs'),{className:'sb-tabs'});labels.forEach(l=>w.append(l));sb.prepend(w);
-  const sync=()=>labels.forEach((l,i)=>l.classList.toggle('sel',inputs[i].checked));inputs.forEach((inp,i)=>{inp.addEventListener('change',sync);inp.addEventListener('focus',()=>labels[i].classList.add('fv'));inp.addEventListener('blur',()=>labels[i].classList.remove('fv'))});sync()});
+ /* phone: a tapped role tab slides towards the middle, so its neighbours show on both sides */
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('.sb-tabs>label,.rtabs button');if(!t)return;const bar=t.parentElement;if(bar.scrollWidth>bar.clientWidth)bar.scrollTo({left:t.offsetLeft-(bar.clientWidth-t.offsetWidth)/2,behavior:'smooth'})});
+qa('.sb').forEach(sb=>{const labels=[...sb.querySelectorAll(':scope>label')],inputs=[...sb.querySelectorAll(':scope>input')],w=Object.assign(document.createElement('sb-tabs'),{className:'sb-tabs'});labels.forEach(l=>w.append(l));sb.prepend(w);
+  const sync=()=>labels.forEach((l,i)=>l.classList.toggle('sel',inputs[i].checked));inputs.forEach((inp,i)=>{inp.addEventListener('change',sync);inp.addEventListener('focus',()=>{if(inp.matches(':focus-visible'))labels[i].classList.add('fv')}); /* the ring is for keyboard users, never for a tap */inp.addEventListener('blur',()=>labels[i].classList.remove('fv'))});sync()});
  qa('.sb-pane').forEach(pn=>{const ld=pn.querySelector(':scope>.sb-lead'),ol=pn.querySelector(':scope>.sb-scenes');if(ld&&ol)ol.after(ld)});
 
  /* long paragraphs read better one sentence at a time */

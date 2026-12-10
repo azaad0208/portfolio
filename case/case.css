@@ -1852,3 +1852,14 @@ html body a.home-top:before,html body a.home-top:after,html body a.home-nav:befo
 /* pin pushed into the board: short, close shadow */
 .finale .tack{filter:drop-shadow(2px 3px 2px rgba(22,34,58,.25))}
 .finale .tack{top:-12px}
+/* ===== phone fixes: access bars, arrow clear of the tape, role tabs that show there is more ===== */
+@media(hover:none){html body .sb-tabs>label.fv{outline:0}}
+@media(max-width:900px){
+ html body .v-scope li b{width:var(--w,100%)!important;min-width:max-content}
+ html body .v-pair{gap:66px}
+ html body .v-pair>.v-col:first-child:after{bottom:-40px}
+}
+@media(max-width:600px){
+ html body .sb-tabs,html body .rtabs{grid-auto-columns:37%}
+ html body .sb-tabs>label,html body .rtabs button{scroll-snap-align:center}
+}
