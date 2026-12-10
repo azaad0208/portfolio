@@ -1872,3 +1872,7 @@ html body a.home-top:before,html body a.home-top:after,html body a.home-nav:befo
  html body .sb-tabs,html body .rtabs{grid-auto-columns:37%}
  html body .sb-tabs>label,html body .rtabs button{scroll-snap-align:center}
 }
+/* laptop: the menu scrolls inside itself on short windows, so its back link stays pinned on top */
+@media(min-width:901px){
+ html body .trail a.home-nav{position:sticky;top:0;z-index:5;width:100%;margin:0 0 6px;padding-bottom:8px!important;padding-top:4px!important;border-radius:0;background:var(--bg)!important;box-shadow:0 -8px 0 var(--bg)!important}
+}

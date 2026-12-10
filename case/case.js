@@ -191,7 +191,7 @@ function trail(panels){
    let mk=list.querySelector(':scope>.mk');if(!mk){mk=document.createElement('i');mk.className='mk';mk.setAttribute('aria-hidden','true');list.append(mk)}nav.style.setProperty('--py',(Y[k]+(Y[k+1]-Y[k])*f).toFixed(1)+'px');nav.style.setProperty('--ph',dotY(items.length-1).toFixed(1)+'px');
    items.forEach((li,n)=>{const u=li.querySelector(':scope>ul');if(u)u.style.height=(n==at?u.scrollHeight:0)+'px'})}
   nav.style.setProperty('--p',((at+part)/panels.length).toFixed(3));
-  if(at!=was){was=at;if(!flat.matches){requestAnimationFrame(settle);setTimeout(()=>{const tr=$('#trail'),box=tr.getBoundingClientRect(),end=items[at].lastElementChild.getBoundingClientRect(),st=items[at].getBoundingClientRect();if(end.bottom>box.bottom-8)tr.scrollTop+=end.bottom-box.bottom+24;else if(st.top<box.top)tr.scrollTop-=box.top-st.top+8},560)}}};
+  if(at!=was){was=at;if(!flat.matches){requestAnimationFrame(settle);setTimeout(()=>{const tr=$('#trail'),box=tr.getBoundingClientRect(),end=items[at].lastElementChild.getBoundingClientRect(),st=items[at].getBoundingClientRect(),hn=tr.querySelector('.home-nav'),pad=hn?hn.offsetHeight+12:0; /* the back link stays pinned at the top of the menu, so keep the current stop below it */if(end.bottom>box.bottom-8)tr.scrollTop+=Math.min(end.bottom-box.bottom+24,st.top-box.top-pad);else if(st.top<box.top+pad)tr.scrollTop-=box.top+pad-st.top},560)}}};
  addEventListener('scroll',run,{passive:true});addEventListener('resize',draw);flat.addEventListener('change',()=>{shut();draw()});
  new ResizeObserver(()=>run()).observe($('#body'));document.fonts.ready.then(draw);draw()}
 
