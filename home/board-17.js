@@ -109,7 +109,7 @@ const kit=[
 ];
 /* ---------- a slow background sound for the light world ---------- */
 let amb=null,ambGain=null,ambTimer=0;
-function ambience(){const want=on&&trail()&&!document.hidden&&!$('#hud').open;
+function ambience(){const want=on&&trail()&&!document.hidden&&!$('#hud')?.open;
  if(!ac)return;
  /* the trim sets how loud the music is overall (1 = the old level) */
  if(!ambGain){ambGain=ac.createGain();ambGain.gain.value=0;const trim=ac.createGain();trim.gain.value=.75;ambGain.connect(trim).connect(master)}
@@ -124,7 +124,7 @@ function ambience(){const want=on&&trail()&&!document.hidden&&!$('#hud').open;
    if(Math.random()<.5)for(let i=0;i<3;i++)note(2700+Math.random()*500,3+i*.16,.12,.008)};
   if(!window.XMAS){phrase();ambTimer=setInterval(phrase,7000)}}} /* in the Christmas weeks the carols below play instead of these chords and bells */
 /* at the camp the tune steps back, so the fire, birds, rain and thunder are heard; it never goes silent */
-setInterval(()=>{if(!ambGain||!(on&&trail()&&!document.hidden&&!$('#hud').open))return;const atCamp=$('#campsite').getBoundingClientRect().top<innerHeight*.65;
+setInterval(()=>{if(!ambGain||!(on&&trail()&&!document.hidden&&!$('#hud')?.open))return;const atCamp=$('#campsite').getBoundingClientRect().top<innerHeight*.65;
  ambGain.gain.setTargetAtTime(atCamp?(window.campRain?.14:.26):1,ac.currentTime,.9)},300);
 /* ---------- Christmas weeks: soft music-box carols instead of the usual music (public-domain tunes: Silent Night, We Wish You a Merry Christmas, Jingle Bells) ---------- */
 if(window.XMAS){
@@ -147,7 +147,7 @@ if(window.XMAS){
   for(const [f,d] of c.notes){const dur=d*c.unit;box(f,at,Math.max(.9,dur*1.7),.05);at+=dur}
   setTimeout(play,(at-ac.currentTime+7)*1000)}; /* a pause between carols */
  setInterval(()=>{if(!ac||!master)return;if(!cg)setup();
-  const want=on&&!document.hidden&&!$('#hud').open,atCamp=trail()&&$('#campsite').getBoundingClientRect().top<innerHeight*.65;
+  const want=on&&!document.hidden&&!$('#hud')?.open,atCamp=trail()&&$('#campsite').getBoundingClientRect().top<innerHeight*.65;
   cg.gain.setTargetAtTime(want?(atCamp?(window.campRain?.35:.55):1):0,ac.currentTime,want?1.2:.3);
   if(want&&!started){started=true;play()}},300);
 }

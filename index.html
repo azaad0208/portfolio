@@ -121,28 +121,6 @@ html.booting #loadscreen.done{opacity:0;visibility:hidden;pointer-events:none}
       </button>
     </div>
   </div>
-  <div class="hero deskroom game-only" id="deskhero">
-    <div class="say-hi">
-      <h1>Abhishek Bhowmick</h1>
-      <p class="lead">Product and agentic AI designer in Bengaluru. Nearly a decade making things move, now making products make sense.</p>
-      <div class="agent">
-        <div class="who"><i aria-hidden="true"></i><div><b>Studio agent</b><small>Online</small></div></div>
-        <div class="log" id="log" aria-live="off"><p class="bot">Hi, how can I help you today?</p></div>
-        <div class="chatbar" aria-hidden="true"><span class="plus">+</span><span class="msg"><span id="typing"></span></span><span class="send" id="send">↑</span></div>
-      </div>
-    </div>
-    <div class="crt" id="crt">
-      <img loading="lazy" src="assets/desk2.webp" alt="An old desktop computer on a wooden desk with a joystick, floppy disks, a plant and a steaming mug">
-      <div class="crtscreen" id="screen" data-state="off">
-        <div class="boot" id="boot" aria-hidden="true"></div>
-        <div class="menu"><p>Take a break, play some games I made</p>
-        <b id="attract" aria-hidden="true"></b>
-        <button id="startgames">Start</button></div>
-      </div>
-      <i class="lamp unit" aria-hidden="true"></i><i class="lamp mon" id="monlamp" aria-hidden="true"></i>
-      <span class="steam" aria-hidden="true"><i></i><i></i><i></i></span>
-    </div>
-  </div>
 </header>
 
 <main>
@@ -163,27 +141,10 @@ html.booting #loadscreen.done{opacity:0;visibility:hidden;pointer-events:none}
   </div>
 </section>
 
-<section id="career" class="game-only">
-  <div class="stagepin">
-    <div class="wrap career">
-      <div class="deckside">
-        <h2>Experience</h2>
-        <div class="disc" id="vinyl" aria-hidden="true"><b id="vyear"></b><small id="vco"></small></div>
-        <ol id="rail"></ol>
-      </div>
-      <div class="cards" id="cards"></div>
-    </div>
-  </div>
-</section>
 
 <section id="work">
   <div class="wrap">
     <div class="trail-only"><h2>Things I’ve been making</h2><div id="prints"></div><p class="seemore"><button type="button" id="seemore" aria-expanded="false">See more</button></p></div>
-    <div class="game-only">
-      <h2>Open a case file</h2>
-      <p class="lead">Pick a folder on the left. Its contents open on the right.</p>
-      <div class="cabinet"><div class="folderlist" id="folders" role="tablist" aria-orientation="vertical"></div><div class="casefile" id="casefile" role="tabpanel" aria-live="polite"></div></div>
-    </div>
   </div>
 </section>
 
@@ -193,25 +154,6 @@ html.booting #loadscreen.done{opacity:0;visibility:hidden;pointer-events:none}
       <div>
         <h2>What can I help you with?</h2>
         <div class="signs"><div class="post" id="post"></div><div class="postinfo" id="postinfo" aria-live="polite"></div></div>
-      </div>
-    </div>
-    <div class="game-only">
-      <h2>Ask the player</h2>
-      <div id="asks"></div>
-      <div class="levelbox">
-        <p class="answer" id="bubble" aria-live="polite">Your answer will appear here.</p>
-        <span class="score"><i class="coin" aria-hidden="true"></i><b id="coins">0</b></span>
-        <button class="help" id="help" aria-label="How to play">?</button>
-        <div class="howto" id="howto">
-          <h3>How to play</h3>
-          <ol><li>Walk with <kbd>←</kbd> <kbd>→</kbd> or the arrow buttons</li><li>Jump into a <kbd class="q">?</kbd> block with <kbd>Space</kbd></li><li>Read the answer at the top, and collect coins</li></ol>
-          <p>In a hurry? Pick a question above and watch.</p>
-          <button id="playnow">Start playing</button>
-        </div>
-        <p class="keys" aria-hidden="true"><kbd>←</kbd><kbd>→</kbd> walk <kbd>Space</kbd> jump</p>
-        <canvas id="level" aria-label="A blocky game world. Use arrow keys to walk and Space to jump into the question blocks."></canvas>
-        <span class="qtag">Design</span><span class="qtag">Agentic AI</span><span class="qtag">Systems</span><span class="qtag">Audits</span>
-        <div class="pad"><button data-k="l" aria-label="Walk left">◀</button><button data-k="r" aria-label="Walk right">▶</button><button data-k="j">Jump</button></div>
       </div>
     </div>
   </div>
@@ -225,18 +167,6 @@ html.booting #loadscreen.done{opacity:0;visibility:hidden;pointer-events:none}
       <div class="pack"><div class="patches" id="patches" role="group" aria-label="Tools"></div><div class="tagcard" id="ribinfo" aria-live="polite"></div></div>
     </div>
   </div>
-  <div class="game-only" id="loadout">
-    <div class="loadpin">
-      <div class="wrap">
-        <h2>AI loadout</h2>
-        <div class="stages" id="stages"><span>Think</span><span>Design</span><span>Build</span></div>
-        <div class="loadout">
-          <div class="wheel" id="wheel"><div class="ring" aria-hidden="true"></div><div class="core" id="core"></div></div>
-          <div class="brief" id="brief" aria-live="polite"></div>
-        </div>
-      </div>
-    </div>
-  </div>
 </section>
 <section id="me">
   <div class="wrap">
@@ -246,45 +176,10 @@ html.booting #loadscreen.done{opacity:0;visibility:hidden;pointer-events:none}
       <div class="line" id="line"></div>
       <div class="pocket" id="pocket"></div>
     </div>
-    <div class="game-only">
-      <h2 class="mid">About the player</h2>
-      <div class="select">
-        <dl class="stats"><div><dt>Class</dt><dd>Product and agentic AI designer</dd></div><div><dt>Home base</dt><dd>Bengaluru</dd></div><div><dt>In product</dt><dd>5+ years</dd></div><div><dt>Before that</dt><dd>3D and VFX, 2011 to 2020</dd></div></dl>
-        <div class="podium">
-          <span class="bigname" aria-hidden="true">Abhishek</span>
-          <canvas id="mestage" aria-label="A 3D character of Abhishek. Drag to turn them."></canvas>
-          <button id="sayhi">Say hi</button>
-        </div>
-        <div class="entry">
-          <div id="entry" aria-live="polite"></div>
-          <div class="pager"><button id="prev" aria-label="Previous">‹</button><span id="dots"></span><button id="next" aria-label="Next">›</button></div>
-        </div>
-        <div class="powers" id="tabs" role="tablist"></div>
-      </div>
-    </div>
-  </div>
-</section>
-<section id="offclock" class="game-only">
-  <div class="wrap">
-    <h2>When I'm not designing</h2>
-    <div class="soon" role="note">
-        <div class="frames" aria-hidden="true"><span><em>Coming soon</em></span><span><em>Coming soon</em></span><span><em>Coming soon</em></span></div>
-        <p class="soon-text">My experiences apart from work will be added here soon.</p>
-      </div>
-    <div hidden><div id="moods"></div><div class="carousel" id="carousel"><div class="drum" id="drum"></div></div><p id="caption"></p><p id="credits"></p><input type="file" id="pick"></div>
   </div>
 </section>
 </main>
 <footer id="contact">
-  <div class="continue game-only">
-    <h2>Continue?</h2>
-    <p class="count" id="count" aria-hidden="true">9</p>
-    <p class="lead">Got a product, a flow or a wild idea? Put in a coin and start the next level with me.</p>
-    <div class="yesno"><a class="yes" href="mailto:abcreativeux@gmail.com?subject=Let%27s%20build%20something">Yes, let's talk</a><button class="no" id="no">No, play again</button></div>
-    <p class="mailline"><a href="mailto:abcreativeux@gmail.com">abcreativeux@gmail.com</a><a href="tel:+91-9892308320">+91-9892308320</a></p>
-    <ul class="players"><li><a href="https://www.linkedin.com/in/abhishek-bhowmick02/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li><li><a href="https://www.behance.net/abhishebhoumic" target="_blank" rel="noopener noreferrer">Behance</a></li><li><a href="https://wa.me/919892308320" target="_blank" rel="noopener noreferrer">WhatsApp</a></li></ul>
-    <div class="floor" aria-hidden="true"></div>
-  </div>
   <div class="camp trail-only">
     <div class="wrap">
       <h2>Send me a postcard</h2>
@@ -301,16 +196,9 @@ html.booting #loadscreen.done{opacity:0;visibility:hidden;pointer-events:none}
     <p class="bye">Until the next idea. <a href="#top">Back to the top</a></p>
   </div>
 </footer>
-<dialog id="hud" aria-label="Games">
-  <div class="hudbar"><b>Game room</b><span id="hudname">Pick a game</span><button id="hudback" hidden>All arcades</button><button id="hudclose">Leave</button></div>
-  <div class="hudbody">
-    <div class="shelf" id="hudlist"></div>
-    <div class="hudscreen" id="hudscreen" hidden></div>
-  </div>
-</dialog>
-<nav class="dock2" aria-label="Sections"><a href="#top">Top</a><a href="#career" class="game-only">Experience</a><a href="#journey" class="trail-only">Experience</a><a href="#work">Work</a><a href="#stack">Tools</a><a href="#me">About</a><a href="#offclock" class="game-only">Life</a><a href="#contact">Contact</a></nav>
-<script src="home/board-10.js?v=1.1.52"></script>
-<script src="home/board-17.js?v=1.1.52"></script>
+<nav class="dock2" aria-label="Sections"><a href="#top">Top</a><a href="#journey" class="trail-only">Experience</a><a href="#work">Work</a><a href="#stack">Tools</a><a href="#me">About</a><a href="#contact">Contact</a></nav>
+<script src="home/board-10.js?v=1.1.53"></script>
+<script src="home/board-17.js?v=1.1.53"></script>
 <script src="home/book-phone.js?v=1.1.36"></script>
 <script src="home/book-desktop.js?v=1.1.36"></script>
 <script>dispatchEvent(new Event('site-built'))</script>
