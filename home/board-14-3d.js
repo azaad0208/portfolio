@@ -352,9 +352,25 @@ if(mapC)stage(mapC,new THREE.PerspectiveCamera(34,1,.1,90),(scene,camera)=>{
   part(hat,ball(.036),'#ffffff',0,.235,0)}
  bike.scale.setScalar(1.75);
  /* names sit above each town */
- const anchor=[[2.3,3.15,-3.9],[-2.9,2.2,-2.6],[2.55,2.35,-.2],[-2.9,2,1.6],[2.55,2.55,3.55]];
+ const anchor=[[2.3,5,-3.65],[-2.9,2.2,-2.6],[2.55,2.35,-.2],[-2.9,2,1.6],[2.55,2.55,3.55]];
  const labels=document.querySelector('#cities');labels.innerHTML=names.map(n=>`<span>${n}</span>`).join('');const tags=[...labels.children];
  let u=Math.min(1,(window.rideAt||0)/4),face=1,arrived=0;
+ /* Bengaluru is where I live now: a pin, spreading rings and a name tag that never leaves.
+    On phones the road runs left to right, so all five cities stay on screen. */
+ tags[0].textContent='Now in Bengaluru';tags[0].classList.add('blrhere');
+ const bx=2.35,bz=-3.65,flat=(c,o)=>new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:o,depthWrite:false,side:THREE.DoubleSide});
+ const floor=(geo,c,o,y)=>{const m=new THREE.Mesh(geo,flat(c,o));m.rotation.x=-Math.PI/2;m.position.set(bx,y,bz);scene.add(m);return m};
+ floor(new THREE.CircleGeometry(1.25,40),'#ffd23f',.55,.062);
+ const rings=[0,1,2].map(()=>floor(new THREE.RingGeometry(.84,1,56),'#e8452c',0,.09));
+ const pin=group(scene,bx-.1,3.1,bz),red=std('#e8452c',{roughness:.35});part(pin,ball(.42),red,0,.55,0);part(pin,new THREE.ConeGeometry(.36,.7,24),red,0,.02,0).rotation.z=Math.PI;
+ const eye=part(pin,ball(.17),'#ffffff',0,.57,.34);
+ const turned=[blr,noida,home,navi,gate],phone=matchMedia('(max-width:760px)');let sideways=false;
+ const layout=()=>{sideways=phone.matches;const q=sideways?-Math.PI/2:Math.PI/2;turned.forEach(g=>g.rotation.y+=q);flags.forEach(f=>f.parent.rotation.y=sideways?q:0);
+  anchor[0]=sideways?[.45,0,-3.55]:[2.3,5,-3.65];pin.scale.setScalar(sideways?.65:1);if(sideways)eye.position.set(0,.76,.27);else eye.position.set(0,.57,.34)};
+ if(phone.matches)layout();
+ const here=T=>{rings.forEach((r,i)=>{const k=(T*.45+i/3)%1;r.scale.setScalar(.9+k*1.4);r.material.opacity=(1-k)*.95});
+  pin.position.y=(sideways?1.9:3.1)+Math.sin(T*2.2)*.16;
+  pin.rotation.y=sideways?Math.atan2(camera.position.x-pin.position.x,camera.position.z-pin.position.z)+Math.sin(T*.9)*.12:Math.sin(T*.9)*.4};
  return(t,dt,aspect)=>{
   const want=Math.min(1,Math.max(0,(window.rideAt||0)/4)),before=u;u+=(want-u)*(still?1:1-Math.exp(-dt*14));
   const speed=u-before,p=curve.getPoint(u),tan=curve.getTangent(u);bike.position.set(p.x,.04,p.z);
@@ -368,10 +384,11 @@ if(mapC)stage(mapC,new THREE.PerspectiveCamera(34,1,.1,90),(scene,camera)=>{
   smoke.forEach((s,i)=>{const k=(T*.28+i/4)%1;s.position.set(.22+k*.18,1+k*.5,-.12);s.scale.setScalar(.5+k);s.material.opacity=(1-k)*.7});
   heart.position.y=1.42+(still?0:Math.sin(t*2.4)*.08);heart.rotation.y=still?0:t*1.2;
   flags.forEach((f,i)=>{f.rotation.y=still?0:Math.sin(t*3+i)*.25;f.material.color.set(i==arrived?'#ff6a4d':'#8a93b8')});
-  /* tall box: the whole country at once. Wide short box (phones): follow the rider */
+  if(phone.matches!==sideways)layout();
+  /* tall box: the whole country at once. Wide short box: follow the rider. Phones: the road lies sideways */
   const tn=Math.tan(camera.fov*Math.PI/360),wide=aspect>1.25,dist=wide?10.5:Math.max(5.6/tn,4.75/(tn*aspect)),cz=wide?p.z*.9:0;
-  camera.position.set(0,dist*.8,cz+dist*.6);camera.lookAt(0,0,cz);camera.updateMatrixWorld();
-  const W=mapC.clientWidth,H=mapC.clientHeight;tags.forEach((el,i)=>{const v=new THREE.Vector3(...anchor[i]).project(camera),hw=el.offsetWidth*.65+6,th=el.offsetHeight*1.25+6;el.style.left=Math.max(hw,Math.min(W-hw,(v.x+1)/2*W))+'px';el.style.top=Math.max(th,Math.min(H-6,(1-v.y)/2*H))+'px';el.style.visibility=i==arrived?'visible':'hidden';el.classList.toggle('on',i==arrived)})};
+  if(sideways){const d=Math.max(5/(tn*aspect),4.4/tn);camera.position.set(-d*.6,d*.8,.1);camera.lookAt(.6,0,.1)}else{camera.position.set(0,dist*.8,cz+dist*.6);camera.lookAt(0,0,cz)}camera.updateMatrixWorld();
+  const W=mapC.clientWidth,H=mapC.clientHeight;tags.forEach((el,i)=>{const v=new THREE.Vector3(...anchor[i]).project(camera),hw=el.offsetWidth*.65+6,th=el.offsetHeight*1.25+6;el.style.left=Math.max(hw,Math.min(W-hw,(v.x+1)/2*W))+'px';el.style.top=Math.max(th,Math.min(H-6,(1-v.y)/2*H))+'px';el.style.visibility=i==arrived?'visible':'hidden';el.classList.toggle('on',i==arrived)});here(T)};
 });
 
 /* ---------- the camp: a living scene, in the spirit of an interactive sky header ---------- */

@@ -2,6 +2,8 @@
 
 /* road: the ribbon sits wholly above the tape, with a 4px gap (tape reaches 18px above the card) */
 html body .stop .flag{top:auto;bottom:calc(100% + 22px)}
+/* desktop: the tape is in the middle of the card and the ribbon at its left, so the ribbon can sit right on its own card */
+@media (min-width:761px){html body .stop .flag{bottom:calc(100% + 6px)}}
 
 /* what I can help with: the folders' shadows are no longer cut at the sides */
 html body #skills .signpin{overflow:visible}
@@ -32,3 +34,9 @@ html[data-world="trail"] body #pocket p{font-size:14px;line-height:1.55;color:#5
  html body .dock2 .dockctl .soundkey{width:40px;height:40px}
  html body .dock2 .dockctl [aria-checked="true"] .knob{translate:20px 0}
 }
+/* road map: Bengaluru tag is always on show; phones get a little more height for the sideways road */
+html body #cities span.blrhere{visibility:visible!important;background:#ffd23f;color:#14185a;scale:1.15;z-index:2;box-shadow:0 0 0 2px #fff,0 6px 14px #0003}
+html body #cities span.blrhere:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#1f9d55;margin-right:5px;animation:blrdot 1.6s infinite}
+@keyframes blrdot{0%{box-shadow:0 0 0 0 #1f9d5599}100%{box-shadow:0 0 0 8px #1f9d5500}}
+@media (prefers-reduced-motion:reduce){html body #cities span.blrhere:before{animation:none}}
+@media (max-width:760px){html[data-world="trail"] body .mapside .mapbox{height:280px}}
