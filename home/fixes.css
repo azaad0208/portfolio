@@ -39,4 +39,6 @@ html body #cities span.blrhere{visibility:visible!important;background:#ffd23f;c
 html body #cities span.blrhere:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#1f9d55;margin-right:5px;animation:blrdot 1.6s infinite}
 @keyframes blrdot{0%{box-shadow:0 0 0 0 #1f9d5599}100%{box-shadow:0 0 0 8px #1f9d5500}}
 @media (prefers-reduced-motion:reduce){html body #cities span.blrhere:before{animation:none}}
-@media (max-width:760px){html[data-world="trail"] body .mapside .mapbox{height:280px}}
+@media (max-width:760px){html[data-world="trail"] body .mapside .mapbox{height:280px}
+ html body #cities span.blrhere{font-size:11px;line-height:1.4;padding:1px 8px;scale:1;box-shadow:0 0 0 1.5px #fff,0 3px 8px #0003}
+ html body #cities span.blrhere:before{width:6px;height:6px;margin-right:4px}}

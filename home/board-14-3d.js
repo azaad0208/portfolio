@@ -366,7 +366,7 @@ if(mapC)stage(mapC,new THREE.PerspectiveCamera(34,1,.1,90),(scene,camera)=>{
  const eye=part(pin,ball(.17),'#ffffff',0,.57,.34);
  const turned=[blr,noida,home,navi,gate],phone=matchMedia('(max-width:760px)');let sideways=false;
  const layout=()=>{sideways=phone.matches;const q=sideways?-Math.PI/2:Math.PI/2;turned.forEach(g=>g.rotation.y+=q);flags.forEach(f=>f.parent.rotation.y=sideways?q:0);
-  anchor[0]=sideways?[.45,0,-3.55]:[2.3,5,-3.65];pin.scale.setScalar(sideways?.65:1);if(sideways)eye.position.set(0,.76,.27);else eye.position.set(0,.57,.34)};
+  anchor[0]=sideways?[2.25,2.8,-3.65]:[2.3,5,-3.65];anchor[2]=sideways?[2.5,2.35,.95]:[2.55,2.35,-.2];pin.scale.setScalar(sideways?.65:1);if(sideways)eye.position.set(0,.76,.27);else eye.position.set(0,.57,.34)};
  if(phone.matches)layout();
  const here=T=>{rings.forEach((r,i)=>{const k=(T*.45+i/3)%1;r.scale.setScalar(.9+k*1.4);r.material.opacity=(1-k)*.95});
   pin.position.y=(sideways?1.9:3.1)+Math.sin(T*2.2)*.16;
@@ -387,7 +387,7 @@ if(mapC)stage(mapC,new THREE.PerspectiveCamera(34,1,.1,90),(scene,camera)=>{
   if(phone.matches!==sideways)layout();
   /* tall box: the whole country at once. Wide short box: follow the rider. Phones: the road lies sideways */
   const tn=Math.tan(camera.fov*Math.PI/360),wide=aspect>1.25,dist=wide?10.5:Math.max(5.6/tn,4.75/(tn*aspect)),cz=wide?p.z*.9:0;
-  if(sideways){const d=Math.max(5/(tn*aspect),4.4/tn);camera.position.set(-d*.6,d*.8,.1);camera.lookAt(.6,0,.1)}else{camera.position.set(0,dist*.8,cz+dist*.6);camera.lookAt(0,0,cz)}camera.updateMatrixWorld();
+  if(sideways){const d=Math.max(5/(tn*aspect),4.4/tn);camera.position.set(-d*.6,d*.8,.1);camera.lookAt(.85,0,.1)}else{camera.position.set(0,dist*.8,cz+dist*.6);camera.lookAt(0,0,cz)}camera.updateMatrixWorld();
   const W=mapC.clientWidth,H=mapC.clientHeight;tags.forEach((el,i)=>{const v=new THREE.Vector3(...anchor[i]).project(camera),hw=el.offsetWidth*.65+6,th=el.offsetHeight*1.25+6;el.style.left=Math.max(hw,Math.min(W-hw,(v.x+1)/2*W))+'px';el.style.top=Math.max(th,Math.min(H-6,(1-v.y)/2*H))+'px';el.style.visibility=i==arrived?'visible':'hidden';el.classList.toggle('on',i==arrived)});here(T)};
 });
 
