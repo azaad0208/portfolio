@@ -376,7 +376,7 @@ if(mapC)stage(mapC,new THREE.PerspectiveCamera(34,1,.1,90),(scene,camera)=>{
   const speed=u-before,p=curve.getPoint(u),tan=curve.getTangent(u);bike.position.set(p.x,.04,p.z);
   if(Math.abs(speed)>.0004)face=Math.sign(speed);bike.rotation.y=Math.atan2(tan.x*face,tan.z*face);lean.rotation.z=still?0:Math.sin(t*2.2)*.03;
   wheels.forEach(w=>w.rotation.x+=Math.abs(speed)*160);
-  const near=Math.round(u*4);if(near!==arrived&&Math.abs(u*4-near)<.2){arrived=near;document.dispatchEvent(new CustomEvent('ride-arrive',{detail:near}))}
+  const near=sideways?Math.floor(u*4+.02):Math.round(u*4);if(near!==arrived&&(sideways||Math.abs(u*4-near)<.2)){arrived=near;document.dispatchEvent(new CustomEvent('ride-arrive',{detail:near}))}
   const T=still?0:t;seaMat.uniforms.uTime.value=riverMat.uniforms.uTime.value=T;
   foam.forEach((f,i)=>{const k=(T*.22+i/3)%1;f.position.set(Math.sin(T*.5+i*2)*.1,-.045,5.5-k*.78);f.material.opacity=Math.sin(k*Math.PI)*.75});
   boats.forEach((b,i)=>{b.g.position.x=b.x+Math.sin(T*.18*b.d+i)*.7;b.g.position.y=Math.sin(T*1.7+i*2)*.018;b.g.rotation.z=Math.sin(T*1.3+i)*.06});

@@ -301,7 +301,7 @@ whereAmI();
 removeEventListener('scroll',road);removeEventListener('resize',road);
 road=function(){const box=$('#road'),r=box.getBoundingClientRect();if(!r.height)return;
  const svg=box.querySelector('svg').getBoundingClientRect(),len=ride.getTotalLength();
- const p=still?1:Math.min(1,Math.max(0,(innerHeight*(innerWidth<=760?.8:.62)-r.top)/r.height)),tip=p*r.height;
+ const p=still?1:Math.min(1,Math.max(0,(innerHeight*(innerWidth<=760?.65:.62)-r.top)/r.height)),tip=p*r.height;
  const along=u=>{let a=0,b=len;for(let k=0;k<22;k++){const m=(a+b)/2;ride.getPointAtLength(m).y<u?a=m:b=m}return a};
  const stops=$$('.stop'),ys=stops.map(s=>s.offsetTop+18);
  stops.forEach((s,i)=>{let dot=s._dot;if(!dot){dot=s._dot=document.createElement('i');dot.className='rdot';dot.setAttribute('aria-hidden','true');box.append(dot)}
@@ -418,7 +418,7 @@ noteHead($('#skills .trail-only h2'),.6);
  const lay=()=>{const box=tail.getBoundingClientRect(),road_=$('#road svg').getBoundingClientRect(),n=workNote.getBoundingClientRect();if(!box.width||!n.width)return;
   const x=road_.left-box.left+58/120*road_.width,ex=n.left+n.width/2-box.left,ey=n.top-box.top+12;end=ey;
   const lean=road_.width/120*28/(road_.height/1000*150);const d=`M${x} 0C${x+lean*ey*.3} ${ey*.3} ${ex} ${ey*.45} ${ex} ${ey}`;bg.setAttribute('d',d);fg.setAttribute('d',d);L=fg.getTotalLength();fg.style.strokeDasharray=L;run()};
- const run=()=>{if(!L)return;const r=tail.getBoundingClientRect(),p=still?1:Math.max(0,Math.min(1,(innerHeight*(innerWidth<=760?.8:.62)-r.top)/end));
+ const run=()=>{if(!L)return;const r=tail.getBoundingClientRect(),p=still?1:Math.max(0,Math.min(1,(innerHeight*(innerWidth<=760?.65:.62)-r.top)/end));
   fg.style.strokeDashoffset=L*(1-p);const at=fg.getPointAtLength(L*p);knot.setAttribute('cx',at.x);knot.setAttribute('cy',at.y);knot.classList.toggle('on',p>0);
   const done=p>=1;knot.style.opacity=done||p<=0?0:1;if(done)workNote.classList.add('laid','landed');else workNote.classList.remove('laid','landed');
   if(done&&!was){const h=hung.find(h=>h.node==workNote.firstElementChild);if(h&&!still)h.v+=1.8;if(trail())knock(1)}was=done};
@@ -539,7 +539,7 @@ document.addEventListener('camp-hit',e=>{if(e.detail!='treesnowonly')return;
 /* the road: one dot rides the tip of the line from the very first stop, then hands over to the tail */
 {const road_=$('#road'),dot=el('<i class="roadtip" aria-hidden="true"></i>');road_.append(dot);
  const move=()=>{const r=road_.getBoundingClientRect();if(!r.height)return;
-  const svg=road_.querySelector('svg').getBoundingClientRect(),len=ride.getTotalLength(),p=still?1:Math.max(0,Math.min(1,(innerHeight*(innerWidth<=760?.8:.62)-r.top)/r.height));
+  const svg=road_.querySelector('svg').getBoundingClientRect(),len=ride.getTotalLength(),p=still?1:Math.max(0,Math.min(1,(innerHeight*(innerWidth<=760?.65:.62)-r.top)/r.height));
   const first=road_.querySelector('.stop'),u=Math.max(p*1000,first?(first.offsetTop+18)/r.height*1000:0);
   let a=0,b=len;for(let k=0;k<22;k++){const m=(a+b)/2;ride.getPointAtLength(m).y<u?a=m:b=m}const pt=ride.getPointAtLength(a);
   dot.style.left=svg.left-r.left+pt.x/120*svg.width+'px';dot.style.top=pt.y/1000*r.height+'px';dot.style.opacity=p<1?1:0};
@@ -673,7 +673,7 @@ document.addEventListener('camp-ice',e=>{const {k,v=1}=e.detail;
  const glide=now=>{raf=0;const dt=Math.min(.05,Math.max(.001,(now-last)/1000));last=now;const gap=goal-cur;
   if(Math.abs(gap)<.15){cur=goal;paint();return}
   cur+=gap*(1-Math.exp(-dt*9));paint();raf=requestAnimationFrame(glide)};
- const run=()=>{if(!L)return;const rr=road_.getBoundingClientRect();goal=still?end:Math.max(0,Math.min(end,innerHeight*(innerWidth<=760?.8:.62)-rr.top));
+ const run=()=>{if(!L)return;const rr=road_.getBoundingClientRect();goal=still?end:Math.max(0,Math.min(end,innerHeight*(innerWidth<=760?.65:.62)-rr.top));
   if(still||fresh){cur=goal;fresh=false;paint();return}
   if(!raf){last=performance.now();raf=requestAnimationFrame(glide)}};
  addEventListener('resize',()=>fresh=true);
