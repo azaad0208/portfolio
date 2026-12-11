@@ -98,14 +98,14 @@ const evenSheets=()=>{const host=$('#postinfo');if(!USE_FOLDERS||!host.clientWid
 document.fonts.ready.then(()=>requestAnimationFrame(evenSheets));addEventListener('resize',evenSheets);new ResizeObserver(evenSheets).observe($('#postinfo'));
 /* ---------- backpack: pick the job, the right tools hop out ---------- */
 const kit=[
- ['Figma','Design file and prototype tool',['Auto layout and components keep screens consistent','The whole team comments in one file','Developers inspect real values'],['Tokens and components first, screens second','Clickable prototype before any build'],'Name layers early. Your future self reads them.'],
- ['Claude Code','AI coding agent',['Turns a described flow into working code','Tests an interaction that a static mock cannot','Helps designers speak the build language'],['Small steps, checked one at a time','Real data and edge cases before polish'],'Describe the empty and error states too.'],
- ['Gemini','Google’s AI assistant',['Explore directions and wording quickly','Summarise long notes and documents','Read screenshots and give a second view'],['Try an AI behaviour before designing around it','Compare answers, keep what holds up'],'Ask it to argue against your idea.'],
- ['Cursor','Code editor with AI',['Edit styles and components next to a preview','Fix spacing and copy without waiting','Understand how a screen is really built'],['Small changes with the preview open','Close the gap between design and build'],'Keep the preview open and fix small things as you spot them.'],
- ['ChatGPT','AI assistant',['Draft interview questions and surveys','Group research notes into themes','Try several versions of microcopy'],['A second reader when working alone','Challenge my assumptions before testing'],'Check every claim against your own research.'],
- ['AI Studio','Google’s prompt playground',['Test a prompt and its limits','See failure cases before users do','Prototype an AI feature in minutes'],['Try the awkward inputs first','Write down what it gets wrong'],'Design the wrong answer as well as the right one.'],
- ['MCP','A standard way to connect AI to tools',['Lets an assistant read design and project data','Less copy and paste between apps','Clear limits on what an agent may touch'],['Give the agent only what the task needs','Keep a human check on actions'],'Give an agent access only to what the job needs.'],
- ['Blender','Free 3D suite',['3D mockups, icons and hero scenes','Motion studies before building them','Lighting that makes a product feel real'],['Block out, light, then render','Comes from my animation and VFX years'],'Render the idea in 3D so nobody has to imagine it.']
+ ['Figma','Design and prototype tool',['Auto layout and components keep every screen consistent','Developers and product managers can open and use the same file','I can share and hand off what I design easily'],['Brainstorm first ideas and how a layout could look','Think through the UX behind each screen'],'Name layers early. Your future self reads them.'],
+ ['Claude Code','AI coding agent',['It does most of my development','Any idea can become something people can use','Connected to my other tools, it works faster'],['Small steps, checked one at a time','Real data and edge cases before polish'],'I describe it, check what it builds, then keep refining.'],
+ ['Gemini','AI for research and ideas',['It helps me brainstorm and explore an idea early','It does deep research and summaries','It helps me understand how a whole ecosystem works'],['Ask it to research a space and suggest directions','Compare answers and keep what holds up'],'Ask it to argue against your idea.'],
+ ['More tools','The rest of the shelf, always growing',['I start with the requirement, then pick the tool','Google Stitch, Antigravity and AI Studio are free to start with','New AI tools arrive every few days, so I keep learning'],['Stitch, Antigravity and AI Studio for free first rounds','Cursor, where my AI coding started, before Claude Code'],'Photoshop, Illustrator and Maya are from my earlier years.'],
+ ['ChatGPT','AI assistant',['Draft interview questions and surveys','Group research notes into themes','Try several versions of microcopy'],['A second reader when I work alone','It challenges my assumptions before testing'],'Check every claim against your own research.'],
+ ['AI Studio','Google’s AI testing space',['Test the first prompt for any idea','See what the AI can and can’t do','Prototype an AI feature in minutes'],['Try the awkward inputs first','Write down what it gets wrong'],'Design the wrong answer as well as the right one.'],
+ ['MCP','Connects AI to my tools',['It lets Claude Code read my Figma designs','Less copying between apps','I choose what the AI can reach'],['Mostly the Figma MCP, plus a few others','Give the agent only what the task needs'],'Give an agent access only to what the job needs.'],
+ ['Blender','3D software',['3D mockups, icons and hero scenes','My 3D animation and VFX years trained my eye for motion and feel','It connects to Claude Code, so I can build 3D faster'],['Build the basic shape, add light, then make the final picture','Direct it through Claude Code'],'Render the idea in 3D so nobody has to imagine it.']
 ];
 /* ---------- a slow background sound for the light world ---------- */
 let amb=null,ambGain=null,ambTimer=0;
@@ -195,14 +195,14 @@ signAt=-1;sign(0);
 const books=['#a8362a','#a65a24','#2f4a9e','#2b2f3a','#1d6b57','#5d3a8c','#7c2238','#b86e12'];
 /* draft notes for each tool: general practice, to be checked by the owner */
 const more=[
- ['Design and handoff','Wireframes, UI, components, prototypes','Set variables before the second screen.'],
- ['Build and test','Working prototypes, small tools, plugins','Ask for a plan before asking for code.'],
- ['Think and explore','Research summaries, alternatives, critique','Give it the context a new teammate would need.'],
- ['Build and polish','Front end tweaks, spacing, copy fixes','Keep the preview next to the code.'],
- ['Research and words','Discussion guides, themes, microcopy','Ask for three options, then write your own.'],
- ['Try AI behaviour','Prompt tests, model limits, failure cases','Save the prompts that broke it.'],
- ['Connect tools','Design to code context, agent actions','Start with read only access.'],
- ['3D and motion','Mockups, icons, scenes, short motion','Check the silhouette before the textures.']
+ ['My daily tool for designing, handoff and early brainstorming.','Wireframes, UI, components and prototypes','Wireframes and layout ideas start here, before the real UI.'],
+ ['Where my ideas become working products.','Working prototypes, tools, plugins, software and SaaS apps','Ask for a plan before asking for code.'],
+ ['The first step, before I design anything.','Research summaries, directions and a clear picture of a space','Give it the context a new teammate would need.'],
+ ['Before the build. I test ideas on free tools first. Codex, Figma Make, Perplexity, Midjourney and Meshy AI join in as needed.','Early tests, first versions','Find problems early, while they are cheap to fix.'],
+ ['Research and words, and a lot of everyday help.','Discussion guides, themes and microcopy','Ask for three options, then write my own.'],
+ ['The first test, before I build anything.','Prompt tests, early prototypes and first versions of a feature','Save the prompts that broke it.'],
+ ['The link between my design files and my code.','Design-to-code work where Claude Code gets the context it needs','Start with read-only access.'],
+ ['Where I make 3D for my designs. I used Maya in my earlier years, and it is Blender now.','3D mockups, icons and hero scenes','Check the shape before the details.']
 ];
 $('#stack .trail-only .wrap').innerHTML=`<h2>Tools on my shelf</h2><p class="lead">Each book is a tool I work with. Pull one off the shelf and read it.</p>
 <div class="library">
@@ -243,6 +243,8 @@ $('#line').innerHTML=Array.from({length:SETS*PHOTOS},(_,n)=>{const i=n%PHOTOS,re
 /* ---------- hanging photos: each is a small pendulum, and the wire passes a little of each move along ---------- */
 const cards=$$('.snap').map((node,i)=>({node,rest:[-3,2,-1.5,2.5,-2][i%PHOTOS%5],a:0,v:0,y:0,vy:0,push:0,lift:0}));
 const nudge=(i,k)=>{cards[i].v+=k};
+/* the line moves with transforms, so it glides between pixels: fx is the sideways remainder, sy the rise and dip along the wire */
+const glide={fx:0,sy:()=>0};
 cards.forEach((c,i)=>{const n=c.node;
  n.addEventListener('pointerenter',e=>{const r=n.getBoundingClientRect(),side=(e.clientX-r.left)/r.width-.5;c.lift=-8;nudge(i,side<0?-18:18);if(trail())hiss(.1,.06,2500,900)});
  n.addEventListener('pointermove',e=>{const r=n.getBoundingClientRect();c.push=Math.max(-.5,Math.min(.5,(e.clientX-r.left)/r.width-.5))*-5;c.v+=Math.max(-14,Math.min(14,e.movementX||0))*-.55});
@@ -254,10 +256,10 @@ if(!still){let before=0;const vis=seenBox(cards[0]&&cards[0].node.parentElement)
   let aa=-26*(c.a-c.push)-2.6*c.v,ay=-90*(c.y-c.lift)-11*c.vy;
   near.forEach(o=>{aa+=4.5*(o.v-c.v)+5*(o.a-c.a);ay+=7*((o.y-o.lift*.8)-(c.y-c.lift*.8))});
   c.v+=aa*dt;c.a=Math.max(-7,Math.min(7,c.a+c.v*dt));c.vy+=ay*dt;c.y+=c.vy*dt;
-  c.node.style.rotate=(c.rest+c.a+Math.sin(t*1.05+i*.9)*.35)+'deg';c.node.style.translate=`0 ${c.y}px`})})(0)}
+  c.node.style.rotate=(c.rest+c.a+Math.sin(t*1.05+i*.9)*.35)+'deg';c.node.style.translate=`${glide.fx.toFixed(2)}px ${(c.y+glide.sy(i)).toFixed(2)}px`})})(0)}
 else cards.forEach(c=>c.node.style.rotate=c.rest+'deg');
 
-$('#pocket').innerHTML=[['On the road','Bike trips make me happy. New roads, slow tea stops, and a lighter head on the way back.'],['On the screen','Movies, anime, TV shows and video games. This is how I unwind after work.'],['In 3D','Blender today, and Maya through my 3D animation and VFX years.'],['Making things','I build plugins, tools and games, and AI products like FitOS. Seeing someone use them is the best part.']].map(x=>`<div><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join('');
+$('#pocket').innerHTML=[['On the road','Bike trips make me happy. New roads, slow tea stops, and a lighter head on the way back.'],['On the screen','Movies, anime, TV shows and video games. This is how I unwind after work.'],['Chef mode','Cooking is my other craft. I usually check a recipe, add a few twists, and it turns into a good meal.'],['On repeat','Old classic rock keeps me company. Some songs are older than me, and I still play them on repeat.'],['Making things','I build plugins, tools and games, and AI products like FitOS. Seeing someone use them is the best part.']].map(x=>`<div><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join('');
 $$('#pocket>div').forEach(d=>tilt(d,9,'paper'));
 
 /* ---------- footer: the postcard first, the camp closes the page ---------- */
@@ -387,10 +389,11 @@ ropeSvg.setAttribute('class','rope');ropeSvg.setAttribute('aria-hidden','true');
 /* wide screens keep the one still rope, and the photos slide along it, rising and dipping with the sag */
 const lineWrap=document.createElement('div');lineWrap.className='linewrap';rope.before(lineWrap);lineWrap.append(rope);
 let spots=[];
-function slide(){if(phone.matches||!spots.length)return;const V=rope.clientWidth-28,x=rope.scrollLeft+14;
- cards.forEach((c,i)=>{const t=(spots[i]-x-V/2)/(V*.4236);c.node.style.marginTop=Math.max(18,38-18*t*t).toFixed(1)+'px'})}
+glide.sy=i=>{if(phone.matches||!spots.length)return 0;const V=rope.clientWidth-28,x=rope.scrollLeft-glide.fx+14,t=(spots[i]-x-V/2)/(V*.4236);return Math.max(18,38-18*t*t)-38};
+glide.paint=()=>cards.forEach((c,i)=>{c.node.style.translate=`${glide.fx.toFixed(2)}px ${(c.y+glide.sy(i)).toFixed(2)}px`});
+function slide(){if(!still||phone.matches||!spots.length)return;cards.forEach((c,i)=>c.node.style.translate='0 '+glide.sy(i).toFixed(2)+'px')}
 function drape(){if(!rope.clientWidth)return;ropeSvg.style.width='0';cards.forEach(c=>c.node.style.marginTop='0px');
- if(!phone.matches){ropeSvg.firstChild.setAttribute('d','');rope.style.minHeight=112+Math.max(...cards.map(c=>c.node.offsetHeight))+'px';spots=cards.map(c=>c.node.offsetLeft+c.node.offsetWidth/2);slide();return}
+ if(!phone.matches){cards.forEach(c=>c.node.style.marginTop='38px');ropeSvg.firstChild.setAttribute('d','');rope.style.minHeight=112+Math.max(...cards.map(c=>c.node.offsetHeight))+'px';spots=cards.map(c=>c.node.offsetLeft+c.node.offsetWidth/2);slide();return}
  rope.style.minHeight='';
  /* phones: the rope moves with the photos, one sag for every five, so there is no seam */
  const W=rope.scrollWidth,first=cards[0].node.offsetLeft,setW=cards[PHOTOS].node.offsetLeft-first;ropeSvg.style.width=W+'px';ropeSvg.setAttribute('viewBox',`0 0 ${W} 100`);
@@ -426,9 +429,9 @@ if(!still){let lastY=scrollY,lastX=0,rustled=0,before=0,live=false;
  (function drift(ms){requestAnimationFrame(drift);const dt=Math.min(.05,(ms-before)/1000||.016);before=ms;
   const w=setW();if(!vis.v||w<=0)return;
   if(pos<0){rope.scrollLeft=w;pos=rope.scrollLeft;return}
-  if(still||over||drag||ms<wait||rope.querySelector('[aria-pressed="true"]')||rope.contains(document.activeElement)&&document.activeElement.matches(':focus-visible')){pos=rope.scrollLeft;return}
+  if(still||over||drag||ms<wait||rope.querySelector('[aria-pressed="true"]')||rope.contains(document.activeElement)&&document.activeElement.matches(':focus-visible')){pos=rope.scrollLeft;glide.fx=0;return}
   if(Math.abs(rope.scrollLeft-pos)>3)pos=rope.scrollLeft;
-  pos+=28*dt;rope.scrollLeft=pos;wrap()})(0)}
+  pos+=28*dt;rope.scrollLeft=pos;wrap();glide.fx=rope.scrollLeft-pos;if(!still)glide.paint()})(0)}
 
 /* the last note under the line */
 {const last=$('#pocket').lastElementChild;last.querySelector('h3').textContent='Always curious';last.querySelector('p').textContent='I like learning new things and trying them out. Some things I build just to satisfy my own curiosity.'}
@@ -604,12 +607,15 @@ document.addEventListener('camp-hit',e=>{if(e.detail!='treesnowonly')return;
   tome.style.setProperty('--c',books[i]);$('#pageno').textContent=`Book ${i+1} of ${kit.length}`;
   $('#bleft').innerHTML=leftOf(i);$('#bright').innerHTML=rightOf(i);
   document.dispatchEvent(new CustomEvent('book-show',{detail:i}));open()};
- new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting)return;o.disconnect();open()},{threshold:.5}).observe(tome)}
+ /* it starts when the whole book is on screen (or, on a short screen, when it reaches the middle), never while half of it is cut off */
+ const ready=()=>{const r=tome.getBoundingClientRect(),vh=innerHeight;return r.top>=vh*.04&&r.bottom<=vh*.9||r.top<vh*.5&&r.bottom>vh*.5&&r.height>vh*.8};
+ let begun=false;const check=()=>{if(begun||!ready())return;begun=true;removeEventListener('scroll',check);removeEventListener('resize',check);open()};
+ addEventListener('scroll',check,{passive:true});addEventListener('resize',check);new IntersectionObserver(es=>{if(es[0].isIntersecting)check()},{threshold:[0,.25,.5,.75,1]}).observe(tome);check()}
 
 /* off the clock: some prints are upright, some lie flat */
 
 /* ---------- tool books: real marks, and a different cover for every book ---------- */
-Object.assign(logo,{'Figma':'https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/figma/figma-original.svg','Blender':'https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/blender/blender-original.svg'});
+Object.assign(logo,{'Figma':'https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/figma/figma-original.svg','More tools':'img/icons/more-tools.svg'});
 books.splice(0,books.length,'#2d2358','#b4552f','#1f2f73','#121216','#0d6350','#2a5fc4','#454a54','#b75c08');
 {const cache={};
  /* small vector marks are given a large size first, so they stay sharp on a cover */
@@ -647,9 +653,9 @@ books.splice(0,books.length,'#2d2358','#b4552f','#1f2f73','#121216','#0d6350','#
   else if(i==6){fill('#ece7dc');ink='#17181b';serif='700 62px "Space Grotesk",sans-serif';
    const nodes=[[60,80],[380,60],[392,cy+100],[48,cy+110]];
    nodes.forEach(([x,y],n)=>{line('#17181b88',2.5,[[cx,cy],[x,cy],[x,y]]);dot(x,y,11,n%2?'#17181b':'#e0533a')})}
-  else{const gr=g.createRadialGradient(cx,cy,20,cx,cy,H*.8);gr.addColorStop(0,'#2d5a8c');gr.addColorStop(1,'#101a2b');fill(gr);serif='700 56px Unbounded,sans-serif';
+  else{const gr=g.createRadialGradient(cx,cy,20,cx,cy,H*.8);gr.addColorStop(0,'#6a3a14');gr.addColorStop(1,'#1a110a');fill(gr);serif='700 56px Unbounded,sans-serif';
    const hy=H*.62;for(let n=-8;n<=8;n++)line('#ff9a3355',1.5,[[cx+n*18,hy],[cx+n*90,H]]);for(let n=0;n<8;n++){const y=hy+(n*n)*4.6+n*8;line('#ff9a3355',1.5,[[0,y],[440,y]])}
-   for(let n=-2;n<=2;n++){g.strokeStyle='#8fc4ff55';g.lineWidth=1.5;g.beginPath();g.ellipse(cx,cy,150,Math.abs(n)*55+4,0,0,TAU);g.stroke()}}
+   for(let n=-2;n<=2;n++){g.strokeStyle='#ffc27a55';g.lineWidth=1.5;g.beginPath();g.ellipse(cx,cy,150,Math.abs(n)*55+4,0,0,TAU);g.stroke()}}
   const low=H*.66;
   const dark=i==1||i==5;
   g.textAlign='center';g.textBaseline='alphabetic';
@@ -732,7 +738,7 @@ window.spineArt=(g,w,h,name,done)=>{const i=kit.findIndex(k=>k[0]==name),TAU=Mat
  else if(i==4){font='600 {s}px Supreme,sans-serif';g.strokeStyle='#bdf0df55';g.lineWidth=2;for(let n=0;n<6;n++){g.beginPath();g.arc(w/2+Math.cos(n)*w*.12,h*.87+Math.sin(n)*w*.12,w*.28,0,TAU);g.stroke()}}
  else if(i==5){fill('#f7f9fe');ink='#14213f';font='500 {s}px "Space Grotesk",sans-serif';for(let x=18;x<w;x+=26)for(let y=18;y<h*.8;y+=26)dot(x,y,1.6,'#2a5fc455');fill('#2a5fc4',h*.84,h*.16)}
  else if(i==6){fill('#ece7dc');ink='#17181b';foot='#17181b';line('#17181b',3,w/2,h*.8,w/2,h*.92);line('#17181b',3,w*.22,h*.92,w*.78,h*.92);dot(w/2,h*.8,9,'#e0533a');dot(w*.22,h*.92,9,'#17181b');dot(w*.78,h*.92,9,'#17181b')}
- else{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#2d5a8c');gr.addColorStop(1,'#101a2b');fill(gr);font='700 {s}px Unbounded,sans-serif';for(let n=-3;n<=3;n++)line('#ff9a33aa',2,w/2+n*8,h*.8,w/2+n*38,h);for(let y=h*.8,n=8;y<h;y+=n,n*=1.45)line('#ff9a33aa',2,0,y,w,y)}
+ else{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#6a3a14');gr.addColorStop(1,'#1a110a');fill(gr);font='700 {s}px Unbounded,sans-serif';for(let n=-3;n<=3;n++)line('#ff9a33aa',2,w/2+n*8,h*.8,w/2+n*38,h);for(let y=h*.8,n=8;y<h;y+=n,n*=1.45)line('#ff9a33aa',2,0,y,w,y)}
  /* head and tail bands */
  const band=i==1||i==5||i==6?'#00000055':'#e7c46a';for(const y of [16,28,h-24])fill(band,y,5);
  /* the title runs down the spine */

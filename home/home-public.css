@@ -325,3 +325,8 @@ html body .sentnote h3{margin:0;font:600 clamp(24px,3vw,34px)/1.2 "Shantell Sans
 html body .sentnote p{margin:0;color:#3c4066}
 html body .sentnote button{margin-top:6px;background:none;border:1.5px solid #14185a;color:#14185a;border-radius:99px;padding:10px 24px;font-weight:700;cursor:pointer}
 @media(max-width:760px){html body .postcard .from{grid-template-columns:minmax(0,1fr);gap:4px}}
+
+html body .line .snap{will-change:translate,rotate;translate:0 0}
+html body .pocket{grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+html body .pocket h3{white-space:normal}
+@media(max-width:1000px){html body .pocket{grid-template-columns:1fr 1fr}html body .pocket>div:last-child:nth-child(odd){grid-column:1/-1}}
