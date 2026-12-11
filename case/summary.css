@@ -1,0 +1,84 @@
+/* the "Summarize" button and its pop-up on the case studies */
+html body .sum-open-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;margin:12px 0 0;min-height:48px;padding:11px 24px;border:2px solid var(--accent);border-radius:8px;background:var(--paper);color:var(--accent);font:600 16px/1 "Supreme",sans-serif;cursor:pointer;box-shadow:0 3px 0 rgba(43,59,214,.22);transition:background .2s ease,transform .15s ease,box-shadow .15s ease}
+html body .sum-open-btn:hover{background:#eceefb;transform:translateY(-1px);box-shadow:0 4px 0 rgba(43,59,214,.22)}
+html body .sum-open-btn:active{transform:translateY(3px);box-shadow:0 0 0 rgba(43,59,214,.22)}
+.sum-open-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+.sum-open-btn:focus-visible,.sum button:focus-visible,.sum a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+
+html.sum-open{overflow:hidden}
+html body dialog.sum{box-sizing:border-box;width:min(820px,calc(100vw - 32px));max-width:none;max-height:min(95vh,900px);margin:auto;padding:0;border:0;border-radius:8px;background:var(--paper);color:var(--ink);box-shadow:0 30px 70px -20px rgba(10,12,50,.55);overflow:hidden}
+html body dialog.sum[open]{display:flex;flex-direction:column;animation:sum-in .3s cubic-bezier(.2,.8,.2,1)}
+html body dialog.sum.closing{animation:sum-out .22s ease forwards}
+.sum::backdrop{background:rgba(20,24,70,.5);backdrop-filter:blur(3px)}
+@keyframes sum-in{from{opacity:0;transform:translateY(22px) scale(.97)}}
+@keyframes sum-out{to{opacity:0;transform:translateY(16px) scale(.98)}}
+
+.sum-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 32px 10px;border-bottom:2px dashed var(--line)}
+html body .sum h2{margin:0;font:400 32px/1.15 "Gambarino",serif;color:var(--ink)}
+html body .sum-x{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 2px;border:0;background:none;color:var(--accent);font:600 15px/1.2 "Supreme",sans-serif;cursor:pointer}
+html body .sum-x svg{box-sizing:border-box;width:34px;height:34px;padding:8px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #2b3bd640;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;transition:background-color .45s ease,color .45s ease,box-shadow .45s ease,scale .2s ease}
+.sum-x span{padding:2px 3px;background:linear-gradient(transparent 52%,#ffe97a 52% 94%,transparent 94%) left center/0% 100% no-repeat;transition:background-size .55s cubic-bezier(.22,.8,.24,1)}
+html body .sum-x:is(:hover,:focus-visible,:active) svg{background:var(--accent);color:#fff;box-shadow:inset 0 0 0 1.5px var(--accent)}
+html body .sum-x:active svg{scale:.95}
+.sum-x:is(:hover,:focus-visible,:active) span{background-size:100% 100%}
+.sum-body{overflow-y:auto;overscroll-behavior:contain;padding:14px 32px 18px}
+html body .sum p{margin:0;font-size:15.5px;line-height:1.55}
+html body .sum p.sum-lead{font-size:17px;margin-bottom:14px}
+.sum-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 28px}
+.sum-grid .wide{grid-column:1/-1}
+html body .sum h3{margin:0 0 4px;font:400 20px/1.2 "Gambarino",serif;color:var(--accent)}
+html body .sum ul{margin:0;padding:0;list-style:none}
+.sum-grid .wide ul{columns:2;column-gap:28px}
+html body .sum li{position:relative;margin:0 0 3px;padding-left:17px;font-size:15.5px;line-height:1.45;break-inside:avoid}
+.sum li:before{content:"";position:absolute;left:0;top:.52em;width:7px;height:7px;border-radius:50%;background:var(--pink)}
+.sum-now{margin-top:16px;padding:12px 18px;background:#eceefb;border-radius:6px}
+html body .sum dl{margin:0 0 10px}
+.sum dl div{display:flex;gap:12px;align-items:baseline;margin:3px 0}
+.sum dt{flex:0 0 140px;font-weight:700;font-size:14px}
+.sum dt:before{content:"";display:inline-block;width:9px;height:9px;margin-right:8px;border-radius:50%;background:#1f9d63}
+.sum dt[data-s="I"]:before{background:#e39a17}
+.sum dt[data-s="D"]:before{background:#9296b8}
+html body .sum dd{margin:0;font-size:15px;line-height:1.45}
+.sum-foot{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:14px}
+html body .sum-go{min-height:46px;padding:10px 20px;border:1.5px solid var(--accent);border-radius:6px;background:transparent;color:var(--accent);font:600 15.5px/1 "Supreme",sans-serif;cursor:pointer}
+.sum-foot a{color:var(--accent);font-weight:600;font-size:15.5px}
+
+.sum-top{display:flex;gap:24px;align-items:flex-start}
+.sum-top p{flex:1}
+.sum-photo{flex:0 0 250px;margin:0 0 14px;padding:7px;background:#fff;box-shadow:0 8px 20px -10px rgba(20,24,90,.45);rotate:1.6deg}
+.sum-photo img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+html body .sum ul.sum-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:2px 0 18px}
+html body .sum ul.sum-facts li{display:flex;flex-direction:column;gap:2px;margin:0;padding:11px 14px;background:#eceefb;border-radius:6px}
+html body .sum ul.sum-facts li:before{display:none}
+.sum-facts b{font:400 30px/1.05 "Gambarino",serif;color:var(--accent)}
+.sum-facts span{font-size:13.5px;line-height:1.35}
+.sum-learned{margin-top:16px}
+.sum-sheet{display:flex;flex-direction:column;min-height:0}
+
+/* laptop: the summary is a sheet of paper, taped at the top, that you can read down like a page */
+@media (min-width:641px){
+ html body dialog.sum{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;background:transparent;box-shadow:none;border-radius:0;overflow-y:auto;overscroll-behavior:contain}
+ html body dialog.sum[open]{display:block}
+ .sum-sheet{position:relative;box-sizing:border-box;width:min(820px,calc(100% - 48px));margin:44px auto 56px;background:var(--paper);border-radius:3px;box-shadow:0 30px 70px -20px rgba(10,12,50,.55);padding-top:14px}
+ .sum-sheet:before{content:"";position:absolute;z-index:3;top:-15px;left:50%;width:132px;height:32px;margin-left:-66px;rotate:-3deg;background:repeating-linear-gradient(90deg,#fff0 0 5px,#ffffff24 5px 6px),linear-gradient(#ead9a8e6,#e0cb92de);clip-path:polygon(0 10%,5% 0,100% 4%,95% 24%,100% 44%,95% 66%,100% 96%,4% 100%,0 80%,5% 60%,0 40%,5% 24%)}
+ .sum-head{position:sticky;top:0;z-index:2;background:var(--paper);padding:14px 44px 12px}
+ .sum-body{overflow:visible;padding:20px 44px 34px}
+}
+
+@media (max-width:640px){
+ .sum-photo{display:none}
+ html body .sum ul.sum-facts{gap:8px}
+ html body .sum ul.sum-facts li{padding:9px 10px}
+ .sum-facts b{font-size:24px}
+ .sum-facts span{font-size:12px}
+ html body dialog.sum{width:100vw;max-height:92vh;max-height:92dvh;margin:auto 0 0;border-radius:16px 16px 0 0}
+ .sum-head{padding:14px 18px 12px}
+ html body .sum h2{font-size:26px}
+ .sum-body{padding:16px 18px 28px}
+ .sum-grid{grid-template-columns:1fr}
+ .sum-grid .wide ul{columns:1}
+ .sum dl div{flex-direction:column;gap:2px}
+ .sum dt{flex:none}
+ html body .sum-open-btn,html body .sum-go{width:100%;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){html body dialog.sum[open],html body dialog.sum.closing{animation:none}html body .sum-open-btn{transition:none}}
