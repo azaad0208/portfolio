@@ -34,7 +34,7 @@
 <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Caveat:wght@600&family=Pixelify+Sans:wght@500;700&family=Space+Grotesk:wght@400;500;700&family=Unbounded:wght@500;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="home/home.min.css?v=1.1.59">
+<link rel="stylesheet" href="home/home.min.css?v=1.1.67">
 <link rel="stylesheet" href="home/book-phone.css?v=1.1.29">
 <link rel="stylesheet" href="home/fixes.css?v=1.1.52">
 <link rel="stylesheet" href="home/xmas.css?v=1.1.42">
@@ -128,7 +128,7 @@ html.booting #loadscreen.done{opacity:0;visibility:hidden;pointer-events:none}
   <div class="wrap">
     <div class="trail-only roadgrid">
       <h2>The road so far</h2>
-      <p class="lead">Scroll to ride it. Each stop lights up.</p>
+      <p class="lead">I started in 3D and VFX, then moved into product design.</p>
       <div class="road" id="road">
         <svg viewBox="0 0 120 1000" preserveAspectRatio="none" aria-hidden="true">
           <path d="M58 0C100 130 20 230 58 350S96 580 58 700 30 900 58 1000" fill="none" stroke="var(--line)" stroke-width="10"/>
@@ -172,7 +172,7 @@ html.booting #loadscreen.done{opacity:0;visibility:hidden;pointer-events:none}
   <div class="wrap">
     <div class="trail-only">
       <h2>Off the clock</h2>
-      <p class="lead">Tap a photo to turn it over.</p>
+      <p class="lead">Bike rides, new places and slow tea stops. This is me after work.</p>
       <div class="line" id="line"></div>
       <div class="pocket" id="pocket"></div>
     </div>
@@ -183,9 +183,10 @@ html.booting #loadscreen.done{opacity:0;visibility:hidden;pointer-events:none}
   <div class="camp trail-only">
     <div class="wrap">
       <h2>Send me a postcard</h2>
-      <p class="lead">The ride ends at a campfire. Write a line and it opens in your email.</p>
-      <form class="postcard" id="postcard">
-        <div class="left"><label for="msg">Dear Abhishek,</label><textarea id="msg" rows="5" placeholder="Tell me what you are building, or just say hi..."></textarea><button type="submit">Post it</button></div>
+      <p class="lead">The ride ends at a campfire. Write a line and post it right here.</p>
+      <form class="postcard" id="postcard" name="postcard" method="POST" data-netlify="true" netlify-honeypot="company">
+        <input type="hidden" name="form-name" value="postcard"><input type="hidden" name="subject" value="A postcard from your portfolio"><p hidden><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off"></label></p>
+        <div class="left"><label for="msg">Hi Abhishek,</label><textarea id="msg" name="message" rows="5" required placeholder="Tell me what you are building, or just say hi..."></textarea><div class="from"><input name="name" required autocomplete="name" placeholder="Your name" aria-label="Your name"><input name="email" type="email" required autocomplete="email" placeholder="Your email" aria-label="Your email"></div><button type="submit">Post it</button><p class="sendnote" role="alert" hidden></p></div>
         <div class="right"><span class="stampbox" aria-hidden="true">Bengaluru</span><p>To: Abhishek Bhowmick<br><a href="mailto:abcreativeux@gmail.com">abcreativeux@gmail.com</a><br><a href="tel:+91-9892308320">+91-9892308320</a></p><p class="links"><a href="https://www.linkedin.com/in/abhishek-bhowmick02/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://www.behance.net/abhishebhoumic" target="_blank" rel="noopener noreferrer">Behance</a><a href="https://wa.me/919892308320" target="_blank" rel="noopener noreferrer">WhatsApp</a></p></div>
       </form>
     </div>
@@ -197,8 +198,8 @@ html.booting #loadscreen.done{opacity:0;visibility:hidden;pointer-events:none}
   </div>
 </footer>
 <nav class="dock2" aria-label="Sections"><a href="#top">Top</a><a href="#journey" class="trail-only">Experience</a><a href="#work">Work</a><a href="#stack">Tools</a><a href="#me">About</a><a href="#contact">Contact</a></nav>
-<script src="home/board-10.js?v=1.1.58"></script>
-<script src="home/board-17.js?v=1.1.58"></script>
+<script src="home/board-10.js?v=1.1.72"></script>
+<script src="home/board-17.js?v=1.1.60"></script>
 <script src="home/book-phone.js?v=1.1.36"></script>
 <script src="home/book-desktop.js?v=1.1.36"></script>
 <script>dispatchEvent(new Event('site-built'))</script>

@@ -262,7 +262,7 @@ $$('#pocket>div').forEach(d=>tilt(d,9,'paper'));
 
 /* ---------- footer: the postcard first, the camp closes the page ---------- */
 const camp=$('.camp'),form=$('#postcard');
-const writing=el(`<div class="writing"><h2>Send me a postcard</h2><p class="lead">Write a line and it opens in your email.</p><div class="cardwrap" id="cardwrap"></div></div>`);
+const writing=el(`<div class="writing"><h2>Send me a postcard</h2><p class="lead">Write a line and post it right here.</p><div class="cardwrap" id="cardwrap"></div></div>`);
 form.querySelector('.stampbox').outerHTML=`<span class="stampbox" aria-hidden="true"><svg viewBox="0 0 80 96"><rect width="80" height="96" fill="#bfe0ff"/><circle cx="62" cy="20" r="9" fill="#ffd23f"/><path d="M0 70h80v26H0Z" fill="#6f9f4e"/><g fill="#fff3dc" stroke="#7a4a2a" stroke-width="1"><path d="M8 66h64v8H8zM14 48h52v18H14z"/><path d="M26 40h28v8H26z"/><path d="M32 40c0-14 16-14 16 0Z"/><path d="M15 48c0-8 11-8 11 0ZM54 48c0-8 11-8 11 0Z"/></g><path d="M40 29v-8m0 0 6 2-6 2" stroke="#d4202c" stroke-width="1.4" fill="#d4202c"/><g stroke="#7a4a2a" stroke-width="2"><path d="M20 66V52M27 66V52M34 66V52M40 66V52M46 66V52M53 66V52M60 66V52"/></g><g fill="#ff8cc6"><circle cx="9" cy="76" r="6"/><circle cx="71" cy="76" r="6"/></g><path d="M6 80h68" stroke="#4f7f38" stroke-width="3"/></svg><b>BENGALURU</b></span>`;
 writing.querySelector('#cardwrap').append(form);
 const scene=el(`<div class="campsite" id="campsite">

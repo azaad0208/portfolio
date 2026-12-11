@@ -266,3 +266,62 @@ html[data-world="trail"] body .linewrap{position:relative}
 html[data-world="trail"] body .line{padding-bottom:84px;margin-bottom:-44px}
 /* wide screens: photos fade in and out at the two ends instead of being cut by a hard edge */
 @media(min-width:761px){html[data-world="trail"] body .line{-webkit-mask-image:linear-gradient(90deg,transparent,#000 84px,#000 calc(100% - 84px),transparent);mask-image:linear-gradient(90deg,transparent,#000 84px,#000 calc(100% - 84px),transparent)}}
+/* postcard: name and email, sending, envelope */
+html body .postcard .from{display:grid;grid-template-columns:1fr 1.25fr;gap:10px;width:100%}
+html body .postcard .from input{min-width:0;width:100%;box-sizing:border-box;border:0;border-bottom:1px solid #14185a55;border-radius:0;background:none;padding:6px 0;font:500 16px "Shantell Sans",cursive;color:#14185a}
+html body .postcard .from input:focus{outline:0;border-bottom:2px solid var(--accent)}
+html body .postcard button:disabled{opacity:.6}
+html body .postcard .sendnote{margin:0;font-size:13px;line-height:1.4;color:#a3231f}
+html body .postcard .sendnote a{display:inline;min-height:0;text-decoration:underline}
+html body .cardwrap{position:relative}
+html body .writing{overflow-x:clip}
+html body .cardwrap .postcard.posting{position:relative;z-index:2}
+.env{position:absolute;pointer-events:none;transform-origin:50% 50%}
+.env svg{display:block;width:100%;height:100%;overflow:visible}
+.env.cast{z-index:0;box-shadow:0 22px 34px -12px #16223a4d}
+.env.back{z-index:1}
+.env.front{z-index:3}
+.env.flap{z-index:0;transform-origin:50% 0}
+.env.flap.shut{z-index:4}
+.pcl{position:absolute;left:0;top:0;z-index:2;perspective:1500px;pointer-events:none}
+.pcl .pcl-half{position:absolute;left:0;width:100%;height:50%}
+.pcl .pcl-top{top:0}
+.pcl .pcl-bot{top:50%;transform-origin:50% 0;transform-style:preserve-3d}
+.pcl .pcl-face{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;}
+.pcl .pcl-shadow{position:absolute;inset:0;transform-origin:0 0}
+.pcl .pcl-rear{transform:rotateX(180deg);background:linear-gradient(#f1ecdf,#fffdf8 35%)}
+.pcl.side .pcl-half{top:0;height:100%;width:50%}
+.pcl.side .pcl-top{left:0}
+.pcl.side .pcl-bot{top:0;left:50%;transform-origin:0 50%}
+.pcl.side .pcl-rear{transform:rotateY(180deg);background:linear-gradient(270deg,#f1ecdf,#fffdf8 35%)}
+.shade{position:absolute;z-index:5;opacity:0;pointer-events:none;border-radius:50%;background:radial-gradient(closest-side,#3a1c0a99,#3a1c0a00)}
+.flyer{position:absolute;z-index:5;pointer-events:none;transform-origin:50% 50%}
+.seal{position:absolute;z-index:5;opacity:0;pointer-events:none;filter:drop-shadow(0 3px 3px #3d0a0a66)}
+.stamper{position:absolute;z-index:6;opacity:0;pointer-events:none;transform-origin:50% 100%}
+.seal svg,.stamper svg{display:block;width:100%;height:100%;overflow:visible}
+.flyer .streak{position:absolute;left:96%;width:46%;height:3px;border-radius:9px;background:linear-gradient(90deg,#2b3bd6aa,#2b3bd600);transform-origin:0 50%;opacity:0}
+.flyer .streak:nth-child(1){top:22%;width:34%}
+.flyer .streak:nth-child(2){top:52%;width:58%}
+.flyer .streak:nth-child(3){top:80%;width:28%}
+.trail{position:absolute;z-index:1;height:80px;pointer-events:none}
+.trail svg{display:block;overflow:visible}
+.trail path{fill:none;stroke:#8a93c9;stroke-width:3;stroke-linecap:round;stroke-dasharray:3 13}
+.sentnote .tick{width:112px;height:112px;overflow:visible;fill:none;stroke-linecap:round;stroke-linejoin:round;margin-bottom:-14px}
+.sentnote .tick .badge{transform-origin:60px 60px;animation:tk-pop .7s cubic-bezier(.3,.7,.4,1) both}
+.sentnote .tick .badge circle{fill:var(--accent)}
+.sentnote .tick .badge path{stroke:#fff;stroke-width:6;stroke-dasharray:44;animation:tk-draw .42s .3s cubic-bezier(.6,0,.2,1) both}
+.sentnote .tick .ring{stroke:var(--accent);stroke-width:3;opacity:0;transform-origin:60px 60px;animation:tk-ring .8s .42s cubic-bezier(.15,.7,.3,1) both}
+.sentnote .tick .sparks path{stroke:var(--accent);stroke-width:3.5;stroke-dasharray:10 20;stroke-dashoffset:11;animation:tk-spark .6s .46s cubic-bezier(.2,.7,.3,1) both}
+.sentnote h3,.sentnote p,.sentnote button{animation:tk-rise .55s cubic-bezier(.2,.8,.25,1) both}
+.sentnote h3{animation-delay:.38s}.sentnote p{animation-delay:.48s}.sentnote button{animation-delay:.58s}
+@keyframes tk-pop{0%{transform:scale(0)}55%{transform:scale(1.14)}75%{transform:scale(.95)}100%{transform:scale(1)}}
+@keyframes tk-draw{0%{stroke-dashoffset:44;opacity:0}8%{opacity:1}100%{stroke-dashoffset:0;opacity:1}}
+@keyframes tk-ring{0%{opacity:.6;transform:scale(1)}100%{opacity:0;transform:scale(1.75)}}
+@keyframes tk-spark{from{stroke-dashoffset:11}to{stroke-dashoffset:-11}}
+@keyframes tk-rise{from{opacity:0;translate:0 14px}}
+@media(prefers-reduced-motion:reduce){.sentnote *{animation:none!important}}
+.sentnote{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:10px;text-align:center;padding:16px}
+html body .sentnote h3{margin:0;font:600 clamp(24px,3vw,34px)/1.2 "Shantell Sans",cursive;color:#14185a}
+html body .sentnote p{margin:0;color:#3c4066}
+html body .sentnote button{margin-top:6px;background:none;border:1.5px solid #14185a;color:#14185a;border-radius:99px;padding:10px 24px;font-weight:700;cursor:pointer}
+@media(max-width:760px){html body .postcard .from{grid-template-columns:minmax(0,1fr);gap:4px}}
