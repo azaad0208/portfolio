@@ -204,7 +204,7 @@ const more=[
  ['The link between my design files and my code.','Design-to-code work where Claude Code gets the context it needs','Start with read-only access.'],
  ['Where I make 3D for my designs. I used Maya in my earlier years, and it is Blender now.','3D mockups, icons and hero scenes','Check the shape before the details.']
 ];
-$('#stack .trail-only .wrap').innerHTML=`<h2>Tools on my shelf</h2><p class="lead">Each book is a tool I work with. Pull one off the shelf and read it.</p>
+$('#stack .trail-only .wrap').innerHTML=`<h2>Tools on my shelf</h2><p class="lead">Each book is a tool I work with. Pull one off the shelf to see how I use it.</p>
 <div class="library">
  <div class="casewrap"><canvas id="shelfcanvas" aria-label="A wooden bookcase with one hardcover book for each tool, and small toy figures"></canvas>
   <div class="chips" role="group" aria-label="Tools">${kit.map((k,i)=>`<button data-i="${i}" aria-pressed="false">${k[0]}</button>`).join('')}</div></div>
