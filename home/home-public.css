@@ -20,7 +20,7 @@ html body .signs .pinned img,html body .signs .pinned:hover img{scale:1;transiti
 html body .line .snap .face.a{background:#fff;padding:9px 9px 0;box-sizing:border-box;display:flex;flex-direction:column;align-items:center}
 html body .line .snap .face.a img{display:block;width:100%;height:auto;flex:1 1 0;min-height:0;margin:0;object-fit:cover;border-radius:2px;-webkit-user-drag:none}
 html body .line .snap .face.a b{font:500 clamp(14px,1.3vw,18px)/1.25 "Shantell Sans","Caveat",cursive;color:#14185a;padding-top:4px;white-space:nowrap}
-html body .line .snap .face.a em{font:normal 11px/1.2 var(--body,inherit);color:#6b6b6b;padding-bottom:7px}
+html body .line .snap .face.a em{font:normal 12px/1.2 var(--body,inherit);color:#6b6b6b;padding-bottom:7px}
 /* See more */
 .seemore{margin:34px 0 0;text-align:center}
 .seemore button{background:none;border:0;padding:6px 4px;font:600 17px/1.2 var(--body,inherit);color:var(--accent);cursor:pointer;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1.5px}

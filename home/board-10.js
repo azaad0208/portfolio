@@ -103,19 +103,19 @@ $('#patches').innerHTML=tools.map((t,i)=>`<button data-i="${i}" aria-pressed="fa
 function rib(i){const t=tools[i];$$('#patches button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==i));const c=$('#ribinfo');c.innerHTML=`${ico(t[0])}<h3>${t[0]}</h3><p class="for">${t[2]}</p><dl><dt>How I use it</dt><dd>${t[3]}.</dd><dt>Why it is in the bag</dt><dd>${t[4]}.</dd><dt>Seen in</dt><dd>${t[5]}</dd></dl>`;c.classList.remove('out');void c.offsetWidth;c.classList.add('out')}
 $('#patches').onclick=e=>{const b=e.target.closest('button');if(b){rib(+b.dataset.i);sfx.paper()}};$$('#patches button').forEach(b=>tilt(b,14));rib(0);
 /* the clothes line in the light theme (board-17) uses these */
-/* file in img/offclock, name on the front, line on the back, wide card, crop focus, full place on the back */
+/* file in img/offclock, place on the front, line on the back, wide card, crop focus, full place on the back, title on the front */
 const trips=[
- ['lake','Nainital','Boats, ducks and one purple tree.',0,'70% 50%','Nainital'],
- ['scuba','Andaman','Under the sea, meeting clownfish.',1,'50% 55%','Andaman'],
- ['manikaran','Manikaran','Hot springs steaming beside a cold river.',0,'50% 60%','Manikaran, Kasol'],
- ['panchgani','Panchgani','A blue lake between brown hills.',1,'50% 55%','Panchgani, Mahabaleshwar'],
- ['bike','Parvati Valley','The Thunderbird taking a break.',0,'50% 62%','Parvati Valley, Himachal Pradesh'],
- ['maheshwar','Maheshwar','Old stone, carved all over.',0,'50% 68%','Maheshwar, Madhya Pradesh'],
- ['monsoon','Mumbai','A monsoon ride. Wet road, loud green.',1,'50% 55%','Mumbai'],
- ['evening','Bengaluru','An evening out, lights on, sky still blue.',0,'50% 75%','Bengaluru'],
- ['cliff','Nandi Hills','Sun going down behind the haze.',0,'75% 50%','Nandi Hills, Bengaluru'],
- ['trees','Rishikesh','Evening sun through the trees.',0,'50% 50%','Rishikesh, Uttarakhand'],
- ['shadow','My shadow','Same everywhere I go.',0,'50% 30%','My shadow']
+ ['lake','Nainital','Boats, ducks and one purple tree.',0,'70% 50%','Nainital','By the lake'],
+ ['scuba','Andaman','Meeting clownfish face to face.',1,'50% 55%','Andaman','Under the sea'],
+ ['manikaran','Manikaran','Steam rising beside a cold river.',0,'50% 60%','Manikaran, Kasol','Hot springs'],
+ ['panchgani','Panchgani','Farms, water and flat-topped mountains.',1,'50% 55%','Panchgani, Mahabaleshwar','Between the hills'],
+ ['bike','Parvati Valley','The Thunderbird taking a break.',0,'50% 62%','Parvati Valley, Himachal Pradesh','On the road'],
+ ['maheshwar','Maheshwar','Every bit of the stone is carved.',0,'50% 68%','Maheshwar, Madhya Pradesh','Old temple'],
+ ['monsoon','Mumbai','Wet road, loud green.',1,'50% 55%','Mumbai','Monsoon ride'],
+ ['evening','Bengaluru','Lights on, sky still blue.',0,'50% 75%','Bengaluru','Food stop'],
+ ['cliff','Nandi Hills','An orange sky through the haze.',0,'75% 50%','Nandi Hills, Bengaluru','Sunset point'],
+ ['trees','Rishikesh','Bare branches and a tiny red sun.',0,'50% 50%','Rishikesh, Uttarakhand','Through the trees'],
+ ['shadow','Anywhere','It never skips a trip.',0,'50% 30%','Anywhere','My shadow']
 ];
 
 $('#pocket').innerHTML=[['On the road','Bike trips, and noticing how people find their way.'],['On the screen','Games from the cassette days onward.'],['In 3D','Blender and an eye trained on animation.'],['Making things','Small tools and plugins, such as Hive.']].map(x=>`<div><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join('');
