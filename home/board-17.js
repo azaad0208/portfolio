@@ -237,17 +237,17 @@ document.addEventListener('book-pick',e=>{readBook(e.detail);knock(1)});
 readBook(0);
 
 /* ---------- clothes line: real turning, and the whole wire moves together ---------- */
-const turnNotes=stories;
-const funny=['Nothing here yet. You like to move things, don\u2019t you?','Detective mode, huh? Good eye. Nothing yet.','I like the curiosity. Come back soon.','Empty on purpose. The good stuff is cooking.','Hmm, a detective! The photos are still developing.'];
-$('#line').innerHTML=trips.map((t,i)=>`<button class="snap" aria-pressed="false" aria-label="Photo ${i+1}, coming soon. Tap to turn it over"><span class="peg" aria-hidden="true"></span><span class="flip"><span class="face a"><span class="ph"><b>Coming soon</b></span></span><span class="face z"><b>${funny[i]}</b></span></span></button>`).join('');
+/* the line is a loop: the same photos are hung several times over, and the scroll wraps round. Works for any number of photos */
+const PHOTOS=trips.length,SETS=Math.max(3,Math.ceil(Math.max(screen.width,innerWidth)/(PHOTOS*170))+2);
+$('#line').innerHTML=Array.from({length:SETS*PHOTOS},(_,n)=>{const i=n%PHOTOS,real=n>=PHOTOS&&n<PHOTOS*2;const [f,name,note,wide,pos,place]=trips[i];return `<button class="snap${wide?' wide':''}" aria-pressed="false" ${real?`aria-label="${place}. ${note} Tap to turn it over"`:'aria-hidden="true" tabindex="-1"'}><span class="peg" aria-hidden="true"></span><span class="flip"><span class="face a"><img loading="lazy" draggable="false" src="img/offclock/${f}.webp" style="object-position:${pos}" alt=""><b>${name}</b><em>Tap to turn</em></span><span class="face z"><b>${place}</b><span>${note}</span></span></span></button>`}).join('');
 /* ---------- hanging photos: each is a small pendulum, and the wire passes a little of each move along ---------- */
-const cards=$$('.snap').map((node,i)=>({node,rest:[-3,2,-1.5,2.5,-2][i],a:0,v:0,y:0,vy:0,push:0,lift:0}));
+const cards=$$('.snap').map((node,i)=>({node,rest:[-3,2,-1.5,2.5,-2][i%PHOTOS%5],a:0,v:0,y:0,vy:0,push:0,lift:0}));
 const nudge=(i,k)=>{cards[i].v+=k};
 cards.forEach((c,i)=>{const n=c.node;
  n.addEventListener('pointerenter',e=>{const r=n.getBoundingClientRect(),side=(e.clientX-r.left)/r.width-.5;c.lift=-8;nudge(i,side<0?-18:18);if(trail())hiss(.1,.06,2500,900)});
  n.addEventListener('pointermove',e=>{const r=n.getBoundingClientRect();c.push=Math.max(-.5,Math.min(.5,(e.clientX-r.left)/r.width-.5))*-5;c.v+=Math.max(-14,Math.min(14,e.movementX||0))*-.55});
  n.addEventListener('pointerleave',()=>{c.lift=0;c.push=0});
- n.onclick=()=>{n.setAttribute('aria-pressed',n.getAttribute('aria-pressed')!='true');sfx.paper();nudge(i,10);c.vy+=40}});
+ n.onclick=()=>{const on=n.getAttribute('aria-pressed')!='true';cards.forEach((o,k)=>{if(k%PHOTOS==i%PHOTOS)o.node.setAttribute('aria-pressed',on)});sfx.paper();nudge(i,10);c.vy+=40}});
 if(!still){let before=0;const vis=seenBox(cards[0]&&cards[0].node.parentElement);(function swing(ms){requestAnimationFrame(swing);const dt=Math.min(.033,(ms-before)/1000||.016);before=ms;if(!trail()||!vis.v)return;const t=ms/1000;
  cards.forEach((c,i)=>{const near=[cards[i-1],cards[i+1]].filter(Boolean);
   /* gravity pulls to the rest angle, air slows it, the shared wire tugs it toward its neighbours */
@@ -384,11 +384,20 @@ document.addEventListener('reader-state',e=>{const d=e.detail;bar.hidden=!d.open
 /* off the clock: a sagging rope, and photos that rustle against the wall as you scroll */
 const rope=$('#line'),ropeSvg=document.createElementNS('http://www.w3.org/2000/svg','svg');
 ropeSvg.setAttribute('class','rope');ropeSvg.setAttribute('aria-hidden','true');ropeSvg.innerHTML='<path fill="none" stroke="#8a6a47" stroke-width="3.6" stroke-linecap="round"/>';rope.append(ropeSvg);
-function drape(){if(!phone.matches){cards.forEach(c=>c.node.style.marginTop='');return}
- if(!rope.clientWidth)return;ropeSvg.style.width='0';cards.forEach(c=>c.node.style.marginTop='0px');
- const W=rope.scrollWidth,d=58;ropeSvg.style.width=W+'px';ropeSvg.setAttribute('viewBox',`0 0 ${W} 100`);
- ropeSvg.firstChild.setAttribute('d',`M0 14Q${W/2} ${14+2*d} ${W} 14`);
- cards.forEach(c=>{const u=(c.node.offsetLeft+c.node.offsetWidth/2)/W;c.node.style.marginTop=(4*d*u*(1-u))+'px';c.rest=clampTo((1-2*u)*7,5)})}
+/* wide screens keep the one still rope, and the photos slide along it, rising and dipping with the sag */
+const lineWrap=document.createElement('div');lineWrap.className='linewrap';rope.before(lineWrap);lineWrap.append(rope);
+let spots=[];
+function slide(){if(phone.matches||!spots.length)return;const V=rope.clientWidth-28,x=rope.scrollLeft+14;
+ cards.forEach((c,i)=>{const t=(spots[i]-x-V/2)/(V*.4236);c.node.style.marginTop=Math.max(18,38-18*t*t).toFixed(1)+'px'})}
+function drape(){if(!rope.clientWidth)return;ropeSvg.style.width='0';cards.forEach(c=>c.node.style.marginTop='0px');
+ if(!phone.matches){ropeSvg.firstChild.setAttribute('d','');rope.style.minHeight=112+Math.max(...cards.map(c=>c.node.offsetHeight))+'px';spots=cards.map(c=>c.node.offsetLeft+c.node.offsetWidth/2);slide();return}
+ rope.style.minHeight='';
+ /* phones: the rope moves with the photos, one sag for every five, so there is no seam */
+ const W=rope.scrollWidth,first=cards[0].node.offsetLeft,setW=cards[PHOTOS].node.offsetLeft-first;ropeSvg.style.width=W+'px';ropeSvg.setAttribute('viewBox',`0 0 ${W} 100`);
+ const span=setW/Math.max(1,Math.round(PHOTOS/5)),start=first-42;let path='';
+ for(let x=start-span*Math.ceil(start/span);x<W;x+=span)path+=`M${x} 14Q${x+span/2} 130 ${x+span} 14`;
+ ropeSvg.firstChild.setAttribute('d',path);
+ cards.forEach(c=>{const u=(((c.node.offsetLeft+c.node.offsetWidth/2-start)%span)+span)%span/span;c.node.style.marginTop=232*u*(1-u)+'px';c.rest=clampTo((1-2*u)*7,5)})}
 addEventListener('resize',drape);new ResizeObserver(drape).observe(rope);drape();
 if(!still){let lastY=scrollY,lastX=0,rustled=0,before=0,live=false;
  cards.forEach(c=>{c.b=0;c.bv=0});const vis=seenBox(rope);
@@ -396,10 +405,30 @@ if(!still){let lastY=scrollY,lastX=0,rustled=0,before=0,live=false;
   const k=clampTo(d,60);cards.forEach((c,i)=>{c.bv+=k*(1.5+(i%3)*.5);c.v+=k*(i%2?-.28:.28)});
   if(Math.abs(k)>6&&performance.now()-rustled>220){rustled=performance.now();hiss(.09,.035,3200,1400,'bandpass')}};
  addEventListener('scroll',()=>{stir(scrollY-lastY);lastY=scrollY},{passive:true});
- rope.addEventListener('scroll',()=>{stir(rope.scrollLeft-lastX);lastX=rope.scrollLeft},{passive:true});
+ rope.addEventListener('scroll',()=>{const d=rope.scrollLeft-lastX;lastX=rope.scrollLeft;if(Math.abs(d)>2&&Math.abs(d)<300)stir(d)},{passive:true});
  (function flutter(ms){requestAnimationFrame(flutter);const dt=Math.min(.033,(ms-before)/1000||.016);before=ms;if(!vis.v)return;
   if(!phone.matches){if(live){live=false;cards.forEach(c=>c.node.style.transform='')}return}live=true;
   cards.forEach(c=>{c.bv+=(-55*c.b-4.2*c.bv)*dt;c.b=clampTo(c.b+c.bv*dt,22);c.node.style.transform=`perspective(600px) rotateX(${c.b.toFixed(2)}deg)`})})(0)}
+
+/* it drifts by itself and can be swiped or dragged without end; it waits while someone is looking */
+{const vis=seenBox(rope),setW=()=>cards[PHOTOS].node.offsetLeft-cards[0].node.offsetLeft;
+ let pos=-1,before=0,wait=0,over=false,drag=null,dragged=false;
+ const wrap=()=>{const w=setW(),x=rope.scrollLeft;if(w<=0)return;const max=rope.scrollWidth-rope.clientWidth;
+  if(x<w*.5){rope.scrollLeft=x+w;pos=rope.scrollLeft;if(drag)drag.from+=w}else if(x>max-w*.5){rope.scrollLeft=x-w;pos=rope.scrollLeft;if(drag)drag.from-=w}};
+ const hold=()=>{wait=performance.now()+2500};
+ rope.addEventListener('scroll',()=>{wrap();slide()},{passive:true});
+ rope.addEventListener('wheel',hold,{passive:true});rope.addEventListener('touchstart',hold,{passive:true});rope.addEventListener('touchmove',hold,{passive:true});
+ rope.addEventListener('pointerenter',e=>{if(e.pointerType=='mouse')over=true});rope.addEventListener('pointerleave',()=>over=false);
+ rope.addEventListener('pointerdown',e=>{dragged=false;hold();if(e.pointerType=='mouse'&&!e.button)drag={x:e.clientX,from:rope.scrollLeft}});
+ addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x;if(Math.abs(dx)>5)dragged=true;if(dragged){rope.scrollLeft=drag.from-dx;rope.classList.add('dragging')}});
+ addEventListener('pointerup',()=>{if(drag){drag=null;hold();rope.classList.remove('dragging')}});
+ rope.addEventListener('click',e=>{if(dragged){e.stopPropagation();e.preventDefault();dragged=false}},true);
+ (function drift(ms){requestAnimationFrame(drift);const dt=Math.min(.05,(ms-before)/1000||.016);before=ms;
+  const w=setW();if(!vis.v||w<=0)return;
+  if(pos<0){rope.scrollLeft=w;pos=rope.scrollLeft;return}
+  if(still||over||drag||ms<wait||rope.querySelector('[aria-pressed="true"]')||rope.contains(document.activeElement)&&document.activeElement.matches(':focus-visible')){pos=rope.scrollLeft;return}
+  if(Math.abs(rope.scrollLeft-pos)>3)pos=rope.scrollLeft;
+  pos+=28*dt;rope.scrollLeft=pos;wrap()})(0)}
 
 /* the last note under the line */
 {const last=$('#pocket').lastElementChild;last.querySelector('h3').textContent='Always curious';last.querySelector('p').textContent='I like learning new things and trying them out. Some things I build just to satisfy my own curiosity.'}
@@ -578,7 +607,6 @@ document.addEventListener('camp-hit',e=>{if(e.detail!='treesnowonly')return;
  new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting)return;o.disconnect();open()},{threshold:.5}).observe(tome)}
 
 /* off the clock: some prints are upright, some lie flat */
-$$('#line .snap').forEach((n,i)=>{if(i%2)n.classList.add('wide')});
 
 /* ---------- tool books: real marks, and a different cover for every book ---------- */
 Object.assign(logo,{'Figma':'https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/figma/figma-original.svg','Blender':'https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/blender/blender-original.svg'});
