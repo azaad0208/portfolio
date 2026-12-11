@@ -262,3 +262,7 @@ html[data-world="trail"] body .linewrap{position:relative}
  /* a little room at both ends so tilted corners are not cut */
  html[data-world="trail"] body .line{margin-left:-14px;margin-right:-14px;padding-left:14px;padding-right:14px}
 }
+/* room under the photos so a tilting card never has its shadow cut flat */
+html[data-world="trail"] body .line{padding-bottom:84px;margin-bottom:-44px}
+/* wide screens: photos fade in and out at the two ends instead of being cut by a hard edge */
+@media(min-width:761px){html[data-world="trail"] body .line{-webkit-mask-image:linear-gradient(90deg,transparent,#000 84px,#000 calc(100% - 84px),transparent);mask-image:linear-gradient(90deg,transparent,#000 84px,#000 calc(100% - 84px),transparent)}}
