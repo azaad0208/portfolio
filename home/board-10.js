@@ -80,6 +80,10 @@ const barH=()=>root.style.setProperty('--bar',$('.bar').offsetHeight+'px');addEv
 const DEALS={n:'Designing for Deals',img:'img/projects/discount-engine.webp',d:'A discount system for a luxury jewellery store.',url:'https://www.behance.net/gallery/208140321/Designing-for-Deals-A-Simple-Discount-System-Design',lab:'Read the case study on Behance'};
 $('#prints').innerHTML=[builds[0],builds[1],DEALS].map(b=>`<article class="print"><div class="shot"><img loading="lazy" src="${b.img}" alt="${b.n}"></div><div><h3>${b.n}</h3><p class="lead" style="margin-top:10px">${b.d}</p><div class="row">${b.lab?`<a class="btn" href="${b.url}" target="_blank" rel="noopener">${b.lab}</a>`:link(b)}</div></div></article>`).join('');
 $$('#prints .print .shot').forEach(s=>tilt(s,8,'paper'));
+/* a click anywhere on a work card does what its button does */
+$('#prints').addEventListener('click',e=>{const card=e.target.closest('.print'),go=card&&card.querySelector('.row a.btn');
+ if(!go||e.target.closest('a,button')||String(getSelection()))return;
+ if(e.ctrlKey||e.metaKey)window.open(go.href,'_blank','noopener');else go.click()});
 /* ---------- specialities ---------- */
 const seen=['Seen in FitOS.','Seen in Hive.','Seen in Hive.','Part of how I check every flow.'];
 $('#post').innerHTML='<img loading="lazy" class="pole" src="assets/pole.webp" alt=""><img loading="lazy" class="base" src="assets/base.webp" alt="">'+skills.map((s,i)=>`<button aria-pressed="false"><img loading="lazy" src="assets/plank${i+1}.webp" alt=""><span>${s[0]}</span></button>`).join('');

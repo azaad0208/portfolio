@@ -437,7 +437,7 @@ Object.assign(campSays,{
  star:['Make a wish','Did you see that?','What did you wish for?','Blink and you miss it'],
  tent:['Lantern on in the tent','Cosy mode','Five more minutes of sleep','Who left the light on?'],
  tree:['The birds took off','Sorry, birds','That tree felt it'],treerain:['Free shower','Drops shaken off the leaves'],treesnow:['Snow down your neck','Tumbling off the branches'],
- guitar:['Campfire classics','One more song','That chord had feelings','Unplugged, literally','Yes, those are real chords','Sounds like a real guitar, right?'],
+ guitar:['Campfire classics','One more song','That chord had feelings','Yes, those are real chords','Sounds like a real guitar, right?'],
  plop:['Plop. Straight to the bottom','Sank like my Friday energy','That stone chose to swim','No bounce. The fish say hi'],
  season0:['Clear skies again'],season1:['Don’t miss the rainbow'],season2:['Let it snow','Snow day']});
 for(let n=1;n<=7;n++)campSays['skip'+n]=n<3?[`${n} skip${n>1?'s':''}. Warming up`,'A shy little hop']:n<5?[`Nice throw. ${n} skips`,'That was cool',`${n} hops, smooth`]:[`${n} skips! Show off`,`Wow, ${n} hops`,'Lake champion right there'];
