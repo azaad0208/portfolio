@@ -40,7 +40,7 @@ fetch(new URL(p+'.html',base)).then(r=>{if(!r.ok)throw 0;return r.text()}).then(
  const watch=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!still&&!slowNet)e.target.play().catch(()=>{});else e.target.pause()}),{threshold:.35});
  $$('video.work-loop').forEach(v=>{v.muted=true;watch.observe(v)});
  /* a video the visitor started: when it leaves the screen, picture and sound fade away and it pauses where it is */
- const fade=(v,on)=>{cancelAnimationFrame(v._fade);if(!on){if(v._vol!=null){v.volume=v._vol;v._vol=null}v.style.opacity='';return}
+ const fade=(v,on)=>{if(!on){cancelAnimationFrame(v._fade);if(v._vol!=null){v.volume=v._vol;v._vol=null}v.style.opacity='';return}
   if(v.paused||v._vol!=null)return;v._vol=v.volume;const t0=performance.now();
   const step=now=>{const k=Math.max(0,Math.min(1,(now-t0)/700));v.volume=v._vol*(1-k);v.style.opacity=1-.75*k;if(k<1)v._fade=requestAnimationFrame(step);else{v.pause();fade(v,false)}};v._fade=requestAnimationFrame(step)};
  const leave=new IntersectionObserver(es=>es.forEach(e=>fade(e.target,e.intersectionRatio<.35)),{threshold:[0,.35]});
