@@ -277,6 +277,13 @@ const scene=el(`<div class="campsite" id="campsite">
  <p class="bye">Until the next idea. <a href="#top">Back to the top</a></p>
 </div>`);
 camp.replaceChildren(writing,scene);
+/* a small nudge that the camp has sound: the words show for a few seconds, then it shrinks to the speaker.
+   the waves ripple each time the camp comes into view; it goes away once sound is on */
+{const snd=$('.snd'),tip=el('<button type="button" class="soundtip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z" fill="currentColor"/><path class="w1" d="M15.6 9.2a4 4 0 0 1 0 5.6"/><path class="w2" d="M18.3 6.8a7.6 7.6 0 0 1 0 10.4"/></svg><span>Turn sound on</span></button>'),
+ sync=()=>tip.hidden=snd.getAttribute('aria-pressed')=='true';
+ scene.append(tip);tip.onclick=()=>snd.click();new MutationObserver(sync).observe(snd,{attributes:true});sync();
+ let fold=0;new IntersectionObserver(([e])=>{tip.classList.toggle('ping',e.isIntersecting);
+  if(e.isIntersecting&&!fold&&!tip.hidden)fold=setTimeout(()=>tip.classList.add('small'),5000)},{threshold:.4}).observe(scene)}
 tilt($('#cardwrap'),4,'paper');
 
 /* soft sounds made for the camp */
