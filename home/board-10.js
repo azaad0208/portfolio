@@ -15,14 +15,14 @@ const link=b=>b.url?((b.url.startsWith('case')||b.url.startsWith('work/'))?`<a c
 
 /* newest first, from the CV */
 const jobs=[
- ['Oct 2024 to now','UX UI Designer','KrazyBee Services, Bengaluru',['Product design across lending, investments, insurance and operations','UX architecture for secured loans, including Loan Against Property','Two-Wheeler Loans from zero: onboarding, regulatory UX, disbursal','New support ticket system, better phone menu and chatbot journeys'],'Now'],
+ ['Oct 2024 to now','UX UI Designer','KrazyBee Services, Bengaluru',['Product design across lending, investments, insurance and operations','Two-Wheeler Loans and Loan Against Mutual Funds built from zero','UX architecture, onboarding, regulatory UX and disbursal for both, plus Loan Against Property','New support ticket system, better phone menu and chatbot journeys'],'Now'],
  ['May 2022 to Sep 2024','Visual UI Designer','Webkul, Noida',['Marketplace modules for Magento, Shopify, Bagisto, Odoo, Salesforce and WooCommerce','Better discovery, cart, checkout, order tracking and vendor flows','Multi-vendor marketplace, POS, ERP connector and CRM','Reusable patterns used across client builds'],'2022'],
  ['May 2021 to Apr 2022','UX/UI Designer','Wallicon, Lucknow',['A zero to one commerce system for customers, dealers and operations','Dealer onboarding, storefronts and order dashboards','Super admin: dealers, inventory, warehouse, support, delivery','Moved dealers from calls and WhatsApp to one digital flow'],'2021'],
  ['Nov 2020 to Mar 2021','UX/UI Designer','ITLH, Navi Mumbai',['In-house website for web and mobile','Wireframes, prototypes and high fidelity UI','An MVP on a tight timeline, core journeys first','UI components and visual assets, built with developers'],'2020'],
  ['2011 to 2020','3D and VFX Artist','Film and animation',['3D animation and visual effects work','Diploma in 3D Animation and Film Making','Maya and Blender','Where the eye for motion, timing and staging comes from'],'2011']
 ];
 const answers=[
- 'About 5 years 10 months across FinTech, eCommerce and SaaS. Two-Wheeler Loans went from nothing to live; a loan against property line reached 125 Cr+ in its first year.',
+ 'About 5 years 10 months across FinTech, eCommerce and SaaS. Two-Wheeler Loans went from nothing to live; Loan Against Mutual Funds was built from zero; a loan against property line reached 125 Cr+ in its first year.',
  'Hive is my AI design system engineer inside Figma: it makes tokens, builds components, audits and fixes. I also improved chatbot and phone menu journeys for support.',
  'Shared libraries I built and looked after cut training time by 50% and errors by 75%. Hive exports tokens to CSS, SCSS, W3C JSON and Style Dictionary.',
  'A new support ticket flow made the team 25%+ faster. Moving dealers off calls and WhatsApp cut manual work by about 80%. Hive scores system health from 0 to 100.'
