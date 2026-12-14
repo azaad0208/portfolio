@@ -55,7 +55,7 @@ $$('.roadcard').forEach((c,i)=>hang(c,[-.7,.6,-.5,.7,-.6][i],.55));
 const hl=[
  ['Hive','Design system chores, done inside the file.',['Build tokens','Build components','Audit coverage','Free and open source']],
  ['FitOS','One gym, four kinds of people, one live system.',['Owners','Branch managers','Trainers','Members']],
- ['Designing for Deals','Offers that show up where people already buy.',['UX Design','User Research','Discount engine','Admin panel']]
+ ['Design Arcade','Games, inside the design tool.',['Figma plugin','Playable games']]
 ];
 $$('#prints .print').forEach((p,i)=>{const row=p.querySelector('.row');row.insertAdjacentHTML('beforebegin',`<p class="note">${hl[i][1]}</p><p class="flags">${hl[i][2].map(x=>`<span>${x}</span>`).join('')}</p>`);
  const shot=p.querySelector('.shot');shot.insertAdjacentHTML('afterbegin','<i class="washi" aria-hidden="true"></i>')});
@@ -63,11 +63,11 @@ const seeFlags=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.tog
 $$('#prints .flags').forEach(f=>seeFlags.observe(f));
 /* See more: a few more projects, in the same card */
 {const D='img/projects/',more=[
-  {n:'Design Arcade',img:builds[2].img,d:builds[2].d,url:builds[2].url,lab:'Open Design Arcade',note:'Games, inside the design tool.',flags:['Figma plugin','Playable games']},
+  {n:'Designing for Deals',img:D+'discount-engine.webp',d:'A discount system for a luxury jewellery store.',soon:true,note:'Offers that show up where people already buy.',flags:['UX Design','User Research','Discount engine','Admin panel']},
   {n:'Vernac',img:builds[3].img,d:builds[3].d,url:builds[3].url,lab:'Open Vernac',note:'See a layout in another language before build.',flags:['Figma plugin','Indic languages','Overflow check']},
   {n:'Vivid',img:builds[4].img,d:builds[4].d,url:builds[4].url,lab:'Open Vivid',note:'Any image in, a usable palette out.',flags:['Five palette types','Lock and regenerate','PNG, JSON, CSS']}];
  const btn=$('#seemore');btn.onclick=()=>{btn.setAttribute('aria-expanded','true');
-  $('#prints').insertAdjacentHTML('beforeend',more.map(b=>`<article class="print more"><div class="shot"><img loading="lazy" src="${b.img}" alt="${b.n}"></div><div><h3>${b.n}</h3><p class="lead" style="margin-top:10px">${b.d}</p><p class="note">${b.note}</p><p class="flags">${b.flags.map(x=>`<span>${x}</span>`).join('')}</p><div class="row"><a class="btn" href="${b.url}" target="_blank" rel="noopener">${b.lab}</a></div></div></article>`).join(''));
+  $('#prints').insertAdjacentHTML('beforeend',more.map(b=>`<article class="print more"><div class="shot"><img loading="lazy" src="${b.img}" alt="${b.n}"></div><div><h3>${b.n}</h3><p class="lead" style="margin-top:10px">${b.d}</p><p class="note">${b.note}</p><p class="flags">${b.flags.map(x=>`<span>${x}</span>`).join('')}</p><div class="row">${b.soon?'<span class="soon">Coming soon</span>':`<a class="btn" href="${b.url}" target="_blank" rel="noopener">${b.lab}</a>`}</div></div></article>`).join(''));
   $$('#prints .print.more').forEach(p=>{const s=p.querySelector('.shot');s.insertAdjacentHTML('afterbegin','<i class="washi" aria-hidden="true"></i>');tilt(s,8,'paper');const f=p.querySelector('.flags');seeFlags.observe(f)});
   btn.parentElement.hidden=true;sfx.paper&&sfx.paper()}}
 

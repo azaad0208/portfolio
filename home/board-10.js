@@ -77,8 +77,7 @@ $$('.pick').forEach(nav=>nav.onclick=e=>{const b=e.target.closest('button');if(!
 $('#stops').innerHTML=[...jobs].map(j=>`<div class="stop"><em class="flag" aria-hidden="true">${['Now in Bengaluru','Marketplaces','10,000+ dealers','First UX role','Nine years of VFX'][jobs.indexOf(j)]}</em><small>${j[0]}</small><h3>${j[1]}</h3><p>${j[2]}</p><small>${j[3].join('. ')}.</small></div>`).join('');
 const barH=()=>root.style.setProperty('--bar',$('.bar').offsetHeight+'px');addEventListener('resize',barH);barH();
 /* ---------- work ---------- */
-const DEALS={n:'Designing for Deals',img:'img/projects/discount-engine.webp',d:'A discount system for a luxury jewellery store.',url:'https://www.behance.net/gallery/208140321/Designing-for-Deals-A-Simple-Discount-System-Design',lab:'Read the case study on Behance'};
-$('#prints').innerHTML=[builds[0],builds[1],DEALS].map(b=>`<article class="print"><div class="shot"><img loading="lazy" src="${b.img}" alt="${b.n}"></div><div><h3>${b.n}</h3><p class="lead" style="margin-top:10px">${b.d}</p><div class="row">${b.lab?`<a class="btn" href="${b.url}" target="_blank" rel="noopener">${b.lab}</a>`:link(b)}</div></div></article>`).join('');
+$('#prints').innerHTML=[builds[0],builds[1],builds[2]].map(b=>`<article class="print"><div class="shot"><img loading="lazy" src="${b.img}" alt="${b.n}"></div><div><h3>${b.n}</h3><p class="lead" style="margin-top:10px">${b.d}</p><div class="row">${link(b)}</div></div></article>`).join('');
 $$('#prints .print .shot').forEach(s=>tilt(s,8,'paper'));
 /* a click anywhere on a work card does what its button does */
 $('#prints').addEventListener('click',e=>{const card=e.target.closest('.print'),go=card&&card.querySelector('.row a.btn');
