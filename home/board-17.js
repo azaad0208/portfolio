@@ -44,7 +44,7 @@ const roadData=[
  ['Marketplaces','May 2022 to Sep 2024','Visual UI Designer','Webkul, Noida',['Marketplace modules for <mark>6 commerce platforms</mark>','Smoother discovery, cart, checkout and order tracking','Multi-vendor, <mark>POS, ERP and CRM</mark> work','Reusable patterns across client builds']],
  ['My hometown','May 2021 to Apr 2022','UX/UI Designer','Wallicon, Lucknow',['<mark>Zero to one</mark> commerce system','Dealer onboarding, storefronts and order dashboards','Support for <mark>10,000+ dealers</mark>','Calls and WhatsApp became one digital flow']],
  ['First UX role','Nov 2020 to Mar 2021','UX/UI Designer','ITLH, Navi Mumbai',['In-house website for <mark>web and mobile</mark>','Wireframes, prototypes and high fidelity UI','An <mark>MVP on a tight timeline</mark>, core journeys first','Built side by side with developers']],
- ['3D and VFX years','2011 to 2020','3D and VFX Artist','Mumbai',['<mark>3D animation and visual effects</mark> for screen','Worked in <mark>Maya</mark> and Blender','Mostly Mumbai, with some time in Bengaluru','Learned <mark>timing, staging and attention</mark>']]
+ ['3D and VFX years','2011 to 2020','3D and VFX Artist','Mumbai',['Worked on multiple <mark>Hollywood movies</mark>','<mark>3D animated</mark> TV shows, movies and adverts','For <mark>major studios</mark> and production houses','Built an eye for <mark>motion, timing and detail</mark>']]
 ];
 roadData.forEach((d,i)=>jobs[i]=[d[1],d[2],d[3],d[4].map(x=>x.replace(/<\/?mark>/g,'')),jobs[i][4]]);
 $$('#road .rdot').forEach(d=>d.remove());
