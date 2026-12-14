@@ -80,5 +80,14 @@ html body .sum ul.sum-facts li:before{display:none}
  .sum dl div{flex-direction:column;gap:2px}
  .sum dt{flex:none}
  html body .sum-open-btn,html body .sum-go{width:100%;justify-content:center}
+ /* phone: a real bottom sheet, up from the edge and back down, with the same easing as the menu */
+ html body dialog.sum[open]{animation:sum-up .55s cubic-bezier(.22,.8,.2,1)}
+ html body dialog.sum.closing{animation:sum-down .42s cubic-bezier(.45,0,.2,1) forwards}
+ html body dialog.sum[open]::backdrop{animation:sum-dim .55s ease}
+ html body dialog.sum.closing::backdrop{animation:sum-undim .42s ease forwards}
 }
-@media (prefers-reduced-motion:reduce){html body dialog.sum[open],html body dialog.sum.closing{animation:none}html body .sum-open-btn{transition:none}}
+@keyframes sum-up{from{transform:translateY(100%)}}
+@keyframes sum-down{to{transform:translateY(100%)}}
+@keyframes sum-dim{from{opacity:0}}
+@keyframes sum-undim{to{opacity:0}}
+@media (prefers-reduced-motion:reduce){html body dialog.sum[open],html body dialog.sum.closing,html body dialog.sum::backdrop{animation:none!important}html body .sum-open-btn{transition:none}}

@@ -44,7 +44,7 @@ box.innerHTML=`<div class="sum-sheet"><div class="sum-head"><h2 id="sum-title">$
 const open=()=>{box.classList.remove('closing');document.documentElement.classList.add('sum-open');box.showModal();box.scrollTop=box.querySelector('.sum-body').scrollTop=0};
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const close=()=>{if(!box.open||box.classList.contains('closing'))return;box.classList.add('closing');
- setTimeout(()=>{box.close();box.classList.remove('closing');document.documentElement.classList.remove('sum-open')},still?0:220)};
+ setTimeout(()=>{box.close();box.classList.remove('closing');document.documentElement.classList.remove('sum-open')},still?0:matchMedia('(max-width:640px)').matches?420:220)};
 box.querySelector('.sum-x').onclick=box.querySelector('.sum-go').onclick=close;
 box.addEventListener('cancel',e=>{e.preventDefault();close()});
 box.addEventListener('click',e=>{if(e.target===box)close()});
