@@ -1059,13 +1059,17 @@ const fireLight=new THREE.PointLight('#ff8a2a',6,9,1.6);fireLight.position.y=.8;
   if(k=='sky'||k=='orb')act.star(at);else if(k=='tree')act.tree(o);else if(k=='lake')act.lake(p);else act[k]()});
  campC.addEventListener('pointercancel',()=>drag=null);
  let camX=0,lowered=null,viewKey='';const peaks=scene.children.filter(o=>o.userData.peak);
+ const ridge=()=>Math.max(...peaks.map(o=>new THREE.Vector3(o.position.x,o.position.y+o.userData.peak*o.scale.y*.4,o.position.z).project(camera).y)); /* highest mountain top on screen */
  return(t,dt,aspect)=>{clock=t;if(hv-+hour.value>20)hv=+hour.value;hv+=(+hour.value-hv)*(still?1:Math.min(1,dt*3));sky(Math.round(hv*100)/100);if(lowered!==(aspect<.8)){lowered=aspect<.8;const k=lowered?.62:1;peaks.forEach(o=>{o.scale.y=k;o.position.y=o.userData.peak*k/2-.4})}
   const dist=Math.max(10.5,14.8/Math.max(.5,aspect));camX+=((still?0:look*(aspect<.8?3.6:1.4))-camX)*.05;camera.position.set(camX,2.5+(dist-10.5)*.12,dist);camera.lookAt(0,aspect<.8?.05:1.22,0);camera.updateMatrixWorld();
   /* on a phone the buttons can sit over the bottom of the picture: slide the picture up just enough that the fire, tent and bike stay clear above them */
   {const cw=wrap.clientWidth,ch=wrap.clientHeight,btn=wrap.querySelector('.campbtns'),key=aspect<.8?cw+'x'+ch+'x'+(btn?btn.offsetHeight:0):'wide'; /* worked out again only when the size changes */
    if(key!==viewKey){viewKey=key;let shift=0;
     if(aspect<.8&&btn){camera.clearViewOffset();camera.updateProjectionMatrix();const fy=(1-fire.position.clone().project(camera).y)/2*ch,top=btn.getBoundingClientRect().top-wrap.getBoundingClientRect().top;shift=Math.max(0,Math.round(fy+44-top))}
-    if(shift>0)camera.setViewOffset(cw,ch,0,shift,cw,ch);else if(camera.view&&camera.view.enabled){camera.clearViewOffset();camera.updateProjectionMatrix()}}}
+    if(shift>0)camera.setViewOffset(cw,ch,0,shift,cw,ch);else if(camera.view&&camera.view.enabled){camera.clearViewOffset();camera.updateProjectionMatrix()}
+    /* short phones: lower the peaks until there is a strip of open sky under the heading for the sun and moon */
+    if(aspect<.8){let k=.62;const fit=()=>peaks.forEach(o=>{o.scale.y=k;o.position.y=o.userData.peak*k/2-.4});fit();
+     while(k>.36&&(1-ridge())/2*ch<108){k-=.02;fit()}}}}
   scene.fog.near=dist+12;scene.fog.far=dist+52;
   /* how big the fire wants to be: small by day, fuller in the evening, nearly out in rain */
   const hh=hv,base=hh<17?.42:hh<20?.42+(hh-17)/3*.58:hh<27?1:Math.max(.42,1-(hh-27)*.29);
@@ -1100,8 +1104,11 @@ const fireLight=new THREE.PointLight('#ff8a2a',6,9,1.6);fireLight.position.y=.8;
   bulbs.forEach((b,i)=>{b.material.opacity=.2+night*.8;b.scale.setScalar(.34+(still?0:Math.sin(t*2+i)*.03))});starA.forEach(m=>{m.opacity=(season?0:1)*night*(still?1:.25+.75*(.5+.5*Math.sin(t*m.userData.sp+m.userData.ph)))});starB.forEach(m=>{m.opacity=night*(still?1:.2+.8*(.5+.5*Math.sin(t*m.userData.sp*1.4+m.userData.ph)))});
    {const tall=aspect<.8;
   const place=(o,nx,ny,z)=>{const v=new THREE.Vector3(nx,ny,.5).unproject(camera).sub(camera.position);o.position.copy(camera.position).addScaledVector(v,(z-camera.position.z)/v.z)};
-  const arc=Math.sin(Math.PI*orbT),nx=tall?-.7+1.4*orbT:-.86+1.72*orbT,ny=.04+((tall?.6+.09*arc:.33+.4*arc)-.04)*rise;
-  const seen_=Math.min(1,rise*1.8);[sun,moon,...moon.children].forEach(o=>{o.material.transparent=true;o.material.opacity=seen_});halo.material.opacity=.28*rise;
+  const arc=Math.sin(Math.PI*orbT),nx=tall?-.36+.98*orbT:-.86+1.72*orbT,
+  /* phones: the sun and moon travel above the peaks all the way, clear of the hint on the left, and only fade at each end */
+  floor_=tall?Math.min(.66,ridge()+.055):0,
+  ny=tall?floor_+Math.max(.03,.7-floor_)*arc:.04+(.33+.4*arc-.04)*rise;
+  const seen_=Math.min(1,rise*(tall?6:1.8));[sun,moon,...moon.children].forEach(o=>{o.material.transparent=true;o.material.opacity=seen_});halo.material.opacity=.28*rise;
   place(sun,nx,ny,-52);place(moon,nx,ny,-52);halo.position.copy(sun.position);
   const small=(tall?.6:1)*(camera.position.z+52)/(camera.position.z+27);sun.scale.setScalar(small);moon.scale.setScalar(small);halo.scale.setScalar(small);water.uniforms.uSunX.value=nx;
   clouds.forEach((c,i)=>{const [ph,yt0,yw0,z0,sz]=CLOUDS[i],z=-46-(i%4)*1.5,yt=Math.max(yt0,.3),yw=Math.max(yw0,.36),x=((ph+(still?0:t*(.004+(i%4)*.0017)))%1)*2.8-1.4;place(c,x,tall?yt:yw,z);const far_=(camera.position.z-z)/(camera.position.z+25)*sz*(tall?1.05:1);c.scale.set(far_,.6*far_,far_)});

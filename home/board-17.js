@@ -282,7 +282,10 @@ camp.replaceChildren(writing,scene);
 {const snd=$('.snd'),tip=el('<button type="button" class="soundtip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z" fill="currentColor"/><path class="w1" d="M15.6 9.2a4 4 0 0 1 0 5.6"/><path class="w2" d="M18.3 6.8a7.6 7.6 0 0 1 0 10.4"/></svg><span>Turn sound on</span></button>'),
  sync=()=>tip.hidden=snd.getAttribute('aria-pressed')=='true';
  scene.append(tip);tip.onclick=()=>snd.click();new MutationObserver(sync).observe(snd,{attributes:true});sync();
- let fold=0;new IntersectionObserver(([e])=>{tip.classList.toggle('ping',e.isIntersecting);
+ /* keep the folded speaker centred under the Easter egg, wherever each screen size puts the egg (13 = half the speaker) */
+ const line=()=>{const egg=scene.querySelector('.egg'),host=tip.offsetParent;if(!egg||!host)return;const r=egg.getBoundingClientRect();if(r.width)tip.style.right=host.getBoundingClientRect().right-r.left-r.width/2-13+'px'};
+ new ResizeObserver(line).observe(scene);addEventListener('resize',line);addEventListener('load',line);
+ let fold=0;new IntersectionObserver(([e])=>{line();tip.classList.toggle('ping',e.isIntersecting);
   if(e.isIntersecting&&!fold&&!tip.hidden)fold=setTimeout(()=>tip.classList.add('small'),5000)},{threshold:.4}).observe(scene)}
 tilt($('#cardwrap'),4,'paper');
 
