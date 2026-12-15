@@ -16,8 +16,10 @@
   const defs=cols.map((c,i)=>`<radialGradient id="xh${i}"><stop offset="0" stop-color="${c[0]}" stop-opacity=".85"/><stop offset=".3" stop-color="${c[0]}" stop-opacity=".42"/><stop offset="1" stop-color="${c[0]}" stop-opacity="0"/></radialGradient>
    <radialGradient id="xg${i}" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".22" stop-color="${c[1]}"/><stop offset=".62" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[2]}"/></radialGradient>`).join('')+
    `<linearGradient id="xnail" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9edf0"/><stop offset=".55" stop-color="#8d969c"/><stop offset="1" stop-color="#4d555b"/></linearGradient>`;
+  /* rev: how much of the string is laid so far (null = all of it). Santa flies in first and lays it behind him. */
+  let rev=calm?null:0;const geo={};
   const draw=()=>{
-   const W=Math.round(top.clientWidth),pad=14,n=Math.max(2,Math.round((W-pad*2)/230)),sw=(W-pad*2)/n,sag=24,y0=7;
+   const W=Math.round(top.clientWidth),pad=14,n=Math.max(2,Math.round((W-pad*2)/230)),sw=(W-pad*2)/n,sag=24,y0=7;Object.assign(geo,{W,pad,sw,sag,y0});
    let shadow='',wire='',gloss='',halos='',bulbs='',nails='',i=0;
    for(let k=0;k<=n;k++){const x=pad+k*sw;nails+=`<g transform="translate(${x.toFixed(1)} ${y0})"><circle r="6.5" fill="#000" opacity=".1" cy="2"/><circle r="4.4" fill="url(#xnail)"/><circle r="1.5" cx="-1.1" cy="-1.2" fill="#fff" opacity=".85"/></g>`}
    for(let k=0;k<n;k++){const x0=pad+k*sw,x1=x0+sw,xm=x0+sw/2,cy=y0+sag*2,d=`M${x0.toFixed(1)} ${y0}Q${xm.toFixed(1)} ${cy} ${x1.toFixed(1)} ${y0}`;
@@ -26,17 +28,83 @@
     for(let j=1;j<cnt;j++){const t=j/cnt,u=1-t,x=u*u*x0+2*u*t*xm+t*t*x1,y=u*u*y0+2*u*t*cy+t*t*y0,dx=2*u*(xm-x0)+2*t*(x1-xm),dy=2*u*(cy-y0)+2*t*(y0-cy),ang=Math.atan2(dy,dx)*180/Math.PI,c=i%5,ph=((i*.53)%3).toFixed(2),dur=(1.9+(i%4)*.45).toFixed(2);
      halos+=`<circle class="xh" cx="${x.toFixed(1)}" cy="${(y+8).toFixed(1)}" r="21" fill="url(#xh${c})" style="animation-delay:-${ph}s;animation-duration:${dur}s"/>`;
      bulbs+=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${ang.toFixed(1)})"><g transform="rotate(0)"><rect x="-2.6" y="-1" width="5.2" height="6" rx="1.2" fill="#1c3a28"/><rect x="-2.6" y="1.6" width="5.2" height=".9" fill="#0d2217" opacity=".6"/><path class="xg" d="M-2.6 5Q-6.2 9.4-4.6 13.4Q-3 17 0 17Q3 17 4.6 13.4Q6.2 9.4 2.6 5Z" fill="url(#xg${c})" style="animation-delay:-${ph}s;animation-duration:${dur}s"/><ellipse cx="-1.8" cy="9" rx="1" ry="2.4" fill="#fff" opacity=".8" transform="rotate(12 -1.8 9)"/></g></g>`;i++}}
-   box.innerHTML=`<svg width="${W}" height="64" viewBox="0 0 ${W} 64"><defs>${defs}</defs>
+   box.innerHTML=`<svg width="${W}" height="64" viewBox="0 0 ${W} 64"><defs>${defs}<clipPath id="xrev"><rect id="xrevr" x="0" y="0" width="${rev===null?W:Math.max(0,rev)}" height="64"/></clipPath></defs><g${rev===null?'':' clip-path="url(#xrev)"'}>
     <g fill="none" stroke="#000" stroke-opacity=".13" stroke-width="3" stroke-linecap="round">${shadow}</g>
     <g fill="none" stroke="#173222" stroke-width="2.4" stroke-linecap="round">${wire}</g>
     <g fill="none" stroke="#5f9575" stroke-opacity=".7" stroke-width=".8" stroke-linecap="round">${gloss}</g>
-    ${halos}${bulbs}${nails}</svg>`};
+    ${halos}${bulbs}${nails}</g></svg>`};
+  /* Two elves run in from the left carrying the string of lights: the first one holds the cord that lays the lights, the second flicks pixie dust. A third elf hangs from the new wire by both hands and swings along behind them. They have soft shadows, puff a little dust when their boots land and leave a trail of sparkles, like the pointer does. All are Blender renders, 8 frame loops. */
+  const EH={"a":[[[78,155],[146,167]],[[78,160],[146,172]],[[78,165],[146,176]],[[78,160],[146,172]],[[78,155],[146,167]],[[78,160],[146,172]],[[78,165],[146,176]],[[78,160],[146,172]]],"t":[[[78,155],[140,189]],[[78,160],[144,182]],[[78,165],[147,167]],[[78,160],[146,149]],[[78,155],[144,138]],[[78,160],[147,160]],[[78,165],[145,185]],[[78,160],[140,192]]],"h":[[[111,93],[113,101]],[[111,89],[112,105]],[[112,88],[112,106]],[[111,89],[112,105]],[[111,93],[113,101]],[[112,97],[113,97]],[[112,99],[112,95]],[[112,97],[113,97]]]};
+  /* pixie dust: each speck is a four point star or a round glitter dot with its own soft glow, in gold, rose, sky and lilac */
+  const GL=[['255,214,90','#e9a400','#ffd23f'],['255,150,205','#d9468f','#ff8ac8'],['130,210,255','#3a96e0','#7fd0ff'],['190,160,255','#7a56d6','#b9a0ff'],['255,236,160','#e9a400','#fff0a8']];
+  const SPARK=GL.map(c=>[`url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 1 14.2 9.8 23 12 14.2 14.2 12 23 9.8 14.2 1 12 9.8 9.8Z' fill='${c[2].replace('#','%23')}' stroke='${c[1].replace('#','%23')}' stroke-width='1.1' stroke-linejoin='round'/></svg>")`,`url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><circle cx='12' cy='12' r='5.5' fill='${c[2].replace('#','%23')}' stroke='${c[1].replace('#','%23')}' stroke-width='1.1'/></svg>")`,c[0]]);
+  const fly=()=>new Promise(done=>{
+   const finish=()=>{rev=null;draw();done()};
+   const imgs=['a','t','h'].map(k=>{const i=new Image();i.src=`assets/xmas/elf-${k}.webp?v=2`;return i});
+   Promise.all(imgs.map(i=>i.decode().catch(()=>0))).then(()=>{
+    if(!imgs[0].naturalWidth)return finish();
+    /* the elves stay in the strip above the headline, so they never cover any text: size and height come from where the headline starts */
+    const hl=document.getElementById('headline'),avail=hl?hl.getBoundingClientRect().top-top.getBoundingClientRect().top:80,s=Math.max(.3,Math.min(.9,(avail-10)/114.5)),SW=112*s,SH=156*s,S=122*s,gw=S+SW,ty=3-44/312*SH,K=SW/224,KY=SH/312,floor=ty+273/312*SH;
+    const hs=s*.85,SWh=112*hs,SHh=156*hs,Kh=SWh/224,KYh=SHh/312;
+    const layer=document.createElement('div');layer.className='xm-fly';layer.setAttribute('aria-hidden','true');
+    const defsE=[0,1,2,3].map(i=>`<radialGradient id="xeh${i}"><stop offset="0" stop-color="${cols[i][0]}" stop-opacity=".8"/><stop offset="1" stop-color="${cols[i][0]}" stop-opacity="0"/></radialGradient><radialGradient id="xeg${i}" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".25" stop-color="${cols[i][1]}"/><stop offset=".62" stop-color="${cols[i][0]}"/><stop offset="1" stop-color="${cols[i][2]}"/></radialGradient>`).join('')+`<radialGradient id="xsh"><stop offset="0" stop-color="#1b1b4a" stop-opacity=".26"/><stop offset=".45" stop-color="#1b1b4a" stop-opacity=".12"/><stop offset="1" stop-color="#1b1b4a" stop-opacity="0"/></radialGradient>`;
+    const bulb=i=>`<g class="eb"><circle class="xh" r="${14*s}" cy="${6*s}" fill="url(#xeh${i})" style="animation-delay:-${(i*.7).toFixed(1)}s"/><g transform="scale(${s*.8})"><rect x="-2.6" y="-1" width="5.2" height="6" rx="1.2" fill="#1c3a28"/><path class="xg" d="M-2.6 5Q-6.2 9.4-4.6 13.4Q-3 17 0 17Q3 17 4.6 13.4Q6.2 9.4 2.6 5Z" fill="url(#xeg${i})" style="animation-delay:-${(i*.7).toFixed(1)}s"/><ellipse cx="-1.8" cy="9" rx="1" ry="2.4" fill="#fff" opacity=".8"/></g></g>`;
+    layer.innerHTML=`<svg class="xm-str" width="100%" height="190"><defs>${defsE}</defs><g class="shs"><ellipse class="sh0" rx="${SW*.4}" ry="${SW*.1}"/><ellipse class="sh1" rx="${SW*.4}" ry="${SW*.1}"/><ellipse class="sh2" rx="${SW*.3}" ry="${SW*.07}" opacity=".6"/></g><path class="cord" d="" fill="none" stroke="#173222" stroke-width="2.2" stroke-linecap="round"/><path class="car" d="" fill="none" stroke="#173222" stroke-width="2.2" stroke-linecap="round"/>${[0,1,2].map(j=>bulb((j+1)%4)).join('')}</svg>`+
+     [['a',SW,SH],['t',SW,SH],['h',SWh,SHh]].map(([k,w,h])=>`<div class="xm-elf" style="width:${w}px;height:${h}px;background-image:url(assets/xmas/elf-${k}.webp?v=2);background-size:${w*8}px ${h}px"></div>`).join('');
+    top.append(layer);
+    const els=[...layer.querySelectorAll('.xm-elf')],cord=layer.querySelector('.cord'),car=layer.querySelector('.car'),bs=[...layer.querySelectorAll('.eb')],shd=[0,1,2].map(i=>layer.querySelector('.sh'+i));
+    const wy=x=>{const t=Math.min(1,Math.max(0,(x-geo.pad)/geo.sw%1||0));return x<geo.pad||x>geo.W-geo.pad?geo.y0:geo.y0+4*geo.sag*t*(1-t)};
+    let live=0;
+    /* pixie dust: a sparkle leaves the hand, floats down a little and fades. It never drops lower than the top of the headline. */
+    /* a speck leaves the hand with a little push, then drifts, sways and twinkles as it fades. It fades away as it falls, so it is gone before it reaches the headline, with no floor to land on. */
+    const spark=(x,y,burst)=>{if(live>95)return;live++;const g=SPARK[Math.floor(Math.random()*SPARK.length)],star=Math.random()<.72,sz=Math.max(7,(7+Math.random()*10)*s*1.7*(star?1:.55)),e=document.createElement('i'),halo=sz*2.6;
+     e.style.cssText=`left:${(x-halo/2).toFixed(1)}px;top:${(y-halo/2).toFixed(1)}px;width:${halo.toFixed(1)}px;height:${halo.toFixed(1)}px;background-image:${g[star?0:1]},radial-gradient(circle,rgba(${g[2]},.5) 0,rgba(${g[2]},.18) 32%,rgba(${g[2]},0) 68%);background-size:${(sz/halo*100).toFixed(0)}% ${(sz/halo*100).toFixed(0)}%,100% 100%;background-position:center,center;background-repeat:no-repeat`;layer.insertBefore(e,layer.querySelector('.xm-elf'));
+     const ang=-Math.PI*(.02+Math.random()*.3),sp=(burst?40:14)+Math.random()*50,vx=Math.cos(ang)*sp*.7+10,vy=Math.sin(ang)*sp,fall=22+Math.random()*34,dur=2400+Math.random()*2600,sway=5+Math.random()*9,ph=Math.random()*6.3,rot=(Math.random()-.5)*200;
+     const kf=[],N=9,fadeY=Math.max(26,(avail-8-y)*.95);for(let i=0;i<=N;i++){const t=i/N,tt=t*dur/1000;let px=vx*tt*(1-t*.55)-t*t*22+Math.sin(ph+t*7)*sway*t,py=vy*tt*(1-t*.6)+fall*tt*t*1.6;py=Math.max(4-y,py);
+      kf.push({transform:`translate(${px.toFixed(1)}px,${py.toFixed(1)}px) rotate(${(rot*t).toFixed(0)}deg) scale(${(i==0?.3:(.55+.55*Math.abs(Math.sin(ph+t*13)))*(1-t*.35)).toFixed(2)})`,opacity:i==0||i==N?0:(.55+.45*Math.abs(Math.sin(ph*2+t*11)))*(t<.7?1:(1-t)/.3)*Math.max(0,1-py/fadeY)**1.3*Math.max(0,Math.min(1,(x+px)/40,(geo.W-x-px)/40))})}
+     e.animate(kf,{duration:dur,easing:'linear',fill:'forwards'}).onfinish=()=>{e.remove();live--}};
+    /* a small puff of dust where a boot lands */
+    const puff=(x,y)=>{if(live>50)return;live++;const sz=11*s+4,e=document.createElement('i');e.className='xm-puff';e.style.cssText=`left:${(x-sz/2).toFixed(1)}px;top:${(y-sz/2).toFixed(1)}px;width:${sz}px;height:${sz*.7}px`;layer.append(e);
+     e.animate([{transform:'translate(0,0) scale(.5)',opacity:.7},{transform:`translate(${-10*s-4}px,${-2*s}px) scale(1.9)`,opacity:0}],{duration:520,easing:'ease-out',fill:'forwards'}).onfinish=()=>{e.remove();live--}};
+    const dist=geo.W+gw+60+170*s,dur=Math.min(8600,Math.max(4800,dist/.2)),t0=performance.now(),last=[-1,-1];
+    const step=now=>{
+     const p=Math.min(1,(now-t0)/dur),X=-gw-20-170*s+p*dist,y=ty+Math.sin(p*Math.PI*3)*1.5,tm=now/1000;
+     const k0=Math.floor((tm*11)%8),k1=Math.floor((tm*11+2.7)%8),k2=Math.floor((tm*11+5)%8),ks=[k0,k1];
+     const xs=[X,X+S];
+     const fd=c=>Math.max(0,Math.min(1,(c+SW*.1)/(SW*.8),(geo.W+SW*.1-c)/(SW*.8))),f=[fd(xs[0]+SW*.5),fd(xs[1]+SW*.5)];
+     [0,1].forEach(i=>{els[i].style.opacity=f[i];shd[i].style.opacity=f[i];els[i].style.transform=`translate(${xs[i].toFixed(1)}px,${y.toFixed(1)}px)`;els[i].style.backgroundPositionX=-ks[i]*SW+'px';
+      shd[i].setAttribute('cx',(xs[i]+SW*.5).toFixed(1));shd[i].setAttribute('cy',(floor+y-ty+1).toFixed(1));
+      if(ks[i]!==last[i]){last[i]=ks[i];if((ks[i]==2||ks[i]==6)&&xs[i]>-SW&&xs[i]<geo.W)puff(xs[i]+SW*.44,floor+y-ty-1)}});
+     const A=EH.a,T=EH.t,Hh=EH.h;
+     const rb=[X+A[k0][0][0]*K,y+A[k0][0][1]*KY],rf=[X+A[k0][1][0]*K,y+A[k0][1][1]*KY];
+     const tb=[X+S+T[k1][0][0]*K,y+T[k1][0][1]*KY],tf=[X+S+T[k1][1][0]*K,y+T[k1][1][1]*KY];
+     /* the thrower flicks the dust when the near hand is up and forward */
+     if(k1>=3&&k1<=5&&tf[0]>0&&tf[0]<geo.W)for(let q=0;q<(k1==4?4:2);q++)spark(tf[0]+6*K,tf[1]-2*KY,1);
+     /* a light sprinkle all the time, so the dust keeps coming */
+     else if(tf[0]>0&&tf[0]<geo.W&&Math.random()<.22)spark(tf[0]+6*K,tf[1]-2*KY);
+     const rx=Math.max(0,rb[0]),wyv=wy(rx);
+     rev=rx;const r=document.getElementById('xrevr');if(r)r.setAttribute('width',rx.toFixed(1));
+     cord.style.opacity=f[0];car.style.opacity=Math.min(f[0],f[1]);bs.forEach(b=>b.style.opacity=Math.min(f[0],f[1]));
+     cord.setAttribute('d',rx>2&&rx<geo.W?`M${rb[0].toFixed(1)} ${rb[1].toFixed(1)}Q${(rb[0]-8).toFixed(1)} ${((rb[1]+wyv)/2).toFixed(1)} ${rx.toFixed(1)} ${wyv.toFixed(1)}`:'');
+     const mx=(rf[0]+tb[0])/2,my=Math.max(rf[1],tb[1])+16*s;
+     car.setAttribute('d',`M${rf[0].toFixed(1)} ${rf[1].toFixed(1)}Q${mx.toFixed(1)} ${my.toFixed(1)} ${tb[0].toFixed(1)} ${tb[1].toFixed(1)}`);
+     bs.forEach((b,j)=>{const t=(j+1)/4,u=1-t;b.setAttribute('transform',`translate(${(u*u*rf[0]+2*u*t*mx+t*t*tb[0]).toFixed(1)} ${(u*u*rf[1]+2*u*t*my+t*t*tb[1]).toFixed(1)})`)});
+     /* the hanging elf holds the new wire with both hands and swings along behind */
+     const gx=rb[0]-82*s,gy=wy(gx)+3*s,gs=[(Hh[k2][0][0]+Hh[k2][1][0])/2,(Hh[k2][0][1]+Hh[k2][1][1])/2];
+     const fh=fd(gx);els[2].style.opacity=fh;shd[2].style.opacity=fh*.6;els[2].style.transform=`translate(${(gx-gs[0]*Kh).toFixed(1)}px,${(gy-gs[1]*KYh).toFixed(1)}px)`;els[2].style.backgroundPositionX=-k2*SWh+'px';
+     shd[2].setAttribute('cx',(gx+Math.sin((k2/8)*Math.PI*2)*6*s).toFixed(1));shd[2].setAttribute('cy',(floor+1).toFixed(1));
+     if(p<1)requestAnimationFrame(step);else{layer.querySelectorAll('.xm-elf,.xm-str').forEach(e=>e.remove());setTimeout(()=>layer.remove(),4600);finish()}
+    };
+    requestAnimationFrame(step);
+   });
+  });
   draw();let w=top.clientWidth;new ResizeObserver(()=>{if(Math.abs(top.clientWidth-w)>2){w=top.clientWidth;draw()}}).observe(top);
-  /* greeting: shows after the loading screen, stays about 6 seconds, then fades out and is removed */
+  /* greeting: shows once Santa has gone, stays about 6 seconds, then fades out and is removed */
   const note=document.createElement('p');note.className='xm-note';note.textContent='Happy holidays from Bengaluru';note.setAttribute('role','status');top.append(note);
   const show=()=>{requestAnimationFrame(()=>note.classList.add('in'));setTimeout(()=>{note.classList.remove('in');setTimeout(()=>note.remove(),900)},6200)};
-  if(!root.classList.contains('booting'))setTimeout(show,900);
-  else{const mo=new MutationObserver(()=>{if(!root.classList.contains('booting')){mo.disconnect();setTimeout(show,900)}});mo.observe(root,{attributes:true,attributeFilter:['class']});setTimeout(()=>{mo.disconnect()},20000)}
+  const begin=()=>{if(calm)setTimeout(show,900);else setTimeout(()=>fly().then(()=>setTimeout(show,500)),700)};
+  if(!root.classList.contains('booting'))begin();
+  else{const mo=new MutationObserver(()=>{if(!root.classList.contains('booting')){mo.disconnect();begin()}});mo.observe(root,{attributes:true,attributeFilter:['class']});setTimeout(()=>{mo.disconnect()},20000)}
  };
 
  /* the pointer leaves a small trail of snowflakes (mouse only, never on touch screens) */

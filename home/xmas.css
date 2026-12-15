@@ -2,6 +2,12 @@
 html.xmas #top{position:relative}
 html.xmas .xm-lights{position:absolute;left:0;right:0;top:0;height:64px;pointer-events:none;z-index:5;overflow:hidden}
 html.xmas .xm-lights svg{display:block}
+html.xmas .xm-fly{position:absolute;left:0;right:0;top:0;height:190px;pointer-events:none;z-index:6;overflow:hidden;overflow-x:clip;overflow-y:visible}
+html.xmas .xm-fly .xm-str{position:absolute;left:0;top:0;display:block;width:100%}
+html.xmas .xm-fly i{position:absolute;display:block;pointer-events:none;background-repeat:no-repeat;background-size:contain;will-change:transform,opacity}
+html.xmas .xm-fly .xm-puff{border-radius:50%;background:radial-gradient(circle,#fffffff2,#ffffff00 72%)}
+html.xmas .xm-fly .shs ellipse{fill:url(#xsh)}
+html.xmas .xm-fly .xm-elf{position:absolute;left:0;top:0;background-repeat:no-repeat;will-change:transform}
 html.xmas .xh{transform-box:fill-box;transform-origin:center;animation:xmHalo 2.4s ease-in-out infinite}
 html.xmas .xg{animation:xmGlass 2.4s ease-in-out infinite}
 @keyframes xmHalo{0%,100%{opacity:.62;transform:scale(.86)}50%{opacity:1;transform:scale(1.12)}}
