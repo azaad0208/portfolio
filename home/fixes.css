@@ -25,10 +25,10 @@ html[data-world="trail"] body #pocket p{font-size:14px;line-height:1.55;color:#5
  /* camp: breathing room between the buttons and "Until the next idea" */
  html body #campsite .campbtns{bottom:176px}
 
- /* bottom bar: every section fits, nothing fades out ("Top" is left to the footer link) */
- html body .dock2 .docklinks{-webkit-mask-image:none;mask-image:none;gap:0;justify-content:safe center}
+ /* bottom bar: about four sections show at once with roomy pills; the row slides as you move down the page, so the next one slides in from the right and the one you left stays faintly visible on the left ("Top" is left to the footer link) */
+ html body .dock2 .docklinks{-webkit-mask-image:linear-gradient(90deg,#0000,#000 var(--ml,0px),#000 calc(100% - var(--mr,0px)),#0000);mask-image:linear-gradient(90deg,#0000,#000 var(--ml,0px),#000 calc(100% - var(--mr,0px)),#0000);gap:0;justify-content:flex-start;scroll-behavior:smooth}
  html body .dock2 .docklinks a[href="#top"]{display:none}
- html body .dock2 .docklinks a{padding:0 6px}
+ html body .dock2 .docklinks a{padding:0 12px;min-width:56px;min-height:38px;justify-content:center} /* shorter and not too narrow, so a short word like Work stays a soft capsule, never a circle */
  html body .dock2 .dockctl{padding-left:4px;gap:2px}
  html body .dock2 .dockctl .daynight{width:44px}
  html body .dock2 .dockctl .soundkey{width:40px;height:40px}

@@ -829,8 +829,10 @@ if(!new URLSearchParams(location.search).has('peek')){
 /* phone: menu, day and night switch and sound live in one slim bar; the menu words slide sideways */
 {const dock=$('.dock2'),box=$('.dockctl'),links=document.createElement('div'),phone=matchMedia('(max-width:760px)');
  links.className='docklinks';links.append(...dock.children);dock.append(links);
- const follow=()=>{const a=links.querySelector('a[aria-current]');if(a&&phone.matches)links.scrollTo({left:a.offsetLeft-links.clientWidth/2+a.offsetWidth/2,behavior:'smooth'})};
- const seat=()=>{(phone.matches?dock:document.body).append(box);dispatchEvent(new Event('resize'));follow()};
+ const follow=()=>{const a=links.querySelector('a[aria-current]');if(a&&phone.matches)links.scrollTo({left:a===links.querySelector('a:not([href="#top"])')?0:Math.max(0,Math.min(links.scrollWidth-links.clientWidth,a.offsetLeft-28)),behavior:'smooth'}) /* on the first word the row sits at the start; on any other word it slides along so that word is fully in view with a little of the word before it peeking in from the left, and never slides further than the end */};
+ /* soft fade only on the side where more words are hidden */
+ const edges=()=>{const m=links.scrollWidth-links.clientWidth;links.style.setProperty('--ml',links.scrollLeft>2?'12px':'0px');links.style.setProperty('--mr',links.scrollLeft<m-2?'12px':'0px')};links.addEventListener('scroll',edges,{passive:true});addEventListener('resize',edges);document.fonts&&document.fonts.ready.then(edges);edges();
+ const seat=()=>{(phone.matches?dock:document.body).append(box);dispatchEvent(new Event('resize'));follow();edges()};
  phone.addEventListener('change',seat);
  /* one pill that glides (and stretches) from tab to tab */
  const pill=document.createElement('i');pill.className='dockpill';pill.setAttribute('aria-hidden','true');links.prepend(pill);links.classList.add('hasPill');let px=-1;
