@@ -1093,13 +1093,17 @@ const fireLight=new THREE.PointLight('#ff8a2a',6,9,1.6);fireLight.position.y=.8;
   engine=Math.max(0,engine-dt);const run=engine>0,wind=Math.min(1,engine/2.5); /* runs 6 s, then winds down slowly over 2.5 s */
   bike.position.y=run&&!still?Math.sin(t*(40+30*wind))*.006*wind:0;lampMats.forEach(l=>l.emissiveIntensity=run?(.4+night*.5)+(4-.4-night*.5)*wind:.4+night*.5);beam.intensity=run?20*wind:0;ray.visible=false;puffs.forEach(p=>p.visible=false);
   lantern.intensity+=((lit?1.7:night*.4)-lantern.intensity)*.12;doorMat.emissiveIntensity+=((lit?1.3:night*.25)-doorMat.emissiveIntensity)*.12;
-  if(xm.tree){const tt=xm.tree,half=Math.tan(camera.fov*Math.PI/360)*camera.aspect*(camera.position.z+.3),left=camX-half,room=left<=-6.4,key=room?'d'+((left-4.75)/2).toFixed(2):'b'; /* room: is there open ground between the screen edge and the tent? */
-   if(tt.key!==key){tt.key=key;if(room){tt.g.position.set((left-4.75)/2,0,-.3);tt.g.scale.setScalar(1.2)}else if(tt.back){tt.g.position.set(tt.back.position.x+.35,0,tt.back.position.z+.7);tt.g.scale.setScalar(tt.back.scale.x)}else tt.g.position.copy(tt.deskPos);
-    /* no tree may overlap the Christmas tree: first put every tree back where it started, then push away any tree whose trunk circle touches this one */
-    for(const o of trees){if(o.g===tt.g)continue;if(!o.home)o.home=o.g.position.clone();o.g.position.copy(o.home)}
-    const me=tt.g.position,mr=.66*tt.g.scale.x;
-    for(const o of trees){if(o.g===tt.g)continue;const p=o.g.position,dx=p.x-me.x,dz=p.z-me.z,d=Math.hypot(dx,dz),need=mr+.66*o.g.scale.x+.25;
-     if(d<need){const k=d<.01?1:need/d,ux=d<.01?-1:dx*k,uz=d<.01?0:dz*k;p.x=me.x+ux;p.z=me.z+uz}}}}
+  if(xm.tree){const tt=xm.tree,half=Math.tan(camera.fov*Math.PI/360)*camera.aspect*(camera.position.z+.3),left=camX-half,room=tt.room===undefined?left<=-6.4:tt.room?left<=-6.1:left<=-6.4,key=room?'d'+((left-4.75)/2).toFixed(2):'b'; /* room: is there open ground between the screen edge and the tent? (it needs a little more space to leave than to enter, so it never flickers at the edge) */
+   if(tt.key!==key){const first=tt.key===undefined,modeChange=!first&&tt.room!==room;tt.key=key;tt.room=room;if(modeChange)tt.slow=1.6; /* the scene changing shape (a phone toolbar hiding, a window resized) must never make trees jump: every tree glides to its new spot */
+    if(room){tt.tp=new THREE.Vector3((left-4.75)/2,0,-.3);tt.ts=1.2}else if(tt.back){tt.tp=new THREE.Vector3(tt.back.position.x+.35,0,tt.back.position.z+.7);tt.ts=tt.back.scale.x}else{tt.tp=tt.deskPos.clone();tt.ts=1.2}
+    /* no tree may overlap the Christmas tree: every other tree aims for its start spot, then is pushed away if its trunk circle touches this one */
+    const me=tt.tp,mr=.66*tt.ts;
+    for(const o of trees){if(o.g===tt.g)continue;if(!o.home)o.home=o.g.position.clone();o.tp=o.home.clone();const p=o.tp,dx=p.x-me.x,dz=p.z-me.z,d=Math.hypot(dx,dz),need=mr+.66*o.g.scale.x+.25;
+     if(d<need){const k=d<.01?1:need/d,ux=d<.01?-1:dx*k,uz=d<.01?0:dz*k;p.x=me.x+ux;p.z=me.z+uz}}
+    if(first||still){tt.g.position.copy(tt.tp);tt.g.scale.setScalar(tt.ts);for(const o of trees)if(o.tp)o.g.position.copy(o.tp)}}
+   window.xmasTreeInfo=()=>({x:+tt.g.position.x.toFixed(3),z:+tt.g.position.z.toFixed(3),room:tt.room,left:+left.toFixed(2),others:trees.filter(o=>o!==tt).slice(0,60).map(o=>o.g.position.x)});
+   tt.slow=Math.max(0,(tt.slow||0)-dt);const e=still?1:1-Math.exp(-dt*(tt.slow>0?3.2:14));
+   if(tt.tp){tt.g.position.lerp(tt.tp,e);tt.g.scale.setScalar(tt.g.scale.x+(tt.ts-tt.g.scale.x)*e);for(const o of trees)if(o.tp&&o.g!==tt.g)o.g.position.lerp(o.tp,e)}}
   if(xm.lights.length){const dk=night,sky_=season==1?.82:1;xm.lights.forEach(l=>{const tw=still?1:.6+.4*Math.sin(t*l.sp+l.ph);l.g.material.opacity=(.16+.84*dk)*sky_*tw*(l.k<1?.7:1);l.g.scale.setScalar((.15+.13*dk)*l.k);if(l.c){l.c.material.opacity=(.3+.7*dk)*tw;l.c.scale.setScalar((.05+.04*dk)*l.k)}});if(xm.star){xm.starGlow.material.opacity=(.3+.7*dk)*sky_*(still?1:.8+.2*Math.sin(t*2.2));xm.star.rotation.y=still?0:Math.sin(t*.9)*.35}}
   bulbs.forEach((b,i)=>{b.material.opacity=.2+night*.8;b.scale.setScalar(.34+(still?0:Math.sin(t*2+i)*.03))});starA.forEach(m=>{m.opacity=(season?0:1)*night*(still?1:.25+.75*(.5+.5*Math.sin(t*m.userData.sp+m.userData.ph)))});starB.forEach(m=>{m.opacity=night*(still?1:.2+.8*(.5+.5*Math.sin(t*m.userData.sp*1.4+m.userData.ph)))});
    {const tall=aspect<.8;
