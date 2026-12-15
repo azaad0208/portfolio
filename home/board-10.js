@@ -35,18 +35,6 @@ const skills=[
  ['Design systems and plugins','Tokens, components and Figma plugins such as Hive.'],
  ['Usability and UX audits','Finding where people get stuck, then proving the fix.']
 ];
-/* name, icon, used for, how, why, seen in. How and why are drafts. */
-const tools=[
- ['Figma','▦','Interface design and design systems','Components and tokens first, then screens','The team can inspect and reuse everything','Hive, Vivid, Vernac'],
- ['Claude Code','⌘','Turning designs into working software','Describe the flow, build in small steps, check each one','I can test a real thing, not a picture of it','Hive'],
- ['Gemini','✦','AI features and exploration','Prompt, compare answers, keep what holds up','Fast way to try an AI behaviour before designing it','Hive, FitOS'],
- ['Cursor','▸','Editing code alongside the design','Small changes with the preview open','Closes the gap between design and build','FitOS'],
- ['ChatGPT','◎','Research notes and wording','Sort notes, draft questions, challenge assumptions','A second reader when working alone','FitOS'],
- ['AI Studio','⚗','Quick AI prototypes','Test a prompt and its limits first','Shows failure cases early','FitOS'],
- ['MCP','⇄','Connecting agents to tools and data','Give the agent only what the task needs','Less copying between apps','Agent workflows'],
- ['Blender','◆','3D models and scenes','Block out, light, render','Comes from my animation years','3D and VFX work']
-];
-
 /* ---------- sound: everything is made here, nothing is downloaded ---------- */
 let ac,on=false,master,noiseBuf;
 function tone(f,d=.08,v=.04,to,type,when=0){if(!on)return;const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+when;o.type=type||(root.dataset.world=='game'?'triangle':'sine');o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(master);o.start(t);o.stop(t+d+.02)}
@@ -97,10 +85,6 @@ function signs(){const r=skillSec.getBoundingClientRect();if(!r.height||root.dat
 $$('#post button').forEach((b,i)=>b.onclick=()=>{if(still)return sign(i);scrollTo({top:skillSec.offsetTop+(skillSec.offsetHeight-innerHeight)*(i+.2)/4.4,behavior:'smooth'})});
 addEventListener('scroll',signs,{passive:true});sign(0);
 
-/* ---------- AI tools ---------- */
-$('#patches').innerHTML=tools.map((t,i)=>`<button data-i="${i}" aria-pressed="false" style="--t:${[-3,2,-1,3,2,-2,1,-3][i]}deg">${ico(t[0])}<span>${t[0]}</span></button>`).join('');
-function rib(i){const t=tools[i];$$('#patches button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==i));const c=$('#ribinfo');c.innerHTML=`${ico(t[0])}<h3>${t[0]}</h3><p class="for">${t[2]}</p><dl><dt>How I use it</dt><dd>${t[3]}.</dd><dt>Why it is in the bag</dt><dd>${t[4]}.</dd><dt>Seen in</dt><dd>${t[5]}</dd></dl>`;c.classList.remove('out');void c.offsetWidth;c.classList.add('out')}
-$('#patches').onclick=e=>{const b=e.target.closest('button');if(b){rib(+b.dataset.i);sfx.paper()}};$$('#patches button').forEach(b=>tilt(b,14));rib(0);
 /* the clothes line in the light theme (board-17) uses these */
 /* file in img/offclock, place on the front, line on the back, wide card, crop focus, full place on the back, title on the front */
 const trips=[
