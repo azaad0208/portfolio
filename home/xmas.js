@@ -40,7 +40,7 @@
   const SPARK=GL.map(c=>[`url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 1 14.2 9.8 23 12 14.2 14.2 12 23 9.8 14.2 1 12 9.8 9.8Z' fill='${c[2].replace('#','%23')}' stroke='${c[1].replace('#','%23')}' stroke-width='1.1' stroke-linejoin='round'/></svg>")`,`url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><circle cx='12' cy='12' r='5.5' fill='${c[2].replace('#','%23')}' stroke='${c[1].replace('#','%23')}' stroke-width='1.1'/></svg>")`,c[0]]);
   const fly=()=>new Promise(done=>{
    const finish=()=>{rev=null;draw();done()};
-   const imgs=['a','t','h'].map(k=>{const i=new Image();i.src=`assets/xmas/elf-${k}.webp?v=2`;return i});
+   const imgs=['a','t','h'].map(k=>{const i=new Image();i.src=`assets/xmas/elf-lp-${k}.webp?v=1`;return i});
    Promise.all(imgs.map(i=>i.decode().catch(()=>0))).then(()=>{
     if(!imgs[0].naturalWidth)return finish();
     /* the elves stay in the strip above the headline, so they never cover any text: size and height come from where the headline starts */
@@ -50,7 +50,7 @@
     const defsE=[0,1,2,3].map(i=>`<radialGradient id="xeh${i}"><stop offset="0" stop-color="${cols[i][0]}" stop-opacity=".8"/><stop offset="1" stop-color="${cols[i][0]}" stop-opacity="0"/></radialGradient><radialGradient id="xeg${i}" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".25" stop-color="${cols[i][1]}"/><stop offset=".62" stop-color="${cols[i][0]}"/><stop offset="1" stop-color="${cols[i][2]}"/></radialGradient>`).join('')+`<radialGradient id="xsh"><stop offset="0" stop-color="#1b1b4a" stop-opacity=".26"/><stop offset=".45" stop-color="#1b1b4a" stop-opacity=".12"/><stop offset="1" stop-color="#1b1b4a" stop-opacity="0"/></radialGradient>`;
     const bulb=i=>`<g class="eb"><circle class="xh" r="${14*s}" cy="${6*s}" fill="url(#xeh${i})" style="animation-delay:-${(i*.7).toFixed(1)}s"/><g transform="scale(${s*.8})"><rect x="-2.6" y="-1" width="5.2" height="6" rx="1.2" fill="#1c3a28"/><path class="xg" d="M-2.6 5Q-6.2 9.4-4.6 13.4Q-3 17 0 17Q3 17 4.6 13.4Q6.2 9.4 2.6 5Z" fill="url(#xeg${i})" style="animation-delay:-${(i*.7).toFixed(1)}s"/><ellipse cx="-1.8" cy="9" rx="1" ry="2.4" fill="#fff" opacity=".8"/></g></g>`;
     layer.innerHTML=`<svg class="xm-str" width="100%" height="190"><defs>${defsE}</defs><g class="shs"><ellipse class="sh0" rx="${SW*.4}" ry="${SW*.1}"/><ellipse class="sh1" rx="${SW*.4}" ry="${SW*.1}"/><ellipse class="sh2" rx="${SW*.3}" ry="${SW*.07}" opacity=".6"/></g><path class="cord" d="" fill="none" stroke="#173222" stroke-width="2.2" stroke-linecap="round"/><path class="car" d="" fill="none" stroke="#173222" stroke-width="2.2" stroke-linecap="round"/>${[0,1,2].map(j=>bulb((j+1)%4)).join('')}</svg>`+
-     [['a',SW,SH],['t',SW,SH],['h',SWh,SHh]].map(([k,w,h])=>`<div class="xm-elf" style="width:${w}px;height:${h}px;background-image:url(assets/xmas/elf-${k}.webp?v=2);background-size:${w*8}px ${h}px"></div>`).join('');
+     [['a',SW,SH],['t',SW,SH],['h',SWh,SHh]].map(([k,w,h])=>`<div class="xm-elf" style="width:${w}px;height:${h}px;background-image:url(assets/xmas/elf-lp-${k}.webp?v=1);background-size:${w*8}px ${h}px"></div>`).join('');
     top.append(layer);
     const els=[...layer.querySelectorAll('.xm-elf')],cord=layer.querySelector('.cord'),car=layer.querySelector('.car'),bs=[...layer.querySelectorAll('.eb')],shd=[0,1,2].map(i=>layer.querySelector('.sh'+i));
     const wy=x=>{const t=Math.min(1,Math.max(0,(x-geo.pad)/geo.sw%1||0));return x<geo.pad||x>geo.W-geo.pad?geo.y0:geo.y0+4*geo.sag*t*(1-t)};
@@ -66,10 +66,10 @@
     /* a small puff of dust where a boot lands */
     const puff=(x,y)=>{if(live>50)return;live++;const sz=11*s+4,e=document.createElement('i');e.className='xm-puff';e.style.cssText=`left:${(x-sz/2).toFixed(1)}px;top:${(y-sz/2).toFixed(1)}px;width:${sz}px;height:${sz*.7}px`;layer.append(e);
      e.animate([{transform:'translate(0,0) scale(.5)',opacity:.7},{transform:`translate(${-10*s-4}px,${-2*s}px) scale(1.9)`,opacity:0}],{duration:520,easing:'ease-out',fill:'forwards'}).onfinish=()=>{e.remove();live--}};
-    const dist=geo.W+gw+60+170*s,dur=Math.min(8600,Math.max(4800,dist/.2)),t0=performance.now(),last=[-1,-1];
+    const dist=geo.W+S+SW*1.2,dur=Math.min(5400,Math.max(3000,dist/.36)),t0=performance.now(),last=[-1,-1];
     const step=now=>{
-     const p=Math.min(1,(now-t0)/dur),X=-gw-20-170*s+p*dist,y=ty+Math.sin(p*Math.PI*3)*1.5,tm=now/1000;
-     const k0=Math.floor((tm*11)%8),k1=Math.floor((tm*11+2.7)%8),k2=Math.floor((tm*11+5)%8),ks=[k0,k1];
+     const p=Math.min(1,(now-t0)/dur),X=-S-SW*.85+p*dist,y=ty+Math.sin(p*Math.PI*3)*1.5,tm=now/1000;
+     const k0=Math.floor((tm*15)%8),k1=Math.floor((tm*15+2.7)%8),k2=Math.floor((tm*11+5)%8),ks=[k0,k1];
      const xs=[X,X+S];
      const fd=c=>Math.max(0,Math.min(1,(c+SW*.1)/(SW*.8),(geo.W+SW*.1-c)/(SW*.8))),f=[fd(xs[0]+SW*.5),fd(xs[1]+SW*.5)];
      [0,1].forEach(i=>{els[i].style.opacity=f[i];shd[i].style.opacity=f[i];els[i].style.transform=`translate(${xs[i].toFixed(1)}px,${y.toFixed(1)}px)`;els[i].style.backgroundPositionX=-ks[i]*SW+'px';
@@ -102,7 +102,7 @@
   /* greeting: shows once Santa has gone, stays about 6 seconds, then fades out and is removed */
   const note=document.createElement('p');note.className='xm-note';note.textContent='Happy holidays from Bengaluru';note.setAttribute('role','status');top.append(note);
   const show=()=>{requestAnimationFrame(()=>note.classList.add('in'));setTimeout(()=>{note.classList.remove('in');setTimeout(()=>note.remove(),900)},6200)};
-  const begin=()=>{if(calm)setTimeout(show,900);else setTimeout(()=>fly().then(()=>setTimeout(show,500)),700)};
+  const begin=()=>{if(calm)setTimeout(show,900);else setTimeout(()=>fly().then(()=>setTimeout(show,500)),150)};
   if(!root.classList.contains('booting'))begin();
   else{const mo=new MutationObserver(()=>{if(!root.classList.contains('booting')){mo.disconnect();begin()}});mo.observe(root,{attributes:true,attributeFilter:['class']});setTimeout(()=>{mo.disconnect()},20000)}
  };
