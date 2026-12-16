@@ -17,6 +17,23 @@ function part(parent,geo,color,x=0,y=0,z=0,sx=1,sy=1,sz=1){const m=new THREE.Mes
 const ball=r=>new THREE.SphereGeometry(r,24,18);
 const pill=(r,l)=>new THREE.CapsuleGeometry(r,l,6,16);
 const box=(w,h,d)=>new THREE.BoxGeometry(w,h,d);
+/* the three elves from the top of the page (the Blender renders in assets/xmas): a still picture of one frame from a sheet, standing as a small figure. k = a (red hat, green tunic), t (green hat, red tunic) or h (blue tunic, arms up). */
+function elfSprite(k,frame,h){const tex=new THREE.TextureLoader().load(`assets/xmas/elf-rx-${k}.webp?v=1`);tex.colorSpace=THREE.SRGBColorSpace; /* relaxed standing pose, same three elves as the hero ones (docs/concepts/blender/elf_relaxed.py) */
+ const m=new THREE.SpriteMaterial({map:tex,transparent:true,depthWrite:false,fog:false});const sp=new THREE.Sprite(m);sp.center.set(.5,1-542/624);sp.scale.set(h*448/624,h,1);return sp}
+/* the Christmas elf (same look as the fly-by elves), built from simple faceted parts. Used for the rider on the map bike and for the elf standing by the camp. */
+const elfMat=(c,o={})=>std(c,{flatShading:true,roughness:.75,...o}),elfLow=r=>new THREE.IcosahedronGeometry(r,1);
+const elfLimb=(par,A,B,r,cols)=>{const n=cols.length,dir=new THREE.Vector3().subVectors(B,A),len=dir.length(),q=new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),dir.clone().normalize());
+ cols.forEach((c,i)=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,len/n+.002,8),elfMat(c));m.position.copy(A).addScaledVector(dir,(i+.5)/n);m.quaternion.copy(q);m.castShadow=true;par.add(m)})};
+const ELF={G:'#2f9a55',R:'#d6262e',W:'#ffffff',SK:'#f2cfa6',BR:'#6b3f24',GO:'#f2b12a'};
+function elfHead(parent,x,y,z){const {W,R,SK,GO}=ELF,F=elfMat,head=new THREE.Group();head.position.set(x,y,z);parent.add(head);
+ part(head,elfLow(.105),F(SK),0,0,0);
+ for(const sx of [-1,1]){part(head,new THREE.SphereGeometry(.014,8,6),'#1c1a2e',sx*.04,.012,.098);part(head,new THREE.SphereGeometry(.018,8,6),F('#f29a9a'),sx*.07,-.03,.082);const e=part(head,new THREE.ConeGeometry(.03,.07,5),F(SK),sx*.108,.005,0);e.rotation.z=-sx*1.2}
+ part(head,elfLow(.02),F('#eaa98a'),0,-.01,.108);
+ const hat=new THREE.Group();hat.position.set(0,.075,-.01);hat.rotation.x=-.28;head.add(hat);
+ part(hat,new THREE.TorusGeometry(.098,.03,6,14),F(W),0,0,0).rotation.x=Math.PI/2;
+ part(hat,new THREE.ConeGeometry(.095,.19,8),F(R),0,.09,0);
+ const tip=new THREE.Group();tip.position.set(0,.17,0);tip.rotation.x=-1.75;hat.add(tip);part(tip,new THREE.ConeGeometry(.05,.15,8),F(R),0,.06,0);part(tip,elfLow(.03),F(GO),0,.14,0);
+ return head}
 const group=(parent,x=0,y=0,z=0)=>{const g=new THREE.Group();g.position.set(x,y,z);parent.add(g);return g};
 
 /* ---------- the character: hands and feet are placed on targets, so grips and floor contact stay true ---------- */
@@ -358,10 +375,7 @@ if(mapC)stage(mapC,new THREE.PerspectiveCamera(34,1,.1,90),(scene,camera)=>{
  for(const x of [-.07,.07]){part(lean,pill(.035,.15),'#27344f',x,.4,0).rotation.x=1.1;part(lean,pill(.03,.13),'#27344f',x,.31,.11).rotation.x=.25;part(lean,pill(.028,.17),'#f1ede4',x*1.6,.58,.09).rotation.x=1.2}
  }else{
  /* Christmas: the elf from the fly-by rides the bike, built in 3D from the same parts as the drawing: pointed red hat with a white brim and gold bobble, round peach head, green tunic with a belt, red and white striped legs, curly brown boots. Both hands hold the handlebar and both boots sit on the pedals. */
- const F=(c,o={})=>std(c,{flatShading:true,roughness:.75,...o}),low=r=>new THREE.IcosahedronGeometry(r,1);
- const limb=(par,A,B,r,cols)=>{const n=cols.length,dir=new THREE.Vector3().subVectors(B,A),len=dir.length(),q=new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),dir.clone().normalize());
-  cols.forEach((c,i)=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,len/n+.002,8),F(c));m.position.copy(A).addScaledVector(dir,(i+.5)/n);m.quaternion.copy(q);m.castShadow=true;par.add(m)})};
- const G='#2f9a55',R='#d6262e',W='#ffffff',SK='#f2cfa6',BR='#6b3f24',GO='#f2b12a';
+ const F=elfMat,low=elfLow,limb=elfLimb,{G,R,W,SK,BR,GO}=ELF;
  /* body leans forward over the bars */
  const body=group(lean,0,.52,-.06);body.rotation.x=.42;
  part(body,new THREE.CylinderGeometry(.075,.1,.2,8),F(G),0,.03,0);
@@ -369,15 +383,7 @@ if(mapC)stage(mapC,new THREE.PerspectiveCamera(34,1,.1,90),(scene,camera)=>{
  part(body,new THREE.CylinderGeometry(.092,.092,.03,8),F('#2a2220'),0,-.015,0);
  part(body,box(.03,.034,.012),F(GO,{metalness:.4}),0,-.015,.093);
  part(body,new THREE.CylinderGeometry(.055,.075,.03,8),F(W),0,.14,0);
- /* head, face, ears, hat */
- const head=group(lean,0,.78,.06);
- part(head,low(.105),F(SK),0,0,0);
- for(const x of [-1,1]){part(head,new THREE.SphereGeometry(.014,8,6),'#1c1a2e',x*.04,.012,.098);part(head,new THREE.SphereGeometry(.018,8,6),F('#f29a9a'),x*.07,-.03,.082);const e=part(head,new THREE.ConeGeometry(.03,.07,5),F(SK),x*.108,.005,0);e.rotation.z=-x*1.2}
- part(head,low(.02),F('#eaa98a'),0,-.01,.108);
- const hat=group(head,0,.075,-.01);hat.rotation.x=-.28;
- part(hat,new THREE.TorusGeometry(.098,.03,6,14),F(W),0,0,0).rotation.x=Math.PI/2;
- part(hat,new THREE.ConeGeometry(.095,.19,8),F(R),0,.09,0);
- const tip=group(hat,0,.17,0);tip.rotation.x=-1.75;part(tip,new THREE.ConeGeometry(.05,.15,8),F(R),0,.06,0);part(tip,low(.03),F(GO),0,.14,0);
+ elfHead(lean,0,.78,.06);
  /* arms: shoulder, elbow, hand on the grip */
  for(const x of [-1,1]){const sh=v3(x*.09,.6,-.03),el=v3(x*.13,.55,.1),hd=v3(x*.145,.485,.19);
   limb(lean,sh,el,.027,[G,G]);limb(lean,el,hd,.024,[G,G]);part(lean,low(.032),F(SK),hd.x,hd.y,hd.z);
@@ -634,6 +640,12 @@ const fireLight=new THREE.PointLight('#ff8a2a',6,9,1.6);fireLight.position.y=.8;
    const sg=sprite(dot('#ffd84d'));sg.scale.setScalar(.6);sg.position.set(0,2.1,.05);pine.add(sg);xm.star=star;xm.starGlow=sg}
  }
  /* an acoustic guitar leaning by the tent: body, neck, frets, six strings, pegs */
+ /* Christmas (15 Dec to 1 Jan only): the three elves from the top of the page stand still by the tent as small figures, in a little snow drift. They never move. */
+ xm.elves=[];
+ if(window.XMAS){
+  const grp=group(scene,.7,0,.6);xm.elfGrp=grp;
+  part(grp,ball(.4),std('#f4f8fc',{roughness:.9}),0,-.07,.05,1.3,.3,.7);
+  [['a',0,-.26,.05],['t',0,0,.13],['h',3,.27,.02]].forEach(([k,fr,x,z])=>{const sp=elfSprite(k,fr,.85);sp.position.set(x,.03,z);grp.add(sp);xm.elves.push(sp.material)})}
  const guitar=group(scene,-2.05,.02,-.55);guitar.rotation.set(-.16,.3,.2);guitar.scale.setScalar(.72);
  {const body=new THREE.Shape();body.moveTo(0,0);body.bezierCurveTo(.2,0,.32,.1,.31,.25);body.bezierCurveTo(.3,.37,.2,.4,.2,.47);body.bezierCurveTo(.2,.53,.245,.57,.23,.65);body.bezierCurveTo(.21,.76,.1,.78,0,.78);body.bezierCurveTo(-.1,.78,-.21,.76,-.23,.65);body.bezierCurveTo(-.245,.57,-.2,.53,-.2,.47);body.bezierCurveTo(-.2,.4,-.3,.37,-.31,.25);body.bezierCurveTo(-.32,.1,-.2,0,0,0);
  const geo=new THREE.ExtrudeGeometry(body,{depth:.13,bevelEnabled:true,bevelSize:.012,bevelThickness:.012,bevelSegments:2,curveSegments:28});
@@ -1121,6 +1133,8 @@ const fireLight=new THREE.PointLight('#ff8a2a',6,9,1.6);fireLight.position.y=.8;
   engine=Math.max(0,engine-dt);const run=engine>0,wind=Math.min(1,engine/2.5); /* runs 6 s, then winds down slowly over 2.5 s */
   bike.position.y=run&&!still?Math.sin(t*(40+30*wind))*.006*wind:0;lampMats.forEach(l=>l.emissiveIntensity=run?(.4+night*.5)+(4-.4-night*.5)*wind:.4+night*.5);beam.intensity=run?20*wind:0;ray.visible=false;puffs.forEach(p=>p.visible=false);
   lantern.intensity+=((lit?1.7:night*.4)-lantern.intensity)*.12;doorMat.emissiveIntensity+=((lit?1.3:night*.25)-doorMat.emissiveIntensity)*.12;
+  /* the elves stand on the tent's right-hand side (the side away from the guitar). On a narrow screen that side is cut off, so they stand as far over as the screen shows, still in front of the tent, and are never out of sight */
+  if(xm.elfGrp){const vis=Math.tan(camera.fov*Math.PI/360)*camera.aspect*(camera.position.z+.3);const k=camera.aspect<1.2?1.5:1;xm.elfGrp.scale.setScalar(k);xm.elfGrp.position.set(Math.max(-4.3,-vis+.7*k),0,.5)}
   if(xm.tree){const tt=xm.tree,half=Math.tan(camera.fov*Math.PI/360)*camera.aspect*(camera.position.z+.3),left=-half, /* measured with the camera in the middle: the mouse, tilt or drag moving the camera must never move a tree, only the screen size may */ room=tt.room===undefined?left<=-6.4:tt.room?left<=-6.1:left<=-6.4,key=room?'d'+((left-4.75)/2).toFixed(2):'b'; /* room: is there open ground between the screen edge and the tent? (it needs a little more space to leave than to enter, so it never flickers at the edge) */
    if(tt.key!==key){const first=tt.key===undefined,modeChange=!first&&tt.room!==room;tt.key=key;tt.room=room;if(modeChange)tt.slow=1.6; /* the scene changing shape (a phone toolbar hiding, a window resized) must never make trees jump: every tree glides to its new spot */
     if(room){tt.tp=new THREE.Vector3((left-4.75)/2,0,-.3);tt.ts=1.2}else if(tt.back){tt.tp=new THREE.Vector3(tt.back.position.x+.35,0,tt.back.position.z+.7);tt.ts=tt.back.scale.x}else{tt.tp=tt.deskPos.clone();tt.ts=1.2}
@@ -1132,6 +1146,7 @@ const fireLight=new THREE.PointLight('#ff8a2a',6,9,1.6);fireLight.position.y=.8;
    window.xmasTreeInfo=()=>({x:+tt.g.position.x.toFixed(3),z:+tt.g.position.z.toFixed(3),room:tt.room,left:+left.toFixed(2),others:trees.filter(o=>o!==tt).slice(0,60).map(o=>o.g.position.x)});
    tt.slow=Math.max(0,(tt.slow||0)-dt);const e=still?1:1-Math.exp(-dt*(tt.slow>0?3.2:14));
    if(tt.tp){tt.g.position.lerp(tt.tp,e);tt.g.scale.setScalar(tt.g.scale.x+(tt.ts-tt.g.scale.x)*e);for(const o of trees)if(o.tp&&o.g!==tt.g)o.g.position.lerp(o.tp,e)}}
+  xm.elves.forEach(m=>m.color.setScalar(.4+.6*(1-night)));
   if(xm.lights.length){const dk=night,sky_=season==1?.82:1;xm.lights.forEach(l=>{const tw=still?1:.6+.4*Math.sin(t*l.sp+l.ph);l.g.material.opacity=(.16+.84*dk)*sky_*tw*(l.k<1?.7:1);l.g.scale.setScalar((.15+.13*dk)*l.k);if(l.c){l.c.material.opacity=(.3+.7*dk)*tw;l.c.scale.setScalar((.05+.04*dk)*l.k)}});if(xm.star){xm.starGlow.material.opacity=(.3+.7*dk)*sky_*(still?1:.8+.2*Math.sin(t*2.2));xm.star.rotation.y=still?0:Math.sin(t*.9)*.35}}
   bulbs.forEach((b,i)=>{b.material.opacity=.2+night*.8;b.scale.setScalar(.34+(still?0:Math.sin(t*2+i)*.03))});starA.forEach(m=>{m.opacity=(season?0:1)*night*(still?1:.25+.75*(.5+.5*Math.sin(t*m.userData.sp+m.userData.ph)))});starB.forEach(m=>{m.opacity=night*(still?1:.2+.8*(.5+.5*Math.sin(t*m.userData.sp*1.4+m.userData.ph)))});
    {const tall=aspect<.8;
@@ -1261,7 +1276,16 @@ if(shelfC)stage(shelfC,new THREE.PerspectiveCamera(28,1,.1,60),(scene,camera)=>{
   part(h,box(.07,.012,.012),'#a8644c',0,-.115,.19);
   const cape=part(b,new THREE.CylinderGeometry(.11,.27,.36,28,1,true,Math.PI*.55,Math.PI*.9),std('#14151d',{side:THREE.DoubleSide,roughness:.8}),0,.23,-.005);cape.scale.z=1.1}});
  /* a little green elder in a robe */
- toy(-1.88,-2.13,.32,{legs:'#8a6b45',boots:'#5d4529',body:'#c2a26e',belt:'#6d4c2c',hand:'#8fbb62',skin:'#8fbb62',extra:(h,b)=>{
+ /* Christmas (15 Dec to 1 Jan only): the green elder is replaced by one of the Christmas elves, built like the other toys (round head, small body, boots) with the same colours as the elf in the hero: red hat with fur brim and bell, green tunic, striped legs */
+ const elfOpts={legs:'#e9e1d4',boots:'#7a3b1d',body:'#2f9a5e',belt:'#3b2517',hand:'#f2c4a2',skin:'#f2c4a2',extra:(h,b)=>{
+  eyes(h,-.01,'#1d1630');for(const s of [-1,1]){const ear=part(h,new THREE.ConeGeometry(.06,.2,10),'#f2c4a2',s*.22,.02,-.01);ear.rotation.z=-s*(Math.PI/2-.35);ear.scale.z=.45;part(h,ball(.03),'#ee8f86',s*.14,-.065,.19,1.1,.7,.4)}
+  part(h,ball(.032),'#e99a85',0,-.045,.215);part(h,box(.08,.01,.01),'#9c4a45',0,-.115,.2);
+  part(h,new THREE.CylinderGeometry(.235,.245,.07,28),'#f8f4ea',0,.15,-.005);
+  const hat=part(h,new THREE.ConeGeometry(.2,.46,20),'#d43a3f',0,.4,-.02);hat.rotation.x=-.22;hat.rotation.z=.12;
+  part(h,ball(.04),'#e8b53a',-.09,.6,-.12);
+  part(b,new THREE.CylinderGeometry(.13,.135,.04,24),'#f8f4ea',0,.095,0);part(b,box(.055,.04,.02),'#e8b53a',0,.19,.13);
+  for(const s of [-1,1])for(let i=0;i<3;i++)part(b,new THREE.CylinderGeometry(.05,.05,.014,14),'#d43a3f',s*.075,.075+i*.04,0)}};
+ toy(-1.88,-2.13,.32,window.XMAS?elfOpts:{legs:'#8a6b45',boots:'#5d4529',body:'#c2a26e',belt:'#6d4c2c',hand:'#8fbb62',skin:'#8fbb62',extra:(h,b)=>{
   eyes(h,-.01,'#2a1c10');for(const s of [-1,1]){const ear=part(h,new THREE.ConeGeometry(.075,.3,16),'#8fbb62',s*.32,.035,-.02);ear.rotation.z=-s*(Math.PI/2-.2);ear.scale.z=.35;const in_=part(h,new THREE.ConeGeometry(.045,.22,12),'#e8b4a0',s*.3,.03,.008);in_.rotation.z=ear.rotation.z;in_.scale.z=.2}
   part(h,ball(.028),'#7fa956',0,-.055,.215,1.4,.8,1);part(h,box(.08,.01,.01),'#4d6b34',0,-.115,.19);for(let i=0;i<9;i++)part(h,ball(.008),'#e8e4d4',(i-4)*.03,.2-Math.abs(i-4)*.008,.07);
   part(b,new THREE.CylinderGeometry(.13,.19,.2,24),'#9c7c4e',0,.13,0);const stick=part(b,new THREE.CylinderGeometry(.013,.018,.46,8),'#6b4a2a',.23,.24,.05);stick.rotation.z=.08}});
@@ -1273,6 +1297,7 @@ if(shelfC)stage(shelfC,new THREE.PerspectiveCamera(28,1,.1,60),(scene,camera)=>{
   part(b,new THREE.CylinderGeometry(.13,.2,.24,24,1,true),std('#1c1d2a',{side:THREE.DoubleSide}),0,.17,0);for(const s of [-1,1])part(b,box(.03,.2,.02),'#4a52a8',s*.045,.27,.12).rotation.z=s*.14;
   part(arms[1],new THREE.ConeGeometry(.022,.2,4),std('#9fd0ff',{emissive:'#3a8dff',emissiveIntensity:1.1,metalness:.6,roughness:.2}),.1,-.28,.02).rotation.z=Math.PI+.3;
   const aura=part(b,new THREE.SphereGeometry(.34,24,18),new THREE.MeshBasicMaterial({color:'#6a4cff',transparent:true,opacity:.1,depthWrite:false,blending:THREE.AdditiveBlending}),0,.34,-.05);aura.castShadow=false;aura.scale.set(1,1.35,.6)}});
+ /* Christmas (15 Dec to 1 Jan only): one of the elves from the top of the page takes the place of the green elder toy. It sits on the same base and hops when poked like the other toys. */
  /* a toy motorcycle, and a plant */
  const mini=group(scene,.2,.07,.25);mini.rotation.y=-.35;
  {for(const x of [-.17,.17]){part(mini,new THREE.TorusGeometry(.085,.032,12,28),'#17181d',x,.115,0);part(mini,new THREE.CylinderGeometry(.04,.04,.05,16),std('#c9ced8',{metalness:.9,roughness:.2}),x,.115,0).rotation.x=Math.PI/2}

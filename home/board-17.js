@@ -594,10 +594,14 @@ document.addEventListener('camp-hit',e=>{if(e.detail!='treesnowonly')return;
 {const tome=$('#tome'),spread=$('#spread');let running=[];
  const floor=el('<i class="bookshadow" aria-hidden="true"></i>');spread.append(floor);
  const waits=!still&&innerWidth>900;if(waits)tome.classList.add('waiting');setTimeout(()=>kit.forEach(k=>window.logoImg&&window.logoImg(k[0]).catch(()=>{})),0); /* logoImg is set up further down, so ask on the next tick */
+ /* until the shelf reaches the middle of the screen the book is not hidden: its closed cover sits on the table, and the opening starts from exactly that picture */
+ if(waits)Promise.race([Promise.all([window.logoImg&&window.logoImg(kit[book][0]),document.fonts.ready]),new Promise(r=>setTimeout(r,600))]).catch(()=>{}).then(()=>{if(!tome.classList.contains('waiting')||spread.querySelector('.opener'))return;
+  const op=el(`<div class="opener" aria-hidden="true"><canvas class="front"></canvas><div class="inside"><div class="pg lft">${leftOf(book)}</div></div></div>`);spread.append(op);spread.classList.add('shut','closed');
+  const c=op.querySelector('canvas');c.width=op.offsetWidth*2;c.height=op.offsetHeight*2;window.coverArt(c.getContext('2d'),c.width,c.height,kit[book][0]);op.querySelector('.inside').style.visibility='hidden';tome.classList.add('previewed')});
  let turn=0;
   /* the cover is drawn only when its logo and fonts are ready, so nothing changes on it once it is seen */
   const open=()=>{const t=++turn,go=()=>{if(t===turn)start()};Promise.race([Promise.all([window.logoImg&&window.logoImg(kit[book][0]),document.fonts.ready]),new Promise(r=>setTimeout(r,300))]).then(go,go)};
-  const start=()=>{const first=tome.classList.contains('waiting');tome.classList.remove('waiting');running.forEach(a=>a.cancel());running=[];spread.querySelectorAll('.opener,.leaf').forEach(x=>x.remove());spread.classList.remove('shut','closed');
+  const start=()=>{const first=tome.classList.contains('waiting')&&!tome.classList.contains('previewed');tome.classList.remove('waiting','previewed');running.forEach(a=>a.cancel());running=[];spread.querySelectorAll('.opener,.leaf').forEach(x=>x.remove());spread.classList.remove('shut','closed');
   if(still||innerWidth<=900)return;
   const name=kit[book][0],op=el(`<div class="opener" aria-hidden="true"><canvas class="front"></canvas><div class="inside"><div class="pg lft">${leftOf(book)}</div></div></div>`);
   spread.append(op);spread.classList.add('shut','closed');

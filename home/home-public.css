@@ -166,7 +166,7 @@ html body dialog.slip[open].bye::backdrop{animation:slipfade .28s ease reverse b
 html body .camp #campsite .camploader.out{pointer-events:none!important}
 html body #campsite .camploader.out{opacity:0;pointer-events:none!important}
 /* book: held back until it makes its entrance */
-html body .tome.waiting .spread{visibility:hidden}
+html body .tome.waiting:not(.previewed) .spread{visibility:hidden}
 /* paper sheet: one height for all four, a calm fade when it changes, and nothing tipping through the page */
 @media(min-width:761px){
  html body #postinfo{transform-style:flat}
