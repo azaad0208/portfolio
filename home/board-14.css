@@ -240,6 +240,8 @@ html body .tome .opener>canvas.front{box-shadow:0 30px 40px -22px #16223a2d}
 html body .tome .spread,html body .tome .spread.shut:has(.opener),html body .tome .opener>.inside,html body .tome .opener>canvas.front{box-shadow:none}
 .spread>i.bookshadow{position:absolute;left:0;right:0;top:100%;height:30px;margin:0;pointer-events:none;transform-origin:100% 0;background:radial-gradient(50% 100% at 50% 0,#16223a52,#16223a24 55%,#16223a00 100%)}
 @media(max-width:900px){.spread>i.bookshadow{display:none}html body .tome .spread{box-shadow:0 26px 30px -22px #16223a2e}}
+/* the closed book is only the right half, so its shadow is the right half too: it starts under the book, not under the empty left side (that was the cut edge), and spreads from there as the book opens */
+html body .tome .spread.closed>i.bookshadow{transform:scaleX(.5)}
 
 /* dark theme still cooking */
 html.cooked,html.cooked body{overflow:hidden}
