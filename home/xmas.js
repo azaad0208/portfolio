@@ -19,14 +19,14 @@
   /* rev: how much of the string is laid so far (null = all of it). Santa flies in first and lays it behind him. */
   let rev=calm?null:0;const geo={};
   const draw=()=>{
-   const W=Math.round(top.clientWidth),pad=14,n=Math.max(2,Math.round((W-pad*2)/230)),sw=(W-pad*2)/n,sag=24,y0=7;Object.assign(geo,{W,pad,sw,sag,y0});
+   const W=Math.round(top.clientWidth),pad=14,n=Math.max(2,Math.round((W-pad*2)/230)),sw=(W-pad*2)/n,sag=24,y0=7;Object.assign(geo,{W,pad,sw,sag,y0,bl:[]});
    let shadow='',wire='',gloss='',halos='',bulbs='',nails='',i=0;
    for(let k=0;k<=n;k++){const x=pad+k*sw;nails+=`<g transform="translate(${x.toFixed(1)} ${y0})"><circle r="6.5" fill="#000" opacity=".1" cy="2"/><circle r="4.4" fill="url(#xnail)"/><circle r="1.5" cx="-1.1" cy="-1.2" fill="#fff" opacity=".85"/></g>`}
    for(let k=0;k<n;k++){const x0=pad+k*sw,x1=x0+sw,xm=x0+sw/2,cy=y0+sag*2,d=`M${x0.toFixed(1)} ${y0}Q${xm.toFixed(1)} ${cy} ${x1.toFixed(1)} ${y0}`;
     shadow+=`<path d="${d}" transform="translate(0 4)"/>`;wire+=`<path d="${d}"/>`;gloss+=`<path d="${d}" transform="translate(0 -.8)"/>`;
     const cnt=Math.max(5,Math.round(sw/36));
     for(let j=1;j<cnt;j++){const t=j/cnt,u=1-t,x=u*u*x0+2*u*t*xm+t*t*x1,y=u*u*y0+2*u*t*cy+t*t*y0,dx=2*u*(xm-x0)+2*t*(x1-xm),dy=2*u*(cy-y0)+2*t*(y0-cy),ang=Math.atan2(dy,dx)*180/Math.PI,c=i%5,ph=((i*.53)%3).toFixed(2),dur=(1.9+(i%4)*.45).toFixed(2);
-     halos+=`<circle class="xh" cx="${x.toFixed(1)}" cy="${(y+8).toFixed(1)}" r="21" fill="url(#xh${c})" style="animation-delay:-${ph}s;animation-duration:${dur}s"/>`;
+     geo.bl.push([x,y+8]);halos+=`<circle class="xh" cx="${x.toFixed(1)}" cy="${(y+8).toFixed(1)}" r="21" fill="url(#xh${c})" style="animation-delay:-${ph}s;animation-duration:${dur}s"/>`;
      bulbs+=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${ang.toFixed(1)})"><g transform="rotate(0)"><rect x="-2.6" y="-1" width="5.2" height="6" rx="1.2" fill="#1c3a28"/><rect x="-2.6" y="1.6" width="5.2" height=".9" fill="#0d2217" opacity=".6"/><path class="xg" d="M-2.6 5Q-6.2 9.4-4.6 13.4Q-3 17 0 17Q3 17 4.6 13.4Q6.2 9.4 2.6 5Z" fill="url(#xg${c})" style="animation-delay:-${ph}s;animation-duration:${dur}s"/><ellipse cx="-1.8" cy="9" rx="1" ry="2.4" fill="#fff" opacity=".8" transform="rotate(12 -1.8 9)"/></g></g>`;i++}}
    box.innerHTML=`<svg width="${W}" height="64" viewBox="0 0 ${W} 64"><defs>${defs}<clipPath id="xrev"><rect id="xrevr" x="0" y="0" width="${rev===null?W:Math.max(0,rev)}" height="64"/></clipPath></defs><g${rev===null?'':' clip-path="url(#xrev)"'}>
     <g fill="none" stroke="#000" stroke-opacity=".13" stroke-width="3" stroke-linecap="round">${shadow}</g>
@@ -54,15 +54,28 @@
     top.append(layer);
     const els=[...layer.querySelectorAll('.xm-elf')],cord=layer.querySelector('.cord'),car=layer.querySelector('.car'),bs=[...layer.querySelectorAll('.eb')],shd=[0,1,2].map(i=>layer.querySelector('.sh'+i));
     const wy=x=>{const t=Math.min(1,Math.max(0,(x-geo.pad)/geo.sw%1||0));return x<geo.pad||x>geo.W-geo.pad?geo.y0:geo.y0+4*geo.sag*t*(1-t)};
-    let live=0;
-    /* pixie dust: a sparkle leaves the hand, floats down a little and fades. It never drops lower than the top of the headline. */
-    /* a speck leaves the hand with a little push, then drifts, sways and twinkles as it fades. It fades away as it falls, so it is gone before it reaches the headline, with no floor to land on. */
-    const spark=(x,y,burst)=>{if(live>95)return;live++;const g=SPARK[Math.floor(Math.random()*SPARK.length)],star=Math.random()<.72,sz=Math.max(7,(7+Math.random()*10)*s*1.7*(star?1:.55)),e=document.createElement('i'),halo=sz*2.6;
-     e.style.cssText=`left:${(x-halo/2).toFixed(1)}px;top:${(y-halo/2).toFixed(1)}px;width:${halo.toFixed(1)}px;height:${halo.toFixed(1)}px;background-image:${g[star?0:1]},radial-gradient(circle,rgba(${g[2]},.5) 0,rgba(${g[2]},.18) 32%,rgba(${g[2]},0) 68%);background-size:${(sz/halo*100).toFixed(0)}% ${(sz/halo*100).toFixed(0)}%,100% 100%;background-position:center,center;background-repeat:no-repeat`;layer.insertBefore(e,layer.querySelector('.xm-elf'));
-     const ang=-Math.PI*(.02+Math.random()*.3),sp=(burst?40:14)+Math.random()*50,vx=Math.cos(ang)*sp*.7+10,vy=Math.sin(ang)*sp,fall=22+Math.random()*34,dur=2400+Math.random()*2600,sway=5+Math.random()*9,ph=Math.random()*6.3,rot=(Math.random()-.5)*200;
-     const kf=[],N=9,fadeY=Math.max(26,(avail-8-y)*.95);for(let i=0;i<=N;i++){const t=i/N,tt=t*dur/1000;let px=vx*tt*(1-t*.55)-t*t*22+Math.sin(ph+t*7)*sway*t,py=vy*tt*(1-t*.6)+fall*tt*t*1.6;py=Math.max(4-y,py);
-      kf.push({transform:`translate(${px.toFixed(1)}px,${py.toFixed(1)}px) rotate(${(rot*t).toFixed(0)}deg) scale(${(i==0?.3:(.55+.55*Math.abs(Math.sin(ph+t*13)))*(1-t*.35)).toFixed(2)})`,opacity:i==0||i==N?0:(.55+.45*Math.abs(Math.sin(ph*2+t*11)))*(t<.7?1:(1-t)/.3)*Math.max(0,1-py/fadeY)**1.3*Math.max(0,Math.min(1,(x+px)/40,(geo.W-x-px)/40))})}
+    let live=0;const popped=[];
+    /* pixie dust: fine glitter. Tiny glints (thin four point stars) and bright specks that flicker as they fall, in champagne gold, warm white, rose, sky and lilac. They drift down toward the viewer and are gone by the middle of the screen. Small on purpose: sparkle, not confetti. */
+    const GP=[['#ffcb3d','#c98a00','255,203,61'],['#ffcb3d','#c98a00','255,203,61'],['#fff4c8','#d1a640','255,236,160'],['#ff8ac8','#d9468f','255,138,200'],['#7fd0ff','#3a96e0','127,208,255'],['#b9a0ff','#7a56d6','185,160,255']];
+    const enc=c=>c.replace('#','%23');
+    const GLINT=c=>`url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 0.5 13.1 10.9 23.5 12 13.1 13.1 12 23.5 10.9 13.1 0.5 12 10.9 10.9Z' fill='${enc(c[0])}' stroke='${enc(c[1])}' stroke-width='.9' stroke-linejoin='round'/><circle cx='12' cy='12' r='2.2' fill='%23fff'/></svg>")`;
+    const DOT=c=>`url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><circle cx='12' cy='12' r='7' fill='${enc(c[0])}' stroke='${enc(c[1])}' stroke-width='2'/><circle cx='10' cy='10' r='2.6' fill='%23fff'/></svg>")`;
+    const sf=.6+.5*s;
+    const glit=(x,y,mode)=>{if(live>230)return;live++;const g=GP[Math.floor(Math.random()*GP.length)],r=Math.random(),kind=r<.5?0:1,sz=(kind?(5+Math.random()*7):(2.6+Math.random()*2.6))*sf,halo=sz*(kind?2.6:3.4),e=document.createElement('i');
+     e.style.cssText=`left:${(x-halo/2).toFixed(1)}px;top:${(y-halo/2).toFixed(1)}px;width:${halo.toFixed(1)}px;height:${halo.toFixed(1)}px;background-image:${kind?GLINT(g):DOT(g)},radial-gradient(circle,rgba(${g[2]},.42) 0,rgba(${g[2]},.14) 38%,rgba(${g[2]},0) 70%);background-size:${(sz/halo*100).toFixed(0)}% ${(sz/halo*100).toFixed(0)}%,100% 100%;background-position:center,center;background-repeat:no-repeat`;layer.insertBefore(e,layer.querySelector('.xm-elf')||null);
+     const D=Math.max(140,innerHeight*.5-(top.getBoundingClientRect().top+y)),reach=D*(.5+Math.random()*.5);
+     const ang=mode=='pop'?Math.random()*6.283:-Math.PI*(.02+Math.random()*.34),sp=mode=='pop'?18+Math.random()*34:mode=='rain'?4:(mode=='burst'?34:12)+Math.random()*46,vx=Math.cos(ang)*sp*(mode=='pop'?1:.7)+(mode=='rain'?0:10),vy=Math.sin(ang)*sp,dur=(mode=='pop'?2200:3800)+Math.random()*2600,sway=5+Math.random()*9,ph=Math.random()*6.3,rot=(Math.random()-.5)*160,fq=1.6+Math.random()*1.6;
+     const kf=[],N=26;for(let i=0;i<=N;i++){const t=i/N,tt=t*dur/1000;let px=vx*tt*(1-t*.55)-(mode=='rain'?0:t*t*20)+Math.sin(ph+t*7)*sway*t,py=vy*tt*(1-t*.6)+reach*Math.pow(t,1.5);py=Math.max(4-y,py);
+      const tw=.25+.75*Math.abs(Math.sin(ph+t*dur/1000*fq*3.1+i*1.7)),depth=Math.max(0,Math.min(1,(D*.98-py)/(D*.5)));
+      kf.push({transform:`translate(${px.toFixed(1)}px,${py.toFixed(1)}px) rotate(${(rot*t).toFixed(0)}deg) scale(${(i==0?.2:(.5+.6*tw)*(1+t*.6)).toFixed(2)})`,opacity:i==0||i==N?0:tw*(t<.88?1:(1-t)/.12)*depth*Math.max(0,Math.min(1,(x+px)/40,(geo.W-x-px)/40))})}
      e.animate(kf,{duration:dur,easing:'linear',fill:'forwards'}).onfinish=()=>{e.remove();live--}};
+    const spark=(x,y,burst)=>glit(x,y,burst?'burst':'');
+    /* a bulb pops with a flare of light and a ring of glitter as the new string reaches it */
+    const FLARE=`url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><path d='M24 1 25.6 22.4 47 24 25.6 25.6 24 47 22.4 25.6 1 24 22.4 22.4Z' fill='%23fff' stroke='%23e0a526' stroke-width='1.2' stroke-linejoin='round'/></svg>")`;
+    const pop=(x,y)=>{const sz=(26+Math.random()*8)*sf,e=document.createElement('i'),halo=sz*2.2;live++;
+     e.style.cssText=`left:${(x-halo/2).toFixed(1)}px;top:${(y-halo/2).toFixed(1)}px;width:${halo.toFixed(1)}px;height:${halo.toFixed(1)}px;background-image:${FLARE},radial-gradient(circle,rgba(255,236,160,.8) 0,rgba(255,214,90,.3) 34%,rgba(255,214,90,0) 68%);background-size:${(sz/halo*100).toFixed(0)}% ${(sz/halo*100).toFixed(0)}%,100% 100%;background-position:center,center;background-repeat:no-repeat`;layer.append(e);
+     e.animate([{transform:'scale(.15) rotate(0deg)',opacity:0},{transform:'scale(1) rotate(30deg)',opacity:1,offset:.28},{transform:'scale(.7) rotate(60deg)',opacity:0}],{duration:760,easing:'ease-out',fill:'forwards'}).onfinish=()=>{e.remove();live--};
+     for(let q=0;q<5;q++)glit(x,y,'pop')};
     /* a small puff of dust where a boot lands */
     const puff=(x,y)=>{if(live>50)return;live++;const sz=11*s+4,e=document.createElement('i');e.className='xm-puff';e.style.cssText=`left:${(x-sz/2).toFixed(1)}px;top:${(y-sz/2).toFixed(1)}px;width:${sz}px;height:${sz*.7}px`;layer.append(e);
      e.animate([{transform:'translate(0,0) scale(.5)',opacity:.7},{transform:`translate(${-10*s-4}px,${-2*s}px) scale(1.9)`,opacity:0}],{duration:520,easing:'ease-out',fill:'forwards'}).onfinish=()=>{e.remove();live--}};
@@ -83,6 +96,7 @@
      /* a light sprinkle all the time, so the dust keeps coming */
      else if(tf[0]>0&&tf[0]<geo.W&&Math.random()<.22)spark(tf[0]+6*K,tf[1]-2*KY);
      const rx=Math.max(0,rb[0]),wyv=wy(rx);
+     if(geo.bl)geo.bl.forEach((b,i)=>{if(!popped[i]&&b[0]<rx-4&&b[0]>0&&b[0]<geo.W){popped[i]=1;pop(b[0],b[1])}});
      rev=rx;const r=document.getElementById('xrevr');if(r)r.setAttribute('width',rx.toFixed(1));
      cord.style.opacity=f[0];car.style.opacity=Math.min(f[0],f[1]);bs.forEach(b=>b.style.opacity=Math.min(f[0],f[1]));
      cord.setAttribute('d',rx>2&&rx<geo.W?`M${rb[0].toFixed(1)} ${rb[1].toFixed(1)}Q${(rb[0]-8).toFixed(1)} ${((rb[1]+wyv)/2).toFixed(1)} ${rx.toFixed(1)} ${wyv.toFixed(1)}`:'');
@@ -93,7 +107,10 @@
      const gx=rb[0]-82*s,gy=wy(gx)+3*s,gs=[(Hh[k2][0][0]+Hh[k2][1][0])/2,(Hh[k2][0][1]+Hh[k2][1][1])/2];
      const fh=fd(gx);els[2].style.opacity=fh;shd[2].style.opacity=fh*.6;els[2].style.transform=`translate(${(gx-gs[0]*Kh).toFixed(1)}px,${(gy-gs[1]*KYh).toFixed(1)}px)`;els[2].style.backgroundPositionX=-k2*SWh+'px';
      shd[2].setAttribute('cx',(gx+Math.sin((k2/8)*Math.PI*2)*6*s).toFixed(1));shd[2].setAttribute('cy',(floor+1).toFixed(1));
-     if(p<1)requestAnimationFrame(step);else{layer.querySelectorAll('.xm-elf,.xm-str').forEach(e=>e.remove());setTimeout(()=>layer.remove(),4600);finish()}
+     if(p<1)requestAnimationFrame(step);else{layer.querySelectorAll('.xm-elf,.xm-str').forEach(e=>e.remove());
+      /* finale: when the elves have gone, the whole string flashes and a curtain of glitter sifts down across the full width */
+      if(!calm)for(let i=0;i<64;i++)setTimeout(()=>{const x=geo.pad+Math.random()*(geo.W-geo.pad*2);glit(x,wy(x)+6+Math.random()*8,'rain')},i*32+Math.random()*60);
+      setTimeout(()=>layer.remove(),9500);finish()}
     };
     requestAnimationFrame(step);
    });

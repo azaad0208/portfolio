@@ -351,13 +351,41 @@ if(mapC)stage(mapC,new THREE.PerspectiveCamera(34,1,.1,90),(scene,camera)=>{
  part(lean,pill(.07,.2),std('#f4f5f2',{roughness:.2}),0,.33,.04).rotation.x=Math.PI/2;part(lean,box(.11,.05,.26),dk,0,.4,-.12);part(lean,box(.09,.1,.18),'#33363f',0,.22,0);
  for(const x of [-.05,.05])part(lean,box(.025,.34,.03),'#2b2e36',x,.31,.26).rotation.x=-.4;
  part(lean,box(.3,.025,.03),dk,0,.48,.19);part(lean,ball(.04),std('#fff2a8',{emissive:'#ffd24d',emissiveIntensity:1.4}),0,.42,.3);
+ const rider=group(lean);
+ if(!window.XMAS){
  part(lean,pill(.085,.15),'#f1ede4',0,.57,-.05).rotation.x=.45;
  part(lean,ball(.095),std('#e8452c',{roughness:.2}),0,.79,.05);part(lean,box(.15,.04,.03),std('#9fd8ff',{metalness:.5,roughness:.15}),0,.79,.14);
  for(const x of [-.07,.07]){part(lean,pill(.035,.15),'#27344f',x,.4,0).rotation.x=1.1;part(lean,pill(.03,.13),'#27344f',x,.31,.11).rotation.x=.25;part(lean,pill(.028,.17),'#f1ede4',x*1.6,.58,.09).rotation.x=1.2}
- if(window.XMAS){const hat=group(lean,0,.825,.05);hat.rotation.x=-.32;
-  part(hat,new THREE.TorusGeometry(.093,.024,8,20),'#ffffff',0,0,0).rotation.x=Math.PI/2;
-  part(hat,new THREE.ConeGeometry(.095,.22,14),std('#d6262e',{roughness:.6}),0,.11,0);
-  part(hat,ball(.036),'#ffffff',0,.235,0)}
+ }else{
+ /* Christmas: the elf from the fly-by rides the bike, built in 3D from the same parts as the drawing: pointed red hat with a white brim and gold bobble, round peach head, green tunic with a belt, red and white striped legs, curly brown boots. Both hands hold the handlebar and both boots sit on the pedals. */
+ const F=(c,o={})=>std(c,{flatShading:true,roughness:.75,...o}),low=r=>new THREE.IcosahedronGeometry(r,1);
+ const limb=(par,A,B,r,cols)=>{const n=cols.length,dir=new THREE.Vector3().subVectors(B,A),len=dir.length(),q=new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),dir.clone().normalize());
+  cols.forEach((c,i)=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,len/n+.002,8),F(c));m.position.copy(A).addScaledVector(dir,(i+.5)/n);m.quaternion.copy(q);m.castShadow=true;par.add(m)})};
+ const G='#2f9a55',R='#d6262e',W='#ffffff',SK='#f2cfa6',BR='#6b3f24',GO='#f2b12a';
+ /* body leans forward over the bars */
+ const body=group(lean,0,.52,-.06);body.rotation.x=.42;
+ part(body,new THREE.CylinderGeometry(.075,.1,.2,8),F(G),0,.03,0);
+ part(body,new THREE.CylinderGeometry(.103,.103,.025,8),F(W),0,-.07,0);
+ part(body,new THREE.CylinderGeometry(.092,.092,.03,8),F('#2a2220'),0,-.015,0);
+ part(body,box(.03,.034,.012),F(GO,{metalness:.4}),0,-.015,.093);
+ part(body,new THREE.CylinderGeometry(.055,.075,.03,8),F(W),0,.14,0);
+ /* head, face, ears, hat */
+ const head=group(lean,0,.78,.06);
+ part(head,low(.105),F(SK),0,0,0);
+ for(const x of [-1,1]){part(head,new THREE.SphereGeometry(.014,8,6),'#1c1a2e',x*.04,.012,.098);part(head,new THREE.SphereGeometry(.018,8,6),F('#f29a9a'),x*.07,-.03,.082);const e=part(head,new THREE.ConeGeometry(.03,.07,5),F(SK),x*.108,.005,0);e.rotation.z=-x*1.2}
+ part(head,low(.02),F('#eaa98a'),0,-.01,.108);
+ const hat=group(head,0,.075,-.01);hat.rotation.x=-.28;
+ part(hat,new THREE.TorusGeometry(.098,.03,6,14),F(W),0,0,0).rotation.x=Math.PI/2;
+ part(hat,new THREE.ConeGeometry(.095,.19,8),F(R),0,.09,0);
+ const tip=group(hat,0,.17,0);tip.rotation.x=-1.75;part(tip,new THREE.ConeGeometry(.05,.15,8),F(R),0,.06,0);part(tip,low(.03),F(GO),0,.14,0);
+ /* arms: shoulder, elbow, hand on the grip */
+ for(const x of [-1,1]){const sh=v3(x*.09,.6,-.03),el=v3(x*.13,.55,.1),hd=v3(x*.145,.485,.19);
+  limb(lean,sh,el,.027,[G,G]);limb(lean,el,hd,.024,[G,G]);part(lean,low(.032),F(SK),hd.x,hd.y,hd.z);
+  /* legs: hip, knee, boot on the pedal, with red and white stripes */
+  const hp=v3(x*.06,.43,-.1),kn=v3(x*.085,.5,.06),ft=v3(x*.07,.2,.03);
+  limb(lean,hp,kn,.03,[R,W,R,W,R]);limb(lean,kn,ft,.026,[W,R,W,R,W]);
+  const bt=part(lean,low(.04),F(BR),x*.07,.17,.06,1,.8,1.5);part(lean,low(.016),F(GO),x*.07,.19,.115)}
+ }
  bike.scale.setScalar(1.75);
  /* names sit above each town */
  const anchor=[[2.3,5,-3.65],[-2.9,2.2,-2.6],[2.55,2.35,-.2],[-2.9,2,1.6],[2.55,2.55,3.55]];
