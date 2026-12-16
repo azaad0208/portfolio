@@ -34,7 +34,7 @@
 <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Caveat:wght@600&family=Pixelify+Sans:wght@500;700&family=Space+Grotesk:wght@400;500;700&family=Unbounded:wght@500;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="home/home.min.css?v=1.1.93">
+<link rel="stylesheet" href="home/home.min.css?v=1.1.94">
 <link rel="stylesheet" href="home/book-phone.css?v=1.1.29">
 <link rel="stylesheet" href="home/fixes.css?v=1.1.56">
 <link rel="stylesheet" href="home/xmas.css?v=1.1.51">
@@ -197,12 +197,15 @@ html.booting #loadscreen.done{opacity:0;visibility:hidden;pointer-events:none}
   </div>
 </footer>
 <nav class="dock2" aria-label="Sections"><a href="#top">Top</a><a href="#journey" class="trail-only">Experience</a><a href="#work">Work</a><a href="#stack">Tools</a><a href="#me">About</a><a href="#contact">Contact</a></nav>
-<script src="home/board-10.js?v=1.1.87"></script>
+<script src="home/board-10.js?v=1.1.89"></script>
 <script src="home/board-17.js?v=1.1.92"></script>
 <script async src="https://bestportfolio.in/badge.js" data-portfolio="abhishek-bhowmick"></script>
 <script>/* on phones the BestPortfolio badge sits just above the bottom navigation bar instead of over it */
-(function(){var m=matchMedia('(max-width:760px)'),o;function lift(){var h=document.querySelector('bestportfolio-badge'),n=document.querySelector('nav[aria-label="Sections"]');if(!h)return;if(o)o.disconnect();h.style.setProperty('bottom',m.matches&&n?Math.max(0,Math.round(innerHeight-n.getBoundingClientRect().top+10-16))+'px':'0','important')}
-o=new MutationObserver(lift);o.observe(document.documentElement,{childList:true,subtree:true});addEventListener('resize',lift)})();</script>
+(function(){var m=matchMedia('(max-width:760px)'),o;function lift(){var h=document.querySelector('bestportfolio-badge'),n=document.querySelector('nav[aria-label="Sections"]');if(!h)return;if(o)o.disconnect();h.style.setProperty('transform',m.matches?'scale(.6)':'none','important');h.style.setProperty('transform-origin','100% 100%','important');h.style.setProperty('bottom',m.matches&&n?Math.max(0,Math.round(innerHeight-n.getBoundingClientRect().top+10-16))+'px':'0','important')}
+o=new MutationObserver(lift);o.observe(document.documentElement,{childList:true,subtree:true});addEventListener('resize',lift);
+/* the dark theme shows a full-screen dialog that covers the page, so the badge moves into it while it is open */
+function dock(){var h=document.querySelector('bestportfolio-badge'),d=document.querySelector('dialog.cooking');if(!h)return;var want=d&&d.open?d:document.body;if(h.parentNode!==want){if(o)o.disconnect();want.appendChild(h)}h.style.setProperty('bottom',want===d?'12px':h.style.bottom||'0','important');if(want!==d)lift()}
+addEventListener('portfolio-theme-change',function(){setTimeout(dock,150);setTimeout(dock,700)});document.addEventListener('click',function(){setTimeout(dock,200)},true);setInterval(dock,1500)})();</script>
 <script src="home/book-phone.js?v=1.1.36"></script>
 <script src="home/book-desktop.js?v=1.1.36"></script>
 <script>dispatchEvent(new Event('site-built'))</script>
