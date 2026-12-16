@@ -275,6 +275,7 @@ const scene=el(`<div class="campsite" id="campsite">
  <div class="campbtns"><label class="clock"><span id="clocktext">6:15 pm</span><input type="range" id="hour" min="6" max="29" step="0.05" value="18.25" aria-label="Time of day"></label>
   <button data-do="fire">Stoke the fire</button><button data-do="stone">Throw a stone</button><button data-do="guitar">Play guitar</button><button data-do="bike">Start the bike</button><button data-do="star">Wish on a star</button><button data-do="season" id="season">Season: Clear</button></div>
  <p class="bye">Until the next idea. <a href="#top">Back to the top</a></p>
+ <p class="copyright">© 2026 Abhishek Bhowmick · Made with <span aria-hidden="true">❤</span><span class="sr">love</span></p>
 </div>`);
 camp.replaceChildren(writing,scene);
 /* a small nudge that the camp has sound: the words show for a few seconds, then it shrinks to the speaker.

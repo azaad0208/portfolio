@@ -330,3 +330,11 @@ html body .line .snap{will-change:translate,rotate;translate:0 0}
 html body .pocket{grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
 html body .pocket h3{white-space:normal}
 @media(max-width:1000px){html body .pocket{grid-template-columns:1fr 1fr}html body .pocket>div:last-child:nth-child(odd){grid-column:1/-1}}
+
+/* the small sign-off in the corner of the camp: copyright and made with love. Desktop: bottom-left (the menu bar is in the middle). Phone: under "Back to the top", above the menu bar. */
+html body .campsite p.copyright{position:absolute;left:22px;bottom:16px;margin:0;z-index:5;font:500 13px/1.2 var(--body,system-ui,sans-serif);color:#fff;text-shadow:0 1px 3px #000a;opacity:.85;pointer-events:none;transition:color 1.2s,text-shadow 1.2s}
+html body .campsite p.copyright span[aria-hidden]{color:#ff6b86}
+html body .campsite p.copyright .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+html body .campsite.snowy:not(.night) p.copyright{color:#14185a;text-shadow:0 0 4px #fff,0 0 8px #fff}
+html body .campsite.snowy:not(.night) p.copyright span[aria-hidden]{color:#e0405a}
+@media(max-width:760px){html body .campsite p.copyright{left:0;right:0;bottom:78px;text-align:center;font-size:12px}html body .campsite p.bye{bottom:98px}}
