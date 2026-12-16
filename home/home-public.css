@@ -338,3 +338,6 @@ html body .campsite p.copyright .sr{position:absolute;width:1px;height:1px;overf
 html body .campsite.snowy:not(.night) p.copyright{color:#14185a;text-shadow:0 0 4px #fff,0 0 8px #fff}
 html body .campsite.snowy:not(.night) p.copyright span[aria-hidden]{color:#e0405a}
 @media(max-width:760px){html body .campsite p.copyright{left:0;right:0;bottom:78px;text-align:center;font-size:12px}html body .campsite p.bye{bottom:98px}}
+
+/* work cards with a short looping video instead of a still picture */
+html body #prints .print .shot video.cardvid{display:block;width:100%;height:auto;background:#1b1b1b}

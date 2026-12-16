@@ -4,7 +4,7 @@ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const root=document.documentElement;
 const P='img/projects/ai/';
 const builds=[
- {n:'Hive',img:P+'hive.webp',d:'Figma plugin that builds, documents and audits design systems.',t:'Figma, Gemini, Claude Code',url:'work/hive.html',c:'#e0b66a'},
+ {n:'Hive',img:P+'hive.webp',d:'Figma plugin that builds, documents and audits design systems.',t:'Figma, Gemini, Claude Code',url:'work/hive.html',vid:'img/projects/hive/hive-card-montage-lg.mp4?v=2',vidSm:'img/projects/hive/hive-card-montage-sm.mp4?v=2',c:'#e0b66a'},
  {n:'FitOS',img:P+'Fitos-gym_ecosystem.webp',d:'One system for multi-branch gyms.',t:'Gemini, AI Studio, Cursor, ChatGPT',url:'work/fitos.html',c:'#8fd6b5'},
  {n:'Design Arcade',img:P+'design-arcade.webp',d:'Playable arcade games inside Figma.',t:'Figma, ChatGPT, Gemini, VS Code',url:'https://www.figma.com/community/plugin/1630586678262398992/design-arcade',c:'#a99bff'},
  {n:'Vernac',img:P+'vernac.webp',d:'Translates Figma text layers into Indic and other languages.',t:'Figma, Gemini, VS Code',url:'https://www.figma.com/community/plugin/1665010377089179726/vernac-instant-multi-language-text-translator',c:'#f0a3a3'},
@@ -65,7 +65,9 @@ $$('.pick').forEach(nav=>nav.onclick=e=>{const b=e.target.closest('button');if(!
 $('#stops').innerHTML=[...jobs].map(j=>`<div class="stop"><em class="flag" aria-hidden="true">${['Now in Bengaluru','Marketplaces','10,000+ dealers','First UX role','Nine years of VFX'][jobs.indexOf(j)]}</em><small>${j[0]}</small><h3>${j[1]}</h3><p>${j[2]}</p><small>${j[3].join('. ')}.</small></div>`).join('');
 const barH=()=>root.style.setProperty('--bar',$('.bar').offsetHeight+'px');addEventListener('resize',barH);barH();
 /* ---------- work ---------- */
-$('#prints').innerHTML=[builds[0],builds[1],builds[2]].map(b=>`<article class="print"><div class="shot"><img loading="lazy" src="${b.img}" alt="${b.n}"></div><div><h3>${b.n}</h3><p class="lead" style="margin-top:10px">${b.d}</p><div class="row">${link(b)}</div></div></article>`).join('');
+$('#prints').innerHTML=[builds[0],builds[1],builds[2]].map(b=>`<article class="print"><div class="shot">${b.vid?`<video class="cardvid" muted loop playsinline preload="none" poster="${b.img}" data-src="${b.vid}" data-sm="${b.vidSm||b.vid}" aria-label="${b.n} preview"></video>`:`<img loading="lazy" src="${b.img}" alt="${b.n}">`}</div><div><h3>${b.n}</h3><p class="lead" style="margin-top:10px">${b.d}</p><div class="row">${link(b)}</div></div></article>`).join('');
+/* card videos: small file on phones, big on desktop; play only while on screen; wait out slow or data-saving connections and reduced motion (the still picture stays) */
+{const vs=$$('#prints video.cardvid');if(vs.length&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&!window.SLOWNET&&window.TIER!=='min'&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.src)v.src=innerWidth<=760?v.dataset.sm:v.dataset.src;v.play().catch(()=>{})}else v.pause()}),{threshold:.35});vs.forEach(v=>io.observe(v))}}
 $$('#prints .print .shot').forEach(s=>tilt(s,8,'paper'));
 /* a click anywhere on a work card does what its button does */
 $('#prints').addEventListener('click',e=>{const card=e.target.closest('.print'),go=card&&card.querySelector('.row a.btn');
