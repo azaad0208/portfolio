@@ -53,8 +53,8 @@ $$('.roadcard').forEach((c,i)=>hang(c,[-.7,.6,-.5,.7,-.6][i],.55));
 
 /* ---------- case notes: a few highlights beside each one ---------- */
 const hl=[
- ['Hive','Design system chores, done inside the file.',['Build tokens','Build components','Audit coverage','Free and open source']],
  ['FitOS','One gym, four kinds of people, one live system.',['Owners','Branch managers','Trainers','Members']],
+ ['Hive','Design system chores, done inside the file.',['Build tokens','Build components','Audit coverage','Free and open source']],
  ['Design Arcade','Games, inside the design tool.',['Figma plugin','Playable games']]
 ];
 $$('#prints .print').forEach((p,i)=>{const row=p.querySelector('.row');row.insertAdjacentHTML('beforebegin',`<p class="note">${hl[i][1]}</p><p class="flags">${hl[i][2].map(x=>`<span>${x}</span>`).join('')}</p>`);

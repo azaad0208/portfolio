@@ -23,7 +23,8 @@ const DATA={
    ['The problem','A client with three gyms could not be at all of them. Work ran on WhatsApp, calls, paper registers and manual coordination.'],
    ['My role','Research, design and development, with AI tools and agents.'],
    ['Who it serves',['Global Owner: sees every branch','Branch Co-Owner: runs one branch','Trainer: shifts, clients and workouts','Trainee: entry, workouts and renewal'],'two'],
-   ['The idea','Enter once, use everywhere. A member checks in once, and the trainer, branch and owner each see what matters to them.','two']],
+   ['The idea','Enter once, use everywhere. A member checks in once, and the trainer, branch and owner each see what matters to them.','two'],
+   ['From research to screens',['Owner cannot be at every branch: one network command center','Membership checks slow the desk: the plan is checked at check-in','Trainer presence was unclear: clock-in and clock-out','Client details were scattered: one view for each client'],'two']],
   status:[['Live','Owner and Co-Owner operations, trainer clock-in/out'],['In adoption','Trainer workflows'],['Designed, not live','Trainee experience']],
   note:'Early reports show much less operational effort and reporting time. No exact figure is claimed yet; it is still being measured.'}
 };
