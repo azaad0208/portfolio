@@ -344,3 +344,10 @@ html body .campsite.snowy:not(.night) p.copyright span[aria-hidden]{color:#e0405
 /* work cards with a short looping video instead of a still picture */
 /* rounded like the card pictures; no dark backing (it showed as a fringe) and a clip-path so the tilted edge is drawn smooth */
 html body #prints .print .shot video.cardvid{display:block;width:100%;height:auto;border-radius:10px;clip-path:inset(0 round 10px);background:#14185a0d;backface-visibility:hidden}
+/* hero intro: three short parts instead of one block: who, what, proof */
+html body .hero p.lead>span{display:block}
+html body .hero p.lead>span+span{margin-top:.15em}
+/* the three parts sit close, and the clear gap comes after them, so they read as one group */
+html[data-world="trail"] body .hero.notebook p.lead{margin-bottom:0}
+html[data-world="trail"] body .hero.notebook p.note{margin-top:40px}
+html body .hero p.lead>span:first-child{font-weight:700}
