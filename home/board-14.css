@@ -64,17 +64,14 @@ html body .tome .turn:hover{background:var(--accent);border-color:var(--accent);
 /* the hero photo: a clean photographic print, taped up, a little way off the wall */
 html body .photo,html body .photo:hover{filter:none}
 html body .photo .card{clip-path:none;border-radius:4px;padding:14px 14px 18px;background:linear-gradient(160deg,#fff 0%,#fffdf9 55%,#faf7f0 100%);
- box-shadow:inset 0 1px 0 #fff,0 0 0 1px #14185a0d,
-  calc(1px - var(--mx,0)*3px) calc(2px - var(--my,0)*2px) 3px #14185a14,
-  calc(4px - var(--mx,0)*9px) calc(10px - var(--my,0)*6px) 18px -4px #14185a17,
-  calc(10px - var(--mx,0)*18px) calc(28px - var(--my,0)*12px) 48px -10px #14185a24,
-  calc(16px - var(--mx,0)*24px) calc(48px - var(--my,0)*16px) 80px -24px #14185a1f;
+ /* soft, like the work cards: a faint edge and a short shadow (the deep layers looked hard) */
+ box-shadow:inset 0 1px 0 #fff,0 0 0 1px #14185a12,
+  calc(1px - var(--mx,0)*2px) calc(1px - var(--my,0)*1px) 2px #14185a14,
+  calc(3px - var(--mx,0)*6px) calc(9px - var(--my,0)*4px) 22px -8px #14185a26;
  transition:box-shadow .35s ease-out}
-html body .photo:hover .card{box-shadow:inset 0 1px 0 #fff,0 0 0 1px #14185a0d,
-  calc(2px - var(--mx,0)*4px) calc(3px - var(--my,0)*2px) 5px #14185a12,
-  calc(6px - var(--mx,0)*11px) calc(16px - var(--my,0)*7px) 26px -4px #14185a16,
-  calc(13px - var(--mx,0)*22px) calc(38px - var(--my,0)*14px) 62px -10px #14185a22,
-  calc(20px - var(--mx,0)*28px) calc(62px - var(--my,0)*18px) 100px -24px #14185a1d}
+html body .photo:hover .card{box-shadow:inset 0 1px 0 #fff,0 0 0 1px #14185a12,
+  calc(1px - var(--mx,0)*3px) calc(2px - var(--my,0)*1px) 3px #14185a14,
+  calc(5px - var(--mx,0)*8px) calc(14px - var(--my,0)*5px) 30px -10px #14185a26}
 /* the old fold lines ran across the face of the print; what is left is a soft gloss that moves with you */
 html body .photo .crease{border-radius:inherit;background:linear-gradient(115deg,#fff0 34%,#ffffff2e 47%,#fff0 60%);background-size:220% 100%;background-position:calc(50% - var(--mx,0)*90%) 0;transition:background-position .35s ease-out}
 html body .photo .pic{position:relative;border-radius:2px;background:radial-gradient(120% 90% at 50% 18%,#f4f7f5,#dfe6e4 70%,#d3dbda)}
