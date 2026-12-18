@@ -64,10 +64,11 @@ $$('#prints .flags').forEach(f=>seeFlags.observe(f));
 /* See more: a few more projects, in the same card */
 {const D='img/projects/',more=[
   {n:'Designing for Deals',img:D+'discount-engine.webp',d:'A discount system for a luxury jewellery store.',soon:true,note:'Offers that show up where people already buy.',flags:['UX Design','User Research','Discount engine','Admin panel']},
-  {n:'Vernac',img:builds[3].img,d:builds[3].d,url:builds[3].url,lab:'Open Vernac',note:'See a layout in another language before build.',flags:['Figma plugin','Indic languages','Overflow check']},
-  {n:'Vivid',img:builds[4].img,d:builds[4].d,url:builds[4].url,lab:'Open Vivid',note:'Any image in, a usable palette out.',flags:['Five palette types','Lock and regenerate','PNG, JSON, CSS']}];
+  {n:'Vernac',img:builds[3].img,d:builds[3].d,url:'work/vernac.html',lab:'View Vernac',same:true,note:'See a layout in another language before build.',flags:['Figma plugin','Indic languages','Side-by-side frames']},
+  {n:'Vivid',img:builds[4].img,d:builds[4].d,url:'work/vivid.html',lab:'View Vivid',same:true,note:'Any image in, a usable palette out.',flags:['Five palette types','Lock and regenerate','PNG, JSON, CSS']},
+  {n:'Typing Arcade',img:D+'ai/typing-arcade.webp',d:'Typing practice games inside Figma and FigJam.',url:'work/typing-arcade.html',lab:'View Typing Arcade',same:true,note:'Learn to type by playing, not drilling.',flags:['Figma plugin','Two games','Works offline']}];
  const btn=$('#seemore');btn.onclick=()=>{btn.setAttribute('aria-expanded','true');
-  $('#prints').insertAdjacentHTML('beforeend',more.map(b=>`<article class="print more"><div class="shot"><img loading="lazy" src="${b.img}" alt="${b.n}"></div><div><h3>${b.n}</h3><p class="lead" style="margin-top:10px">${b.d}</p><p class="note">${b.note}</p><p class="flags">${b.flags.map(x=>`<span>${x}</span>`).join('')}</p><div class="row">${b.soon?'<span class="soon">Coming soon</span>':`<a class="btn" href="${b.url}" target="_blank" rel="noopener">${b.lab}</a>`}</div></div></article>`).join(''));
+  $('#prints').insertAdjacentHTML('beforeend',more.map(b=>`<article class="print more"><div class="shot"><img loading="lazy" src="${b.img}" alt="${b.n}"></div><div><h3>${b.n}</h3><p class="lead" style="margin-top:10px">${b.d}</p><p class="note">${b.note}</p><p class="flags">${b.flags.map(x=>`<span>${x}</span>`).join('')}</p><div class="row">${b.soon?'<span class="soon">Coming soon</span>':`<a class="btn" href="${b.url}"${b.same?'':' target="_blank" rel="noopener"'}>${b.lab}</a>`}</div></div></article>`).join(''));
   $$('#prints .print.more').forEach(p=>{const s=p.querySelector('.shot');s.insertAdjacentHTML('afterbegin','<i class="washi" aria-hidden="true"></i>');tilt(s,8,'paper');const f=p.querySelector('.flags');seeFlags.observe(f)});
   btn.parentElement.hidden=true;sfx.paper&&sfx.paper()}}
 

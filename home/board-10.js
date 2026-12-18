@@ -6,12 +6,12 @@ const P='img/projects/ai/';
 const builds=[
  {n:'Hive',img:P+'hive.webp',d:'Figma plugin that builds, documents and audits design systems.',t:'Figma, Gemini, Claude Code',url:'work/hive.html',vid:'img/projects/hive/hive-card-lg.mp4?v=2',vidSm:'img/projects/hive/hive-card-sm.mp4?v=2',poster:'img/projects/hive/hive-card-poster.webp?v=2',c:'#e0b66a'},
  {n:'FitOS',img:P+'Fitos-gym_ecosystem.webp',d:'One system for multi-branch gyms.',vid:'img/projects/fitos/product/fitos-card-lg.mp4?v=2',vidSm:'img/projects/fitos/product/fitos-card-sm.mp4?v=2',poster:'img/projects/fitos/product/fitos-card-poster.webp?v=2',t:'Gemini, AI Studio, Cursor, ChatGPT',url:'work/fitos.html',c:'#8fd6b5'},
- {n:'Design Arcade',img:P+'design-arcade.webp',d:'Playable arcade games inside Figma.',t:'Figma, ChatGPT, Gemini, VS Code',url:'https://www.figma.com/community/plugin/1630586678262398992/design-arcade',c:'#a99bff'},
+ {n:'Design Arcade',img:P+'design-arcade.webp',d:'Playable arcade games inside Figma.',page:'work/design-arcade.html',t:'Figma, ChatGPT, Gemini, VS Code',url:'https://www.figma.com/community/plugin/1630586678262398992/design-arcade',c:'#a99bff'},
  {n:'Vernac',img:P+'vernac.webp',d:'Translates Figma text layers into Indic and other languages.',t:'Figma, Gemini, VS Code',url:'https://www.figma.com/community/plugin/1665010377089179726/vernac-instant-multi-language-text-translator',c:'#f0a3a3'},
  {n:'Vivid',img:P+'vivid.webp',d:'Palettes from any image, with export.',t:'Figma, Gemini, VS Code',url:'https://www.figma.com/community/plugin/1573288416469934658/vivid-color-palette-generator',c:'#8cc4f0'},
  {n:'QuickBite',img:P+'quickbite.webp',d:'Restaurant operations and delivery. Coming soon.',t:'Gemini, AI Studio, ChatGPT',c:'#6d6890'}
 ];
-const link=b=>b.url?((b.url.startsWith('case')||b.url.startsWith('work/'))?`<a class="btn caselink" href="${b.url}">Read the ${b.n} case study</a>`:`<a class="btn" href="${b.url}" target="_blank" rel="noopener">Open ${b.n}</a>`):'<span class="btn ghost">Coming soon</span>';
+const link=b=>b.page?`<a class="btn" href="${b.page}">View ${b.n}</a>`:b.url?((b.url.startsWith('case')||b.url.startsWith('work/'))?`<a class="btn caselink" href="${b.url}">Read the ${b.n} case study</a>`:`<a class="btn" href="${b.url}" target="_blank" rel="noopener">Open ${b.n}</a>`):'<span class="btn ghost">Coming soon</span>';
 
 /* newest first, from the CV */
 const jobs=[
