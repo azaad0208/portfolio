@@ -63,7 +63,7 @@ const seeFlags=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.tog
 $$('#prints .flags').forEach(f=>seeFlags.observe(f));
 /* See more: a few more projects, in the same card */
 {const D='img/projects/',more=[
-  {n:'Designing for Deals',img:D+'discount-engine.webp',d:'A discount system for a luxury jewellery store.',soon:true,note:'Offers that show up where people already buy.',flags:['UX Design','User Research','Discount engine','Admin panel']},
+  {n:'Designing for Deals',img:D+'discount-engine.webp',d:'A discount system for a luxury jewellery store.',url:'work/designing-for-deals.html',lab:'View Designing for Deals',same:true,note:'Offers that show up where people already buy.',flags:['UX Design','User Research','Discount engine','Admin panel']},
   {n:'Vernac',img:builds[3].img,d:builds[3].d,url:'work/vernac.html',lab:'View Vernac',same:true,note:'See a layout in another language before build.',flags:['Figma plugin','Indic languages','Side-by-side frames']},
   {n:'Vivid',img:builds[4].img,d:builds[4].d,url:'work/vivid.html',lab:'View Vivid',same:true,note:'Any image in, a usable palette out.',flags:['Five palette types','Lock and regenerate','PNG, JSON, CSS']},
   {n:'Typing Arcade',img:D+'ai/typing-arcade.webp',d:'Typing practice games inside Figma and FigJam.',url:'work/typing-arcade.html',lab:'View Typing Arcade',same:true,note:'Learn to type by playing, not drilling.',flags:['Figma plugin','Two games','Works offline']}];
