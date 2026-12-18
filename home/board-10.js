@@ -4,7 +4,7 @@ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const root=document.documentElement;
 const P='img/projects/ai/';
 const builds=[
- {n:'Hive',img:P+'hive.webp',d:'Figma plugin that builds, documents and audits design systems.',t:'Figma, Gemini, Claude Code',url:'work/hive.html',vid:'img/projects/hive/hive-real-lg.mp4?v=1',vidSm:'img/projects/hive/hive-real-sm.mp4?v=1',poster:'img/projects/hive/hive-real-poster.webp?v=1',c:'#e0b66a'},
+ {n:'Hive',img:P+'hive.webp',d:'Figma plugin that builds, documents and audits design systems.',t:'Figma, Gemini, Claude Code',url:'work/hive.html',vid:'img/projects/hive/hive-card-lg.mp4?v=2',vidSm:'img/projects/hive/hive-card-sm.mp4?v=2',poster:'img/projects/hive/hive-card-poster.webp?v=2',c:'#e0b66a'},
  {n:'FitOS',img:P+'Fitos-gym_ecosystem.webp',d:'One system for multi-branch gyms.',vid:'img/projects/fitos/product/fitos-card-lg.mp4?v=2',vidSm:'img/projects/fitos/product/fitos-card-sm.mp4?v=2',poster:'img/projects/fitos/product/fitos-card-poster.webp?v=2',t:'Gemini, AI Studio, Cursor, ChatGPT',url:'work/fitos.html',c:'#8fd6b5'},
  {n:'Design Arcade',img:P+'design-arcade.webp',d:'Playable arcade games inside Figma.',t:'Figma, ChatGPT, Gemini, VS Code',url:'https://www.figma.com/community/plugin/1630586678262398992/design-arcade',c:'#a99bff'},
  {n:'Vernac',img:P+'vernac.webp',d:'Translates Figma text layers into Indic and other languages.',t:'Figma, Gemini, VS Code',url:'https://www.figma.com/community/plugin/1665010377089179726/vernac-instant-multi-language-text-translator',c:'#f0a3a3'},
