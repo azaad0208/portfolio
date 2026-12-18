@@ -96,7 +96,7 @@ function hero(doc){
  document.title=copy.querySelector('h1').textContent+' case study | Abhishek Bhowmick';
  const kicker=copy.querySelector('.work-kicker'),chips=copy.querySelector('.ai-work-chips'),quote=copy.querySelector('.work-quote');
  [kicker,chips,quote].forEach(n=>n?.remove());
- const h2_=copy.querySelector('h2'),HOOK={fitos:['What happens when the owner is not in the room?','not in the room'],hive:['What if your design system built itself?','built itself']}[p];
+ const h2_=copy.querySelector('h2'),HOOK={fitos:['What happens when the owner is not at the gym?','not at the gym'],hive:['What if your design system built itself?','built itself']}[p];
  if(h2_&&HOOK){const hk=el('p','hook');hk.innerHTML=HOOK[0].replace(HOOK[1],`<mark class="v-hi">${HOOK[1]}</mark>`);const sub=el('p','sub');sub.textContent=h2_.textContent;h2_.replaceWith(hk);hk.after(sub);sub.after(el('i','cue'));}
  const words=el('div','words',...copy.children),out=[words];
  if(cover){cover.removeAttribute('class');out.push(el('figure','print taped',cover))}
