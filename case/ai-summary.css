@@ -9,3 +9,9 @@ html body .ai-sum li a:hover{background:#eceefb}
 .ai-sum li img{width:22px;height:22px;object-fit:contain;flex:none;margin:0}
 .ai-sum a:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
 @media(max-width:640px){.ai-sum{display:block;margin-left:0}}
+/* the AI button stands out: soft fill, and theme colours travelling round its edge */
+@property --ai-turn{syntax:"<angle>";inherits:false;initial-value:0deg}
+html body .ai-sum>.sum-open-btn{border:2px solid transparent;background:linear-gradient(100deg,#eef0ff,#fff0f7) padding-box,conic-gradient(from var(--ai-turn),var(--accent),#8a5cf6,#ff7bbd,#ffc93c,#38c6a5,var(--accent)) border-box;animation:ai-turn 4s linear infinite}
+html body .ai-sum>.sum-open-btn:hover{background:linear-gradient(100deg,#e4e8ff,#ffe6f2) padding-box,conic-gradient(from var(--ai-turn),var(--accent),#8a5cf6,#ff7bbd,#ffc93c,#38c6a5,var(--accent)) border-box}
+@keyframes ai-turn{to{--ai-turn:360deg}}
+@media(prefers-reduced-motion:reduce){html body .ai-sum>.sum-open-btn{animation:none}}
