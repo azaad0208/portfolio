@@ -30,10 +30,7 @@ html body .in-card .in-words h3+small{margin-top:22px}
 
 /* audit: tested while it was being built */
 html body .audit ul.au-grid{list-style:none;margin:26px 0 34px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-html body .audit .au-card{display:grid;grid-template-columns:40px minmax(0,1fr);grid-template-areas:"i n" "t t" "s s" "k k";grid-template-rows:auto auto auto 1fr;gap:4px 14px;align-content:start;align-items:center;margin:0;padding:20px 20px 14px;background:var(--paper);box-shadow:var(--lift);border-radius:6px}
-.au-ic{grid-area:i;display:grid;place-items:center;width:40px;height:40px}
-.au-ic svg{width:32px;height:32px;fill:none;stroke:var(--c1);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.au-card:nth-child(4n+2) .au-ic svg{stroke:var(--c2)}.au-card:nth-child(4n+3) .au-ic svg{stroke:var(--c3)}.au-card:nth-child(4n) .au-ic svg{stroke:var(--c4)}
+html body .audit .au-card{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"n" "t" "s" "k";grid-template-rows:auto auto auto 1fr;gap:4px 10px;align-content:start;align-items:center;margin:0;padding:20px 20px 14px;background:var(--paper);box-shadow:var(--lift);border-radius:6px}
 .au-card>strong{grid-area:n;font:400 22px/1.2 "Gambarino",serif;color:var(--ink)}
 html body .audit .au-card>p{grid-area:t;align-self:start;margin:10px 0 12px;font-size:16.5px;line-height:1.45;color:#4b5081}
 .au-two{grid-area:s;display:grid;grid-template-columns:1fr 1fr;gap:10px}
