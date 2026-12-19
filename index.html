@@ -57,7 +57,7 @@
  if(q.get('stats'))addEventListener('load',function(){var b=document.createElement('div');b.id='stats';b.style.cssText='position:fixed;left:8px;top:8px;z-index:100000;background:#14185a;color:#fff;font:600 13px/1.5 monospace;padding:6px 10px;border-radius:8px;pointer-events:none;white-space:pre';document.body.appendChild(b);
   setInterval(function(){var kb=performance.getEntriesByType('resource').reduce(function(a,r){return a+(r.encodedBodySize||0)},0)/1024;var f=window.FPSNOW||{};
    b.textContent='level: '+window.TIER+'\ndownloaded: '+(kb/1024).toFixed(2)+' MB\n'+Object.keys(f).map(function(i){return i+': '+f[i]}).join('\n')},700)})})();</script>
-<script src="home/xmas.js?v=1.1.65"></script>
+<script src="home/xmas.js?v=1.1.98"></script>
 <style>
 /* loading screen: shown at once, before any other style arrives */
 #loadscreen{display:none}
@@ -209,6 +209,6 @@ addEventListener('portfolio-theme-change',function(){setTimeout(dock,150);setTim
 <script src="home/book-phone.js?v=1.1.36"></script>
 <script src="home/book-desktop.js?v=1.1.36"></script>
 <script>dispatchEvent(new Event('site-built'))</script>
-<script type="module" src="home/board-14-3d.js?v=1.1.111"></script>
+<script type="module" src="home/board-14-3d.js?v=1.1.112"></script>
 </body>
 </html>

@@ -1380,6 +1380,8 @@ if(shelfC)stage(shelfC,new THREE.PerspectiveCamera(28,1,.1,60),(scene,camera)=>{
  let cx=0;
  return(t,dt,aspect)=>{now=t;
   const tan=Math.tan(camera.fov*Math.PI/360),dist=Math.max(2.68/tan,2.72/(tan*aspect))+.7;cx+=((still?0:look*.7)-cx)*.06;camera.position.set(cx,.25,dist);camera.lookAt(0,0,0);
+  /* Christmas: tell snow.js where the two top front corners of the case are on the screen */
+  if(window.xmShelf){camera.updateMatrixWorld();const a=new THREE.Vector3(-2.71,2.535,.89).project(camera),b=new THREE.Vector3(2.71,2.535,.89).project(camera),w=shelfC.clientWidth,h=shelfC.clientHeight;xmShelf((a.x+1)/2*w,(b.x+1)/2*w,(1-(a.y+b.y)/2)/2*h)}
   /* the picked book leaves the shelf, comes to the front and shows its whole cover */
   list.forEach((b,i)=>{const want=i==sel&&!narrow.matches?1:0;b.g.visible=!(narrow.matches&&i==outBook);b.k+=(want-b.k)*(still?1:Math.min(1,dt*4.2));const k=b.k,out=Math.min(1,k*2),fly=Math.max(0,(k-.2)/.8),f=fly*fly*(3-2*fly),lift=i==hover&&i!=sel?1:0;
    b.g.position.set(b.home.x,b.home.y+k*.09,b.home.z+k*.78+lift*.18);
