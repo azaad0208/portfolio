@@ -144,19 +144,38 @@ const LEVEL=window.TIER||'full',Q={full:{fps:60,dpr:1.6,shelf:2.5,sun:2048,refl:
 /* the bike model is sent packed (about a third of the size) and opened here; the plain file is the fallback */
 const bikeFile=async()=>{try{if(!window.DecompressionStream)throw 0;const r=await fetch('assets/bike4.glb.gz?v=5');if(!r.ok)throw 0;let b=await r.arrayBuffer();const h=new Uint8Array(b,0,2);if(h[0]==31&&h[1]==139)b=await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();return b}catch(e){return (await fetch('assets/bike4.glb?v=5')).arrayBuffer()}};
 const loadBike=(done,_,fail)=>bikeFile().then(b=>new GLTFLoader().parse(b,'',done,fail)).catch(fail||console.error);
+/* On laptops the shelf and the camp are built ahead of time, one after the other, in moments when the visitor is
+   not scrolling, so the page does not stall as they arrive. Phones and slow links build them on the way, as before. */
+const ahead=[];let moved=0;
+for(const e of ['scroll','wheel','pointerdown','keydown'])addEventListener(e,()=>moved=performance.now(),{passive:true});
+const nextAhead=()=>{if(!ahead.length)return;
+ if(document.hidden||performance.now()-moved<700){setTimeout(nextAhead,500);return}
+ ahead.shift()();setTimeout(nextAhead,1500)};
+function quietly(job){
+ if(LEVEL!='full'||LITE||window.SLOWNET)return;
+ ahead.push(job);if(ahead.length>1)return;
+ /* at Christmas, wait until the elves have finished their run */
+ const later=()=>setTimeout(nextAhead,window.XMAS?7500:2500);
+ if(document.readyState=='complete')later();else addEventListener('load',later,{once:true});
+}
 function stage(canvas,camera,setup){
  let built=false;const go=()=>{if(built)return;built=true;near.disconnect();build(canvas,camera,setup)};
  const near=new IntersectionObserver(es=>{if(es[es.length-1].isIntersecting)go()},{rootMargin:LEVEL=='min'?'300px':canvas.id=='campcanvas'?'1600px':'900px'});near.observe(canvas);
+ if(canvas.id=='shelfcanvas'||canvas.id=='campcanvas')quietly(go);
 }
 function build(canvas,camera,setup){
  let renderer;try{renderer=new THREE.WebGLRenderer({canvas,antialias:LEVEL!='min',alpha:true})}catch(e){/* no 3D on this device: the page carries on without it */document.documentElement.classList.add('nogl');if(canvas.id=='campcanvas'){window.campReady=true;document.dispatchEvent(new CustomEvent('camp-ready'))}return}
  renderer.setPixelRatio(canvas.id=='shelfcanvas'?Math.min(Math.max(devicePixelRatio*1.4,LEVEL=='full'?2:1),Q.shelf):Math.min(devicePixelRatio,Q.dpr));renderer.shadowMap.enabled=Q.sun>0;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
  const scene=new THREE.Scene();
- const update=setup(scene,camera,renderer);let seen=false,last=0,w=0,h=0,time=0,slow=0,count=0,skip=40;
+ const update=setup(scene,camera,renderer);
+ /* shelf and camp: let the graphics card prepare in the background, then draw once even if not on screen yet */
+ const big=canvas.id=='shelfcanvas'||canvas.id=='campcanvas';let compiled=!big,drawn=!big;
+ if(big)(renderer.compileAsync?renderer.compileAsync(scene,camera):Promise.resolve()).catch(()=>{}).then(()=>compiled=true);
+ let seen=false,last=0,w=0,h=0,time=0,slow=0,count=0,skip=40;
  /* the road map keeps its smoothness on phones: it is a light scene and the bike is meant to glide */
  const cap=canvas.id=='ridemap'?(LEVEL=='min'?30:60):Q.fps;
  new IntersectionObserver(es=>seen=es[0].isIntersecting).observe(canvas);
- renderer.setAnimationLoop(now=>{const warm=canvas.id=='campcanvas'&&!window.campReady;if(!(seen||warm)||!canvas.clientWidth)return;
+ renderer.setAnimationLoop(now=>{const warm=canvas.id=='campcanvas'&&!window.campReady;if(!compiled||!(seen||warm||!drawn)||!canvas.clientWidth)return;drawn=true;
   const gap=now-last;if(gap<1000/cap-5)return;const dt=Math.min(.1,gap/1000);last=now;
   /* if the device cannot keep up, draw fewer pixels, a step at a time */
   if(seen&&gap<400){if(skip)skip--;else{slow+=gap;if(++count==60){const avg=slow/count;(window.FPSNOW||(window.FPSNOW={}))[canvas.id]=Math.round(1000/avg)+' fps';if(avg>1000/cap*1.6&&renderer.getPixelRatio()>1){renderer.setPixelRatio(Math.max(1,renderer.getPixelRatio()-.25));w=0}slow=count=0}}}

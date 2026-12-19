@@ -98,14 +98,16 @@
 
  /* ---------- the bookshelf ---------- */
  /* board-14-3d.js tells us where the two top corners of the case are on the screen */
- let shelf=null,shelfKey='';
+ let shelf=null,shelfKey='',drawnAt=0;
  window.xmShelf=(x0,x1,y)=>{
   const stage=document.querySelector('.shelfstage');if(!stage)return;
-  const w=stage.clientWidth,s=(x1-x0)/491,key=[Math.round(x0),Math.round(x1),Math.round(y),w,dpr()].join();
-  if(key===shelfKey&&shelf&&shelf.isConnected)return;shelfKey=key;
+  const w=stage.clientWidth,s=(x1-x0)/491,key=[Math.round((x1-x0)/3),Math.round(y/2),w,dpr()].join();
+  /* the view shifts a little with the mouse: slide the snow with it instead of drawing it again */
+  if(key===shelfKey&&shelf&&shelf.isConnected){shelf.style.transform=`translateX(${(x0-drawnAt).toFixed(1)}px)`;return}
+  shelfKey=key;drawnAt=x0;
   if(!shelf||!shelf.isConnected){shelf=document.createElement('canvas');shelf.className='xm-shelfsnow';shelf.setAttribute('aria-hidden','true');stage.append(shelf)}
   const up=40,side=24,h=Math.ceil(y+40),k=dpr();
-  Object.assign(shelf.style,{top:-up+'px',left:-side+'px',width:(w+side*2)+'px',height:(h+up)+'px'});
+  Object.assign(shelf.style,{transform:'none',top:-up+'px',left:-side+'px',width:(w+side*2)+'px',height:(h+up)+'px'});
   shelf.width=(w+side*2)*k;shelf.height=(h+up)*k;
   const g=shelf.getContext('2d');g.scale(k,k);
   const box=[x0+side,y+up,x1+side,Math.max(3,7*s)];

@@ -610,21 +610,21 @@ document.addEventListener('camp-hit',e=>{if(e.detail!='treesnowonly')return;
   {const c=op.querySelector('canvas');c.width=op.offsetWidth*2;c.height=op.offsetHeight*2;window.coverArt(c.getContext('2d'),c.width,c.height,name)}
   const cover=op.querySelector('canvas'),leaf=op.querySelector('.inside');
   /* first visit: a short fade in. Changing books: the new cover is simply there */
-   const come=op.animate([{opacity:first?0:1},{opacity:1}],{duration:240,easing:'ease-out',fill:'backwards'});
-  const lift=cover.animate([{transform:'perspective(1800px) rotateY(0deg)',filter:'brightness(1)'},{transform:'perspective(1800px) rotateY(-90deg)',filter:'brightness(.8)'}],{duration:460,delay:520,easing:'cubic-bezier(.45,0,.9,.6)',fill:'forwards'});
-  const land=leaf.animate([{transform:'perspective(1800px) rotateY(90deg)',filter:'brightness(.8)'},{transform:'perspective(1800px) rotateY(0deg)',filter:'brightness(1)'}],{duration:560,delay:980,easing:'cubic-bezier(.15,.5,.35,1)',fill:'both'});
+   const come=op.animate([{opacity:first?0:1},{opacity:1}],{duration:160,easing:'ease-out',fill:'backwards'});
+  const lift=cover.animate([{transform:'perspective(1800px) rotateY(0deg)',filter:'brightness(1)'},{transform:'perspective(1800px) rotateY(-90deg)',filter:'brightness(.8)'}],{duration:380,delay:110,easing:'cubic-bezier(.45,0,.9,.6)',fill:'forwards'});
+  const land=leaf.animate([{transform:'perspective(1800px) rotateY(90deg)',filter:'brightness(.8)'},{transform:'perspective(1800px) rotateY(0deg)',filter:'brightness(1)'}],{duration:420,delay:480,easing:'cubic-bezier(.15,.5,.35,1)',fill:'both'});
   lift.onfinish=()=>{cover.style.visibility='hidden'};
-  leaf.style.visibility='hidden';setTimeout(()=>{leaf.style.visibility=''},995);
-  setTimeout(()=>{if(op.isConnected)spread.classList.remove('closed')},520);
-  running=[come,lift,land,floor.animate([{transform:'scaleX(.5)'},{transform:'none'}],{duration:560,delay:980,easing:'cubic-bezier(.15,.5,.35,1)',fill:'backwards'}),floor.animate([{opacity:first?0:1},{opacity:1}],{duration:240,easing:'ease-out'})];land.onfinish=()=>{spread.classList.remove('shut','closed');op.remove()};
-  swish(.05,1200,600,.3,0);swish(.07,700,2100,.4,.6)};
+  leaf.style.visibility='hidden';setTimeout(()=>{leaf.style.visibility=''},495);
+  setTimeout(()=>{if(op.isConnected)spread.classList.remove('closed')},110);
+  running=[come,lift,land,floor.animate([{transform:'scaleX(.5)'},{transform:'none'}],{duration:420,delay:480,easing:'cubic-bezier(.15,.5,.35,1)',fill:'backwards'}),floor.animate([{opacity:first?0:1},{opacity:1}],{duration:160,easing:'ease-out'})];land.onfinish=()=>{spread.classList.remove('shut','closed');op.remove()};
+  swish(.05,1200,600,.3,0);swish(.07,700,2100,.4,.2)};
  readBook=i=>{i=(i+kit.length)%kit.length;if(i==book)return;book=window.bookAt=i;
   $$('.chips button').forEach((b,n)=>b.setAttribute('aria-pressed',n==i));
   tome.style.setProperty('--c',books[i]);$('#pageno').textContent=`Book ${i+1} of ${kit.length}`;
   $('#bleft').innerHTML=leftOf(i);$('#bright').innerHTML=rightOf(i);
   document.dispatchEvent(new CustomEvent('book-show',{detail:i}));open()};
- /* it starts when the whole book is on screen (or, on a short screen, when it reaches the middle), never while half of it is cut off */
- const ready=()=>{const r=tome.getBoundingClientRect(),vh=innerHeight;return r.top>=vh*.04&&r.bottom<=vh*.9||r.top<vh*.5&&r.bottom>vh*.5&&r.height>vh*.8};
+ /* it starts as the book comes into view, so it is already open when the section arrives */
+ const ready=()=>{const r=tome.getBoundingClientRect(),vh=innerHeight;return r.top<vh*.8&&r.bottom>vh*.2};
  let begun=false;const check=()=>{if(begun||!ready())return;begun=true;removeEventListener('scroll',check);removeEventListener('resize',check);open()};
  addEventListener('scroll',check,{passive:true});addEventListener('resize',check);new IntersectionObserver(es=>{if(es[0].isIntersecting)check()},{threshold:[0,.25,.5,.75,1]}).observe(tome);check()}
 
