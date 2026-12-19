@@ -40,17 +40,20 @@ let ac,on=false,master,noiseBuf;
 function tone(f,d=.08,v=.04,to,type,when=0){if(!on)return;const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+when;o.type=type||(root.dataset.world=='game'?'triangle':'sine');o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(master);o.start(t);o.stop(t+d+.02)}
 function hiss(d,v,from,to,type='bandpass',when=0,q=1.2){if(!on)return;const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain(),t=ac.currentTime+when;s.buffer=noiseBuf;f.type=type;f.Q.value=q;f.frequency.setValueAtTime(from,t);f.frequency.exponentialRampToValueAtTime(to,t+d);g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(v,t+Math.min(.012,d/3));g.gain.exponentialRampToValueAtTime(.001,t+d);s.connect(f).connect(g).connect(master);s.start(t,Math.random());s.stop(t+d+.02)}
 /* soft paper: a few slow swishes with small ripples, never sharp */
-let lastPaper=0;
+let lastPaper=0,scrolledAt=-1e9;
+addEventListener('scroll',()=>scrolledAt=performance.now(),{passive:true});
+/* one very soft, light flick. While the page is moving it is heard only now and then, so it never chatters */
+function flick(){const now=performance.now();if(now-lastPaper<(now-scrolledAt<400?1800:600))return;lastPaper=now;hiss(.06,.028,2800,1700,'bandpass',0,.7);hiss(.08,.015,2000,1400,'bandpass',.05,.7)}
 function swish(vol,from,to,d,when){if(!on)return;const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain(),t=ac.currentTime+when;s.buffer=noiseBuf;f.type='bandpass';f.Q.value=.6;f.frequency.setValueAtTime(from,t);f.frequency.linearRampToValueAtTime(to,t+d);
  g.gain.setValueAtTime(0,t);const n=10;for(let i=1;i<n;i++)g.gain.linearRampToValueAtTime(vol*Math.sin(i/n*Math.PI)*(.45+Math.random()*.55),t+d*i/n);g.gain.linearRampToValueAtTime(0,t+d);s.connect(f).connect(g).connect(master);s.start(t,Math.random());s.stop(t+d+.02)}
 const sfx={
- paper:()=>{const now=performance.now();if(now-lastPaper<350)return;lastPaper=now;swish(.05,1500,2600,.34,0);swish(.035,2400,1200,.3,.16)},
- scratch:()=>{const now=performance.now();if(now-lastPaper<420)return;lastPaper=now;swish(.07,900,1500,.18,0);swish(.06,1300,700,.24,.14)},
+ paper:flick,
+ scratch:flick,
  scrub:()=>hiss(.035,.12,3400,2200,'bandpass',0,4),
- card:()=>{hiss(.11,.5,4200,900);tone(150,.09,.12,70,'sine',.07);hiss(.04,.22,1800,1200,'bandpass',.085)},
- folder:()=>{hiss(.09,.3,900,3800);hiss(.12,.22,3000,1400,'highpass',.06);tone(120,.11,.16,60,'sine',.14);hiss(.03,.3,900,700,'bandpass',.14)},
- ratchet:()=>{hiss(.028,.35,2600,1900,'bandpass',0,6);tone(900,.025,.03,500,'square')},
- lock:()=>{hiss(.04,.5,3000,1500,'bandpass',0,3);tone(190,.07,.14,90,'square',.01);hiss(.05,.45,1200,500,'bandpass',.09,3);tone(95,.16,.2,55,'sine',.09)}
+ card:()=>{hiss(.1,.09,2400,900,'bandpass',0,.7);tone(140,.09,.035,80,'sine',.06)},
+ folder:()=>{hiss(.1,.07,900,2200,'bandpass',0,.7);hiss(.12,.045,2000,1000,'bandpass',.08,.7);tone(120,.11,.045,70,'sine',.13)},
+ ratchet:()=>{hiss(.028,.1,2200,1600,'bandpass',0,3);tone(700,.025,.01,450,'sine')},
+ lock:()=>{hiss(.05,.1,2000,1200,'bandpass',0,1.5);tone(190,.07,.04,110,'sine',.01);tone(95,.14,.06,60,'sine',.09)}
 };
 /* anything pinned up leans toward the pointer */
 function tilt(el,deg=9,sound){el.classList.add('tilt');el.addEventListener('pointerenter',()=>sound&&sfx[sound]());

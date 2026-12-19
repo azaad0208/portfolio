@@ -4,7 +4,7 @@ function seenBox(el){const o={v:true};if(el)new IntersectionObserver(es=>o.v=es[
 const trail=()=>root.dataset.world=='trail';
 const el=(html)=>{const t=document.createElement('template');t.innerHTML=html.trim();return t.content.firstChild};
 const bullets=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
-const knock=(i=0)=>{hiss(.05,.4,700,420,'bandpass',0,5);tone(210-i*14,.09,.2,120,'triangle');tone(430-i*20,.04,.07,260,'sine',.004)};
+const knock=(i=0)=>{const now=performance.now();if(now-scrolledAt<400){flick();return}hiss(.05,.08,600,400,'bandpass',0,2);tone(190-i*12,.08,.045,120,'sine')};
 
 /* ---------- buttons that lean to the pointer: one at a time, never onto a neighbour ---------- */
 (()=>{if(still)return;const SEL='.hero .btn,#prints .btn';let held=null;
@@ -152,7 +152,19 @@ if(window.XMAS){
   cg.gain.setTargetAtTime(want?(atCamp?(window.campRain?.35:.55):1):0,ac.currentTime,want?1.2:.3);
   if(want&&!started){started=true;play()}},300);
 }
-const soundClick=$('.snd').onclick;$('.snd').onclick=e=>{soundClick.call($('.snd'),{target:$('.snd')});ambience()};
+const soundClick=$('.snd').onclick;$('.snd').onclick=e=>{soundClick.call($('.snd'),{target:$('.snd')});ambience();try{localStorage.setItem('portfolio-sound',on?'on':'off')}catch(x){}};
+/* Sound is on by default. Browsers only allow sound after the visitor has clicked, tapped or pressed a key,
+   so it starts at that first moment. Someone who switches it off stays off on their next visit. */
+{let off=false;try{off=localStorage.getItem('portfolio-sound')=='off'}catch(x){}
+ if(!off){const first=e=>{
+   if(e.type=='keydown'&&!['Enter',' '].includes(e.key))return;
+   removeEventListener('click',first,true);removeEventListener('keydown',first,true);
+   /* a press on a sound button does its own job */
+   if(on||e.target.closest?.('.snd,.soundkey,.soundtip'))return;
+   const clunk=sfx.lock;sfx.lock=()=>{};$('.snd').onclick();sfx.lock=clunk;
+   /* started by us, not asked for: an iPhone on silent stays silent */
+   if(navigator.audioSession)navigator.audioSession.type='auto'};
+  addEventListener('click',first,true);addEventListener('keydown',first,true)}}
 $$('[data-w]').forEach(b=>b.addEventListener('click',ambience));document.addEventListener('visibilitychange',ambience);
 
 if(!new URLSearchParams(location.search).get('world'))world('trail');else road();
@@ -231,7 +243,7 @@ function readBook(i){i=(i+kit.length)%kit.length;if(i==book)return;const old=boo
  (back?L:R).innerHTML=back?leftOf(i):rightOf(i);
  spread.append(leaf);
  leaf.animate([{transform:'rotateY(0deg)'},{transform:`rotateY(${back?180:-180}deg)`}],{duration:900,easing:'cubic-bezier(.45,.05,.25,1)',fill:'forwards'}).onfinish=()=>{(back?R:L).innerHTML=back?rightOf(i):leftOf(i);leaf.remove()};
- swish(.07,700,2100,.4,0);swish(.04,2200,700,.3,.45)}
+ swish(.035,800,2000,.4,0);swish(.02,1900,700,.3,.45)}
 $$('.chips button').forEach(b=>b.onclick=()=>{readBook(+b.dataset.i);knock(1)});
 $('.turn.prev').onclick=()=>readBook(book-1);$('.turn.next').onclick=()=>readBook(book+1);
 document.addEventListener('book-pick',e=>{readBook(e.detail);knock(1)});
@@ -247,7 +259,7 @@ const nudge=(i,k)=>{cards[i].v+=k};
 /* the line moves with transforms, so it glides between pixels: fx is the sideways remainder, sy the rise and dip along the wire */
 const glide={fx:0,sy:()=>0};
 cards.forEach((c,i)=>{const n=c.node;
- n.addEventListener('pointerenter',e=>{const r=n.getBoundingClientRect(),side=(e.clientX-r.left)/r.width-.5;c.lift=-8;nudge(i,side<0?-18:18);if(trail())hiss(.1,.06,2500,900)});
+ n.addEventListener('pointerenter',e=>{const r=n.getBoundingClientRect(),side=(e.clientX-r.left)/r.width-.5;c.lift=-8;nudge(i,side<0?-18:18);if(trail())flick()});
  n.addEventListener('pointermove',e=>{const r=n.getBoundingClientRect();c.push=Math.max(-.5,Math.min(.5,(e.clientX-r.left)/r.width-.5))*-5;c.v+=Math.max(-14,Math.min(14,e.movementX||0))*-.55});
  n.addEventListener('pointerleave',()=>{c.lift=0;c.push=0});
  n.onclick=()=>{const on=n.getAttribute('aria-pressed')!='true';cards.forEach((o,k)=>{if(k%PHOTOS==i%PHOTOS)o.node.setAttribute('aria-pressed',on)});sfx.paper();nudge(i,10);c.vy+=40}});
@@ -617,7 +629,7 @@ document.addEventListener('camp-hit',e=>{if(e.detail!='treesnowonly')return;
   leaf.style.visibility='hidden';setTimeout(()=>{leaf.style.visibility=''},495);
   setTimeout(()=>{if(op.isConnected)spread.classList.remove('closed')},110);
   running=[come,lift,land,floor.animate([{transform:'scaleX(.5)'},{transform:'none'}],{duration:420,delay:480,easing:'cubic-bezier(.15,.5,.35,1)',fill:'backwards'}),floor.animate([{opacity:first?0:1},{opacity:1}],{duration:160,easing:'ease-out'})];land.onfinish=()=>{spread.classList.remove('shut','closed');op.remove()};
-  swish(.05,1200,600,.3,0);swish(.07,700,2100,.4,.2)};
+  swish(.05,1200,600,.3,0);swish(.035,800,2000,.4,.2)};
  readBook=i=>{i=(i+kit.length)%kit.length;if(i==book)return;book=window.bookAt=i;
   $$('.chips button').forEach((b,n)=>b.setAttribute('aria-pressed',n==i));
   tome.style.setProperty('--c',books[i]);$('#pageno').textContent=`Book ${i+1} of ${kit.length}`;

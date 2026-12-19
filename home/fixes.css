@@ -49,3 +49,18 @@ html body header .game-only,html body main .game-only,html body footer .game-onl
 
 /* Post it has the same shape as the other buttons, all year */
 #postcard button[type="submit"]{border-radius:14px;padding:11px 20px;font-weight:600}
+
+/* sound is off: the speaker gives a small wiggle and ring now and then, so it gets noticed */
+html body .dockctl .soundkey[aria-pressed="false"]{animation:sound-nudge 5s ease-in-out 2s infinite}
+@keyframes sound-nudge{0%,26%,100%{rotate:0deg;box-shadow:0 0 0 0 #2f43d000}4%{rotate:-13deg;box-shadow:0 0 0 0 #2f43d080}8%{rotate:11deg}12%{rotate:-7deg}16%{rotate:0deg}24%{box-shadow:0 0 0 9px #2f43d000}}
+@media(prefers-reduced-motion:reduce){html body .dockctl .soundkey[aria-pressed="false"]{animation:none}}
+
+/* buttons lift off the paper with a soft shadow */
+html body a.btn,html body button.btn,html body #postcard button[type="submit"]{box-shadow:0 2px 4px #14185a26,0 7px 16px #2b3bd640}
+html body a.btn.ghost,html body .btn.ghost,html body #seemore{box-shadow:inset 0 0 0 2px var(--accent),0 2px 4px #14185a1f,0 7px 16px #14185a26}
+html body #seemore{box-shadow:0 2px 4px #14185a1f,0 7px 16px #14185a26}
+html body .chips button{box-shadow:0 2px 3px #14185a1f,0 5px 11px #14185a1f}
+html body .campbtns button{box-shadow:0 2px 5px #0a0f2a4d,0 7px 16px #0a0f2a40}
+/* one steady shadow (no change on hover, so it cannot flicker), and a calmer spring as a button settles back */
+html body .hero .btn,html body #prints .btn{transition:translate .45s cubic-bezier(.25,1.25,.4,1),background .2s;will-change:translate}
+html body .hero .btn.magnet,html body #prints .btn.magnet{transition:translate .18s ease-out!important}
