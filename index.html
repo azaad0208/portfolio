@@ -200,8 +200,10 @@ html.booting #loadscreen.done{opacity:0;visibility:hidden;pointer-events:none}
 <script src="home/board-10.js?v=1.1.103"></script>
 <script src="home/board-17.js?v=1.1.107"></script>
 <script async src="https://bestportfolio.in/badge.js" data-portfolio="abhishek-bhowmick"></script>
-<script>/* on phones the BestPortfolio badge sits just above the bottom navigation bar instead of over it */
-(function(){var m=matchMedia('(max-width:760px)'),o;function lift(){var h=document.querySelector('bestportfolio-badge'),n=document.querySelector('nav[aria-label="Sections"]');if(!h)return;if(o)o.disconnect();h.style.setProperty('transform',m.matches?'scale(.6)':'none','important');h.style.setProperty('transform-origin','100% 100%','important');h.style.setProperty('bottom',m.matches&&n?Math.max(0,Math.round(innerHeight-n.getBoundingClientRect().top+10-16))+'px':'0','important')}
+<script>/* on phones the BestPortfolio badge sits just above the bottom navigation bar instead of over it; on computers it stays in the corner, level with the bar, or just above it on narrower screens where it would cover it */
+(function(){var m=matchMedia('(max-width:760px)'),o;function lift(){var h=document.querySelector('bestportfolio-badge'),n=document.querySelector('nav[aria-label="Sections"]');if(!h)return;if(o)o.disconnect();h.style.setProperty('transform',m.matches?'scale(.6)':'none','important');h.style.setProperty('transform-origin','100% 100%','important');var y=0;if(n){var r=n.getBoundingClientRect(),c=(document.querySelector('.dockctl')||n).getBoundingClientRect();
+/* the badge is 295 x 43 with 24px of its own space around it */
+y=m.matches?Math.max(0,innerHeight-r.top+10-16):document.documentElement.clientWidth-c.right>=327?innerHeight-r.bottom+(r.height-43)/2-24:innerHeight-r.top+10-24}h.style.setProperty('bottom',Math.round(y)+'px','important')}
 o=new MutationObserver(lift);o.observe(document.documentElement,{childList:true,subtree:true});addEventListener('resize',lift);
 /* the dark theme shows a full-screen dialog that covers the page, so the badge moves into it while it is open */
 function dock(){var h=document.querySelector('bestportfolio-badge'),d=document.querySelector('dialog.cooking');if(!h)return;var want=d&&d.open?d:document.body;if(h.parentNode!==want){if(o)o.disconnect();want.appendChild(h)}h.style.setProperty('bottom',want===d?'12px':h.style.bottom||'0','important');if(want!==d)lift()}
