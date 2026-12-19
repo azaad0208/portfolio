@@ -15,8 +15,6 @@
   .xm-capped{position:relative}
   .xm-shelfsnow{position:absolute;left:0;pointer-events:none;z-index:2;max-width:none}
   .xm-fall{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:40}
-  /* Post it takes the same shape as the other buttons while the snow is on */
-  html.xmas:not([data-theme="dark"]) button.xm-post{border-radius:14px;padding:11px 20px;font-weight:600}
   html[data-theme="dark"] :is(.xm-cap,.xm-shelfsnow,.xm-fall){display:none}
   @media print{.xm-cap,.xm-shelfsnow,.xm-fall{display:none}}`;
  document.head.append(css);
@@ -84,8 +82,7 @@
   snow(g,{kind:'button',box:[PAD,PAD,PAD+w,r],t:5.2,cover:1.2,flip:[...caps.keys()].indexOf(b)%2});
  };
  const buttons=()=>{
-  const post=[...document.querySelectorAll('button')].filter(b=>b.textContent.trim()==='Post it');
-  post.forEach(b=>b.classList.add('xm-post'));
+  const post=[...document.querySelectorAll('#postcard button[type="submit"]')];
   const more=document.getElementById('seemore');
   [...document.querySelectorAll('a.btn'),...post,...(more?[more]:[])].forEach(b=>{
    if(b.closest('.xm-capskip,dialog'))return;

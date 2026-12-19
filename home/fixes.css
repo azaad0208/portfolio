@@ -46,3 +46,6 @@ html body #cities span.blrhere:before{content:"";display:inline-block;width:8px;
 html body .shot img,html body .clip img{background:#14185a0d}
 /* the dark theme is locked: only its locked screen may be seen. Remove this line when it is unlocked */
 html body header .game-only,html body main .game-only,html body footer .game-only{display:none!important}
+
+/* Post it has the same shape as the other buttons, all year */
+#postcard button[type="submit"]{border-radius:14px;padding:11px 20px;font-weight:600}
