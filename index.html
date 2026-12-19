@@ -208,7 +208,7 @@ o=new MutationObserver(lift);o.observe(document.documentElement,{childList:true,
 /* the dark theme shows a full-screen dialog that covers the page, so the badge moves into it while it is open */
 function dock(){var h=document.querySelector('bestportfolio-badge'),d=document.querySelector('dialog.cooking');if(!h)return;var want=d&&d.open?d:document.body;if(h.parentNode!==want){if(o)o.disconnect();want.appendChild(h)}h.style.setProperty('bottom',want===d?'12px':h.style.bottom||'0','important');if(want!==d)lift()}
 addEventListener('portfolio-theme-change',function(){setTimeout(dock,150);setTimeout(dock,700)});document.addEventListener('click',function(){setTimeout(dock,200)},true);setInterval(dock,1500)})();</script>
-<script src="home/book-phone.js?v=1.1.36"></script>
+<script src="home/book-phone.js?v=1.1.105"></script>
 <script src="home/book-desktop.js?v=1.1.36"></script>
 <script>dispatchEvent(new Event('site-built'))</script>
 <script type="module" src="home/board-14-3d.js?v=1.1.113"></script>

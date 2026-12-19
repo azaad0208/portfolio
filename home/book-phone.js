@@ -62,15 +62,19 @@ function render(p){P=p;const b=wrap.querySelector('.pb');if(!b||!window.shelfBoo
 function play(to,ms,done){cancelAnimationFrame(raf);const from=P,t0=performance.now();
  if(matchMedia('(prefers-reduced-motion:reduce)').matches)ms=1;
  const step=now=>{const t=clamp((now-t0)/ms);render(from+(to-from)*t);if(t<1)raf=requestAnimationFrame(step);else done&&done()};raf=requestAnimationFrame(step)}
-function reset(){cancelAnimationFrame(raf);busy=false;dim=0;P=0;wrap.innerHTML='';layer.hidden=true;bar.hidden=true;hint.hidden=false;canvas.style.filter='';window.shelfBook&&window.shelfBook.out(-1)}
-function open(i){if(!narrow.matches||!window.shelfBook)return;busy=false;dim=0;layer.hidden=false;bar.hidden=false;hint.hidden=true;cover_();make(i);trim();P=0;render(0);swish(.07,700,2100,.4,.35);play(1,1750)}
-function shut(){if(layer.hidden)return;busy=false;dim=0;swish(.05,1800,600,.3,0);play(0,1600*P,reset)}
+/* the flat picture has no shadow, the book on the shelf does: once it has landed the 3D book is drawn underneath and the picture fades off it, so the shadow settles in instead of jumping */
+let fade=null;
+function unfade(){if(fade){fade.onfinish=null;fade.cancel();fade=null}layer.style.pointerEvents=''}
+function melt(el,done){unfade();layer.style.pointerEvents='none';fade=el.animate([{opacity:1},{opacity:0}],{duration:220,delay:70,easing:'ease-in-out',fill:'forwards'});fade.onfinish=()=>{done();unfade()}}
+function reset(){unfade();cancelAnimationFrame(raf);busy=false;dim=0;P=0;wrap.innerHTML='';layer.hidden=true;bar.hidden=true;hint.hidden=false;canvas.style.filter='';window.shelfBook&&window.shelfBook.out(-1)}
+function open(i){if(!narrow.matches||!window.shelfBook)return;unfade();busy=false;dim=0;layer.hidden=false;bar.hidden=false;hint.hidden=true;cover_();make(i);trim();P=0;render(0);swish(.07,700,2100,.4,.35);play(1,1750)}
+function shut(){if(layer.hidden)return;if(fade){if(busy)reset();return}busy=false;dim=0;swish(.05,1800,600,.3,0);play(0,1600*P,()=>{bar.hidden=true;hint.hidden=false;melt(layer,reset)})}
 /* another book: this one closes and goes back to its place on the shelf, then the next comes out and opens */
 function swap(i){i=(i+kit.length)%kit.length;if(layer.hidden||busy||i==cur)return;busy=true;dim=.6;
  window.bookAt=i;document.querySelectorAll('.chips button').forEach((c,n)=>c.setAttribute('aria-pressed',n==i));
  swish(.05,1800,600,.3,0);
- play(0,Math.max(1,1400*P),()=>{if(!busy)return;make(i);trim();render(0);swish(.07,700,2100,.4,.25);play(1,1500,()=>{busy=false;dim=0})})}
-const pick=i=>layer.hidden?open(i):swap(i);
+ play(0,Math.max(1,1400*P),()=>{if(!busy)return;melt(wrap,()=>{if(!busy)return;make(i);trim();render(0);swish(.07,700,2100,.4,.25);play(1,1500,()=>{busy=false;dim=0})})})}
+const pick=i=>{if(fade&&!busy)reset();layer.hidden?open(i):swap(i)};
 
 document.addEventListener('book-phone',e=>pick(e.detail));
 document.querySelectorAll('.chips button').forEach((c,n)=>c.addEventListener('click',()=>pick(n)));
