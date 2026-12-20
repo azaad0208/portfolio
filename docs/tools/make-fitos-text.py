@@ -1,4 +1,4 @@
-# Builds work/fitos-text.html (words only, for AI tools) from the FitOS case study.
+# Writes the FitOS case study words into work/fitos.html, so AI tools can read the page.
 # Run after any change to case-source/fitos*.html:  python docs/tools/make-fitos-text.py
 from playwright.sync_api import sync_playwright
 read=lambda f:open(f,encoding='utf-8').read()
@@ -46,28 +46,10 @@ with sync_playwright() as p:
     g.route('**/*',lambda r:r.abort())
     body=g.evaluate(JS,[read('case-source/fitos.html'),read('case-source/fitos-short.html')])
     b.close()
-URL='https://abhishekbhowmick.netlify.app/work/fitos.html'
-page=f'''<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FitOS case study, text version | Abhishek Bhowmick</title>
-<meta name="description" content="Words-only version of the FitOS case study by Abhishek Bhowmick.">
-<style>body{{max-width:720px;margin:0 auto;padding:24px 18px 60px;font:17px/1.6 system-ui,sans-serif;color:#14185a;background:#fbfbf7}}h1,h2,h3,h4{{line-height:1.25}}h2{{margin-top:36px}}a{{color:#2b3bd6;overflow-wrap:anywhere}}</style>
-</head>
-<body>
-<p>This is the words-only version of the FitOS case study by Abhishek Bhowmick, made so that it can be read easily, including by AI tools. Pictures, videos and diagrams are described in square brackets. Full case study with visuals: <a href="{URL}">{URL}</a></p>
-<main>
-{body}
-</main>
-</body>
-</html>
-'''
-open('work/fitos-text.html','w',encoding='utf-8',newline='\n').write(page)
 # the same words inside the case study page's own file, for tools that do not run scripts.
 # The script right after removes them at once, so visitors only ever see the designed page.
 import sys,re
+print(len(re.sub(r'<[^>]+>',' ',body).split()),'words')
 def inside(target):
     t=open(target,encoding='utf-8',newline='').read()
     nl='\r\n' if '\r\n' in t else '\n'
@@ -77,6 +59,4 @@ def inside(target):
     else:
         a='<a class="home-top"'; assert a in t; t=t.replace(a,block+nl+a,1)
     open(target,'w',encoding='utf-8',newline='').write(t)
-for target in sys.argv[1:]: inside(target)
-import re
-print(len(re.sub(r'<[^>]+>',' ',body).split()),'words')
+for target in sys.argv[1:] or ['work/fitos.html']: inside(target)
