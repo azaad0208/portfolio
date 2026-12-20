@@ -1,6 +1,6 @@
-/* "AI Summarize" beside "Summarize". The AI reads work/fitos-text.html (built by docs/tools/make-fitos-text.py). */
+/* "AI Summarize" beside "Summarize". The AI reads the words inside work/fitos.html (put there by docs/tools/make-fitos-text.py). */
 (()=>{
-const PAGE='https://abhishekbhowmick.netlify.app/work/fitos-text.html';
+const PAGE='https://abhishekbhowmick.netlify.app/work/fitos.html';
 const ASK=`Read this case study: ${PAGE}\nSummarize it, then answer my questions using this page. If something is not on the page, say so.`;
 /* name, address, logo (the same files the tool chips on the page use) */
 const AI=[['ChatGPT','https://chatgpt.com/?q=','../img/icons/chatgpt-logo.webp'],['Claude','https://claude.ai/new?q=','../case/assets/ai/claude.svg'],['Perplexity','https://www.perplexity.ai/search?q=','../case/assets/ai/perplexity.svg'],['Google AI','https://www.google.com/search?udm=50&q=','../img/icons/gemini.webp']];

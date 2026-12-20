@@ -65,5 +65,18 @@ page=f'''<!doctype html>
 </html>
 '''
 open('work/fitos-text.html','w',encoding='utf-8',newline='\n').write(page)
+# the same words inside the case study page's own file, for tools that do not run scripts.
+# The script right after removes them at once, so visitors only ever see the designed page.
+import sys,re
+def inside(target):
+    t=open(target,encoding='utf-8',newline='').read()
+    nl='\r\n' if '\r\n' in t else '\n'
+    block=('<!--words:start (built by docs/tools/make-fitos-text.py, do not edit)-->\n<script>document.documentElement.classList.add("js")</script><style>.js #case-words{display:none}</style>\n'
+      '<article id="case-words">\n'+body+'\n</article>\n<script>document.getElementById("case-words").remove()</script>\n<!--words:end-->').replace('\n',nl)
+    if '<!--words:start' in t: t=re.sub(r'<!--words:start[\s\S]*?<!--words:end-->',lambda m:block,t)
+    else:
+        a='<a class="home-top"'; assert a in t; t=t.replace(a,block+nl+a,1)
+    open(target,'w',encoding='utf-8',newline='').write(t)
+for target in sys.argv[1:]: inside(target)
 import re
 print(len(re.sub(r'<[^>]+>',' ',body).split()),'words')
