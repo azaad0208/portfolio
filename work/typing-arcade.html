@@ -25,6 +25,16 @@ html body .hero .talk:hover{background:#eceefb;transform:translateY(-1px);box-sh
 .soon{display:inline-block;padding:9px 20px;border:1.5px dashed var(--accent);border-radius:99px;color:var(--accent);font-weight:600}
 .tool+.thanks{padding-top:64px}
 @media(max-width:600px){.tool .grid{grid-template-columns:1fr}}
+.play-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+html body .hero button.talk{cursor:pointer}
+html body .hero .play-row .talk{margin-top:0}
+.arcade{width:min(1100px,calc(100vw - 32px));height:min(780px,calc(100dvh - 32px));max-width:none;max-height:none;padding:0;border:1.5px solid var(--accent);border-radius:14px;overflow:hidden;background:var(--paper)}
+.arcade[open]{display:flex;flex-direction:column}
+.arcade::backdrop{background:rgba(12,14,50,.6)}
+.arcade-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 10px 8px 18px;border-bottom:1px solid var(--line)}
+.arcade-bar button{min-height:40px;padding:0 18px;border:1.5px solid var(--accent);border-radius:8px;background:var(--paper);color:var(--accent);font:600 15px/1 "Supreme",sans-serif;cursor:pointer}
+.arcade iframe{flex:1;width:100%;border:0;min-height:0}
+@media(max-width:600px){.arcade{width:100vw;height:100dvh;border:0;border-radius:0}}
 .tool .work-section:first-child{border-top:0;padding-top:8px}
 .tool .credit{margin:20px 0 0;color:var(--soft);font-size:15px}
 .tool .credit a{color:var(--accent)}
@@ -38,7 +48,7 @@ html body .hero .talk:hover{background:#eceefb;transform:translateY(-1px);box-sh
     <p class="hook">Can typing practice <mark class="v-hi">feel like play</mark>?</p>
     <p class="sub">Small typing games inside Figma and FigJam. Learn by playing, not drilling.</p>
     <i class="cue" aria-hidden="true"></i>
-    <span class="soon">Coming soon on Figma</span>
+    <div class="play-row"><button type="button" class="talk" id="play">Play it now</button><span class="soon">Coming soon on Figma</span></div>
   </div>
   <figure class="print taped"><img src="../img/projects/ai/typing-arcade.webp" width="1280" height="720" alt="Typing Arcade with its two games, Firing Line and Word Ladder"></figure>
   <div class="label"><ul class="fields"><li>Figma plugin</li><li>FigJam</li><li>Works offline</li><li>2 games</li></ul></div>
@@ -46,7 +56,7 @@ html body .hero .talk:hover{background:#eceefb;transform:translateY(-1px);box-sh
 <main class="tool">
   <section class="work-section"><h2>Why it exists</h2><p>Typing drills get boring fast. Typing Arcade turns practice into play, so speed and accuracy grow while you enjoy the game.</p></section>
   <section class="work-section"><h2>How it works</h2><ol><li>Choose a game and a level: Beginner, Expert or Pro.</li><li>Press Start and type.</li><li>Watch your speed, accuracy and streak, then beat your best score.</li></ol></section>
-  <section class="work-section"><h2>What’s inside</h2><ul class="grid"><li><b>Firing Line</b><span>Enemies carry words. Type each word to shoot them down.</span></li><li><b>Word Ladder</b><span>Race the rising tide by typing words to climb higher.</span></li><li><b>Three levels</b><span>Best scores are saved for each one.</span></li><li><b>Light and dark</b><span>Sound on or off, and a minimise button.</span></li></ul><p class="credit">Inspired by <a href="https://github.com/lucasmarkes/hairline" target="_blank" rel="noopener">Hairline</a> by <a href="https://www.lucasmarkes.com/" target="_blank" rel="noopener">Lucas Marques</a>.</p></section>
+  <section class="work-section"><h2>What’s inside</h2><ul class="grid"><li><b>Firing Line</b><span>Enemies carry words. Type each word to shoot them down.</span></li><li><b>Word Ladder</b><span>Race the rising tide by typing words to climb higher.</span></li><li><b>Three levels</b><span>Best scores are saved for each one.</span></li><li><b>Light and dark</b><span>Sound on or off, and a minimise button.</span></li></ul><p class="credit">The spark came from <a href="https://shivam-design.vercel.app/" target="_blank" rel="noopener">Shivam</a>’s <a href="https://hairlinetyping.vercel.app/" target="_blank" rel="noopener">typing arcade</a>. Thank you, Shivam, for ideas only you could think of! I added one more game and three levels, and now mine is much better.</p></section>
 </main>
 <footer class="thanks">
   <div class="thanks-note">
@@ -56,5 +66,25 @@ html body .hero .talk:hover{background:#eceefb;transform:translateY(-1px);box-sh
   </div>
   <div class="thanks-nav"><a class="home-end" href="../index.html#work"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>Back to the work</span></a><a class="next-case" href="vernac.html"><span>See the next tool<small>Vernac</small></span></a></div>
 </footer>
+<dialog class="arcade" id="arcade" aria-label="Typing Arcade game">
+  <div class="arcade-bar"><b>Typing Arcade</b><button type="button" id="shut">Close</button></div>
+  <iframe id="game" title="Typing Arcade"></iframe>
+</dialog>
+<script>
+(function(){
+  var box=document.getElementById('arcade'),game=document.getElementById('game'),KEY='typing-arcade-prefs';
+  function read(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}}
+  document.getElementById('play').addEventListener('click',function(){game.src='../games/typing-arcade.html?v=3';box.showModal();document.documentElement.style.overflow='hidden'});
+  document.getElementById('shut').addEventListener('click',function(){box.close()});
+  box.addEventListener('close',function(){game.removeAttribute('src');game.src='about:blank';document.documentElement.style.overflow=''});
+  game.addEventListener('load',function(){game.contentWindow.focus()});
+  /* the game was made for Figma: this page keeps its best scores and settings for it */
+  window.addEventListener('message',function(e){
+    var m=e.source===game.contentWindow&&e.data&&e.data.pluginMessage;if(!m)return;
+    if(m.type==='load-prefs')e.source.postMessage({pluginMessage:{type:'prefs-loaded',payload:read()}},'*');
+    if(m.type==='save-prefs')try{localStorage.setItem(KEY,JSON.stringify(Object.assign(read(),m.payload)))}catch(x){}
+  });
+})();
+</script>
 </body>
 </html>
