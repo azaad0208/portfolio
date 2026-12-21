@@ -136,7 +136,7 @@ html body .powers button[aria-selected="true"]{background:var(--panel);color:var
 
 /* handwritten line and the flags that pop up */
 .flags{display:flex;flex-wrap:wrap;gap:12px;margin:2px 0 14px;min-height:44px}
-.flags span{position:relative;margin-top:8px;font:500 15px "Shantell Sans",cursive;background:var(--mark);color:#14185a;padding:3px 12px 3px 16px;clip-path:polygon(0 0,100% 0,calc(100% - 9px) 50%,100% 100%,0 100%);border-left:3px solid #14185a;opacity:0}
+.flags span{position:relative;margin-top:8px;font:500 15px "Shantell Sans",cursive;background:var(--mark);color:#14185a;padding:3px 12px 3px 16px;clip-path:polygon(0 0,100% 0,calc(100% - 9px) 50%,100% 100%,0 100%);opacity:0}
 .flags.draw span{animation:flag .55s cubic-bezier(.3,1.7,.5,1) forwards,wave 2.6s ease-in-out infinite}
 .flags span:nth-child(1){animation-delay:.8s,1.4s}.flags.draw span:nth-child(2){animation-delay:1s,1.6s}.flags.draw span:nth-child(3){animation-delay:1.2s,1.8s}.flags.draw span:nth-child(4){animation-delay:1.4s,2s}.flags.draw span:nth-child(1){animation-delay:.8s,1.4s}
 @keyframes flag{from{opacity:0;translate:0 18px;scale:.4}to{opacity:1;translate:0 0;scale:1}}@keyframes wave{50%{rotate:-3deg}}

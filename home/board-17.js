@@ -572,7 +572,11 @@ const lean={shot:-2.2,slip:1.5,sticky:-.6};
 const pinAll=()=>$$('#postinfo>.pinned').forEach(p=>{const kind=p.classList.contains('shot')?'shot':p.classList.contains('sticky')?'sticky':'slip';tackUp(p,'w-'+kind);hang(p,lean[kind],kind=='sticky'?.6:.9)});
 {const before_=sign;sign=function(i){const same=i==signAt;before_(i);if(!same)pinAll()};pinAll()}
 /* the case notes rustle like the road cards do */
-$$('.qcards .qcard,#prints .print .shot').forEach((s,i)=>{hang(s,s.classList.contains('qcard')?(i?1.7:.7):i%2?2:0,.7);
+/* the two tall cards: still at rest (a constant nudge made their text shimmer); one soft swing when the pointer arrives */
+$$('.qcards .qcard').forEach((s,i)=>{const at=i?1.7:.7;s.style.rotate=at+'deg';let run;
+ s.addEventListener('pointerenter',ev=>{if(still||(run&&run.playState=='running'))return;const r=s.getBoundingClientRect(),d=ev.clientX<r.left+r.width/2?-1:1;
+  run=s.animate([0,.45,-.2,.07,0].map(k=>({rotate:(at+k*d)+'deg',easing:'ease-in-out'})),{duration:1800})})});
+$$('#prints .print .shot').forEach((s,i)=>{hang(s,i%2?2:0,.7);
  new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting)return;o.disconnect();if(still)return;s.animate([{scale:.975,translate:'0 8px'},{scale:1,translate:'0 0'}],{duration:480,easing:'ease-out'});const h=hung.find(h=>h.node==s);if(h)h.v+=i%2?-.8:.8},{threshold:.4}).observe(s)});
 /* trees do not always give up birds */
 campSays.treesnowonly=['Only the snow came down','A soft thump of snow','Nobody up there today'];

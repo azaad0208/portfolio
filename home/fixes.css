@@ -89,8 +89,7 @@ html body .hero.notebook .qfix{list-style:none;display:grid;gap:7px;margin:6px 0
 .qfix li{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:baseline;border-bottom:1px solid #ffffff1f;padding-bottom:6px}
 .qfix s{font-size:13.5px;opacity:.75;text-decoration-color:#ff8fc4;text-decoration-thickness:2px}
 .qfix b{font-size:15px}
-html body .hero.notebook .qin p.qflags{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;font:500 13px "Shantell Sans",cursive}
-.qflags span{background:#ffc2e0;color:#14185a;padding:2px 14px 2px 9px;clip-path:polygon(0 0,100% 0,calc(100% - 7px) 50%,100% 100%,0 100%)}
+html body .hero.notebook .qin .qflags{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;font:500 13px "Shantell Sans",cursive}
 html body .hero.notebook .qin p.qgo{margin:auto 0 0;padding:14px 0 18px}
 .qgo a{display:inline-block;background:#fff;color:#14185a;font-weight:700;border-radius:30px;padding:9px 20px;text-decoration:none}
 .qgo a:hover{color:#14185a;text-decoration:none}
@@ -157,7 +156,7 @@ html body .hero.notebook p.lead .nowmark{white-space:nowrap}
 .qcard.tilt,.qcard.tilt:hover{transform:perspective(1400px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) rotate(-1.2deg)}
 .qin{border-radius:10px}
 html body .hero.notebook .qcard{border-radius:24px}html body .hero.notebook .qcard .qin{border-radius:16px}
-html body .qcard:hover>.xm-frost,html body .qcard.xm-cold>.xm-frost{opacity:.3} /* lighter on the big cards, so the name stays readable */
+/* frost sits on the videos, see home/frost.js */
 /* the two tall cards are held by the same thumbtack as the section notes, and it stays still */
 html body .qcard>.tack{position:absolute;z-index:6;width:36px;left:calc(50% - 26px);top:-18px;pointer-events:none;filter:drop-shadow(2px 3px 2px #16223a40)}
 html body .hero.notebook .qcard{transform-origin:50% 6px}
@@ -170,7 +169,6 @@ html body .hero.notebook .qcard .qloss b{color:#9a3412}
 html body .hero.notebook .qcard.hive .qloss b{color:#2b3bd6}
 html body .hero.notebook .qcard .qloss li{border-top-color:#14185a24}
 html body .hero.notebook .qcard .qloss .qarea{background:#fff;color:inherit}
-html body .hero.notebook .qcard .qflags span{color:#14185a}
 html body .hero.notebook .qcard.fit .qgo a{background:#12372a;color:#fff}
 html body .hero.notebook .qcard.hive .qgo a{background:#171b52;color:#fff}
 /* other work cards: a question that makes you want to open them */
@@ -178,3 +176,18 @@ html body #prints .print p.hook{margin:6px 0 2px;font:400 clamp(21px,1.9vw,25px)
 /* postcard: room between the name line and the Post it button */
 html body #postcard button[type=submit]{margin-top:18px}
 @media(max-width:760px){html body #postcard button[type=submit]{margin-bottom:20px}} /* phones: air above the To: name line */
+/* plain cards, like the other work cards: no colour fill, page ink and page blue only */
+html body .hero.notebook .qcard.fit .qin,html body .hero.notebook .qcard.hive .qin{background:none;color:#14185a;padding-left:12px;padding-right:12px}
+html body .hero.notebook .qcard.fit .qloss b,html body .hero.notebook .qcard.hive .qloss b{color:var(--accent)}
+html body .hero.notebook .qcard.fit .qloss .qarea,html body .hero.notebook .qcard.hive .qloss .qarea{background:#14185a0f}
+html body .hero.notebook .qcard.fit .qgo a,html body .hero.notebook .qcard.hive .qgo a{background:var(--accent);color:#fff;border-radius:12px}
+/* hero cards: ease in and out instead of snapping, soft layered shadow, and the same pink tags as the work cards */
+html body .hero.notebook .qcard{transition:transform .5s cubic-bezier(.25,.7,.25,1),box-shadow .35s ease;will-change:transform;box-shadow:0 0 0 1px #14185a12,0 1px 2px #14185a14,2px 6px 14px -6px #14185a24}
+@media(prefers-reduced-motion:reduce){html body .hero.notebook .qcard{transition:none}}
+/* hero card tags: the look comes from the shared .flags rules (never copy it); only spacing is set here */
+html body .hero.notebook .qin .qflags{gap:10px 12px;min-height:0;font-size:15px}
+html body .hero.notebook .qin .qflags span{margin-top:0}
+/* cost and fix read on one line: the area chip sits above both columns */
+html body .hero.notebook .qloss li{align-items:baseline;row-gap:0}
+html body .hero.notebook .qloss li>div{display:contents}
+html body .hero.notebook .qloss li .qarea{grid-column:1/-1;justify-self:start}

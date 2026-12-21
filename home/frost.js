@@ -96,7 +96,7 @@
  /* one canvas laid exactly over the picture of each card */
  const painted=new WeakMap();
  const paintCard=shot=>{
-  const pic=shot.querySelector(shot.classList.contains('qcard')?'.qin':'video,img');if(!pic)return;
+  const pic=shot.querySelector('video,.shot>img')||shot.querySelector('img');if(!pic)return;
   const w=pic.offsetWidth,h=pic.offsetHeight;if(!w||!h)return;
   let c=painted.get(shot);
   if(!c||!c.isConnected){c=document.createElement('canvas');c.className='xm-frost';c.setAttribute('aria-hidden','true');shot.append(c);painted.set(shot,c)}
