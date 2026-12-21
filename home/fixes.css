@@ -100,7 +100,7 @@ html body .hero.notebook .qin video{display:block;width:100%;height:auto;aspect-
 @media(min-width:761px){html body .hero.notebook.trail-only{padding:26px 0 40px}html body .hero.notebook h1#headline{margin-bottom:12px}html body .hero.notebook .photo .card{width:clamp(180px,26vh,250px)}html body .hero.notebook .photo .cap{font-size:20px}html body .hero.notebook h1#headline{font-size:min(4.3vw,54px)}}
 @media(max-width:760px){html body .hero.notebook .qnums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}html body .hero.notebook .qnums li{font-size:11.5px}html body .hero.notebook .qnums b{font-size:28px}
  html body .hero.notebook .qcards{grid-template-columns:minmax(0,1fr);gap:24px}html body .hero.notebook .qin h2{font-size:26px}.qfix li{gap:10px}.qfix s{font-size:12.5px}.qfix b{font-size:13.5px}.qin{padding:18px 16px 0}
- html body .hero.notebook .photo{order:3}html body .hero.notebook .photo .card{width:min(230px,62vw)}}
+ html body .hero.notebook .photo{display:none} /* phones: no photo, it only sat under the two cards */}
 @media(prefers-reduced-motion:reduce){.qcard{transition:none}}
 /* FitOS card: what it costs, then the fix */
 html body .hero.notebook .qin p.qhead{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px;font:500 13px "Shantell Sans",cursive;opacity:.75}
