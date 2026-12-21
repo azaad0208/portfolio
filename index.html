@@ -36,7 +36,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Caveat:wght@600&family=Pixelify+Sans:wght@500;700&family=Space+Grotesk:wght@400;500;700&family=Unbounded:wght@500;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="home/home.min.css?v=1.2.1">
 <link rel="stylesheet" href="home/book-phone.css?v=1.1.29">
-<link rel="stylesheet" href="home/fixes.css?v=1.1.102">
+<link rel="stylesheet" href="home/fixes.css?v=1.1.113l">
 <link rel="stylesheet" href="home/xmas.css?v=1.1.51">
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=tanker@400&display=swap">
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600,700&display=swap">
@@ -47,7 +47,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@500&family=Jersey+10&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap" media="print" onload="this.media='all'">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-<script>try{if(!localStorage.getItem('portfolio-seen'))document.documentElement.classList.add('booting')}catch(e){document.documentElement.classList.add('booting')}</script>
+<!-- loading screen switched off (21 Dec 2026): the hero must show at once. Old line in _unused-assets/before-no-loader/ -->
 <script>/* decides how much this device and connection should be asked to do: full, lite or min.  Test with ?level=min and &stats=1 */
 (function(){var q=new URLSearchParams(location.search),n=navigator,c=n.connection||{},t='full',m=n.deviceMemory,k=n.hardwareConcurrency,e=c.effectiveType||'';
  if(matchMedia('(max-width:760px),(pointer:coarse)').matches||m<=4||k<=4||e=='3g'||(c.downlink&&c.downlink<1.5))t='lite';
@@ -111,14 +111,36 @@ html.booting #loadscreen.done{opacity:0;visibility:hidden;pointer-events:none}
     <div class="wrap">
       <div>
         <h1 id="headline">Complex product in.<br><span class="path">Clear path<svg viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 16C60 6 120 20 170 12S260 8 296 11"/></svg></span> out.</h1>
-        <p class="lead"><span>I’m Abhishek, a Product and Agentic AI Designer.</span> <span>I solve user problems in ways that move the business forward.</span> <span>5+ years across fintech, eCommerce and SaaS, from a blank page to launch, with an animator’s eye for the small things.</span></p>
+        <p class="qwho">Hi, I’m Abhishek, a Product and Agentic AI Designer.</p>
+        <p class="lead"><span><b>5+ years</b> designing complex products, design systems and <mark class="nowmark">0→1 launches</mark> across fintech, eCommerce and SaaS.</span> <span><mark class="nowmark">Now</mark> Lending and insurance at KrazyBee, Bengaluru.</span></p>
+        <ul class="qnums"><li><b>4+</b>0→1 launches: two-wheeler loans, loans on mutual funds, health plans, Wallicon’s dealer commerce</li><li><b>22%</b>revenue growth from add-ons inside loan journeys</li><li><b>75%</b>fewer errors with shared design systems</li></ul>
         <p class="note">I also build plugins, tools and tiny games for fun.</p>
         <p class="flags" id="flags"><span>Hive</span><span>Vernac</span><span>Vivid</span><span>Design Arcade</span></p>
-        <div class="row"><a class="btn" href="#work">See the work</a><a class="btn ghost" href="img/abhishek-bhowmick-product-designer-cv.pdf" download="Abhishek-Bhowmick-Product-Designer.pdf">Download CV</a></div>
+        <div class="row"><a class="btn" href="#work">All my work</a><a class="btn ghost" href="img/abhishek-bhowmick-product-designer-cv.pdf" download="Abhishek-Bhowmick-Product-Designer.pdf">Download CV</a></div>
       </div>
       <button class="photo" id="paper" aria-label="Photo of Abhishek Bhowmick, Bengaluru">
         <span class="card"><i class="washi" aria-hidden="true"></i><span class="pic"><img src="img/abhishek-bhowmick.webp" alt=""></span><span class="cap">Abhishek Bhowmick<small>Bengaluru</small></span><i class="crease" aria-hidden="true"></i></span>
       </button>
+      <div class="qcards">
+        <article class="qcard fit"><i class="washi" aria-hidden="true"></i><div class="qin">
+          <p class="qname"><b>FitOS</b> multi-branch gym system</p>
+          <h2>What the owner can’t see,<br>the gym pays for.</h2>
+          <video class="cardvid" muted loop playsinline preload="none" poster="img/projects/fitos/product/fitos-card-poster.webp?v=2" data-src="img/projects/fitos/product/fitos-card-lg.mp4?v=2" data-sm="img/projects/fitos/product/fitos-card-sm.mp4?v=2" aria-label="FitOS preview" width="1280" height="720"></video>
+          <p class="qhead"><span>What it costs</span><span>How FitOS fixes it</span></p>
+          <ul class="qloss"><li><div><i class="qarea">Revenue</i><b>Money slips away</b></div><strong>Checked at check-in</strong></li><li><div><i class="qarea">Operations</i><b>Decisions come late</b></div><strong>One live view of all branches</strong></li><li><div><i class="qarea">Accountability</i><b>Staff hours go unchecked</b></div><strong>Trainer clock-in and out</strong></li></ul>
+          <p class="qflags">Designed for<span>Owners</span><span>Branch managers</span><span>Trainers</span><span>Members</span></p>
+          <p class="qgo"><a href="work/fitos-quick.html" aria-label="See how FitOS works">See how it works</a></p>
+        </div></article>
+        <article class="qcard hive"><i class="washi" aria-hidden="true"></i><div class="qin">
+          <p class="qname"><b>Hive</b> free Figma plugin</p>
+          <h2>Stop building design<br>systems by hand.</h2>
+          <video class="cardvid" muted loop playsinline preload="none" poster="img/projects/hive/hive-card-poster.webp?v=2" data-src="img/projects/hive/hive-card-lg.mp4?v=2" data-sm="img/projects/hive/hive-card-sm.mp4?v=2" aria-label="Hive preview" width="1280" height="720"></video>
+          <p class="qhead"><span>What it costs</span><span>How Hive fixes it</span></p>
+          <ul class="qloss"><li><div><i class="qarea">Speed</i><b>Setup eats time</b></div><strong>Tokens from one brief</strong></li><li><div><i class="qarea">Quality</i><b>Work gets redone</b></div><strong>Tied to your real variables</strong></li><li><div><i class="qarea">Consistency</i><b>Screens drift</b></div><strong>Audit and fix</strong></li></ul>
+          <p class="qflags"><span>Free</span><span>Open source</span><span>6 tools</span></p>
+          <p class="qgo"><a href="work/hive-quick.html" aria-label="See how Hive works">See how it works</a></p>
+        </div></article>
+      </div>
     </div>
   </div>
 </header>
@@ -197,8 +219,8 @@ html.booting #loadscreen.done{opacity:0;visibility:hidden;pointer-events:none}
   </div>
 </footer>
 <nav class="dock2" aria-label="Sections"><a href="#top">Top</a><a href="#journey" class="trail-only">Experience</a><a href="#work">Work</a><a href="#stack">Tools</a><a href="#me">About</a><a href="#contact">Contact</a></nav>
-<script src="home/board-10.js?v=1.1.103"></script>
-<script src="home/board-17.js?v=1.1.107"></script>
+<script src="home/board-10.js?v=1.1.113b"></script>
+<script src="home/board-17.js?v=1.1.113b"></script>
 <script async src="https://bestportfolio.in/badge.js" data-portfolio="abhishek-bhowmick"></script>
 <script>/* on phones the BestPortfolio badge sits just above the bottom navigation bar instead of over it; on computers it stays in the corner, level with the bar, or just above it on narrower screens where it would cover it */
 (function(){var m=matchMedia('(max-width:760px)'),o;function lift(){var h=document.querySelector('bestportfolio-badge'),n=document.querySelector('nav[aria-label="Sections"]');if(!h)return;if(o)o.disconnect();h.style.setProperty('transform',m.matches?'scale(.6)':'none','important');h.style.setProperty('transform-origin','100% 100%','important');var y=0;if(n){var r=n.getBoundingClientRect(),c=(document.querySelector('.dockctl')||n).getBoundingClientRect();

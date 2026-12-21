@@ -64,3 +64,65 @@ html body .campbtns button{box-shadow:0 2px 5px #0a0f2a4d,0 7px 16px #0a0f2a40}
 /* one steady shadow (no change on hover, so it cannot flicker), and a calmer spring as a button settles back */
 html body .hero .btn,html body #prints .btn{transition:translate .45s cubic-bezier(.25,1.25,.4,1),background .2s;will-change:translate}
 html body .hero .btn.magnet,html body #prints .btn.magnet{transition:translate .18s ease-out!important}
+
+/* first screen: who, years, numbers, then the two case study cards */
+html body .hero.notebook p.note,html body .hero.notebook p.flags{display:none}
+html body .hero.notebook .qwho{font-weight:700;font-size:clamp(17px,1.5vw,20px);color:#14185a;margin:0 0 4px}
+html[data-world="trail"] body .hero.notebook p.lead{margin:0;font-weight:400;font-size:clamp(16px,1.25vw,18px);line-height:1.5;max-width:44em}
+html body .hero.notebook p.lead>span{display:block;margin-bottom:4px;font-weight:400}html body .hero.notebook p.lead b{font-weight:700}
+html body .hero.notebook p.lead .nowmark{background:#ffe27a;color:inherit;padding:0 6px;border-radius:3px}
+html body .hero.notebook .qnums{display:flex;gap:30px;list-style:none;margin:12px 0 0;padding:0}
+html body .hero.notebook .qnums li{font:500 14px/1.3 "Shantell Sans",cursive;color:#4d527f;max-width:13.5em}
+html body .hero.notebook .qnums b{display:table;font:400 38px/1.05 Gambarino,Georgia,serif;color:#14185a;background:linear-gradient(#0000 68%,#ffd9ec 68% 94%,#0000 94%)}
+html body .hero.notebook .row{margin-top:16px}
+html body .hero.notebook .qcards{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;width:100%;max-width:1072px;justify-self:center;margin:4px auto 0;text-align:left}
+.qcard{position:relative;display:flex;flex-direction:column;background:#fff;padding:10px;rotate:-.5deg;box-shadow:0 26px 40px -30px #16223aa6,0 2px 8px -4px #16223a40;transition:translate .35s cubic-bezier(.25,1.6,.4,1),rotate .35s}
+.qcard+.qcard{rotate:.5deg}
+.qcard:hover,.qcard:focus-within{translate:0 -5px;rotate:0deg}
+html body .qcard .washi{position:absolute;z-index:2;top:-13px;left:calc(50% - 52px);width:104px;height:26px;rotate:-3deg;background:linear-gradient(#ead9a8d9,#e0cb92d1)}
+.qin{flex:1;display:flex;flex-direction:column;overflow:hidden;padding:20px 22px 0;background:#10362b;color:#fff}
+.qcard.hive .qin{background:#171b52}
+html body .hero.notebook .qin p{margin:0;color:#fff}
+html body .hero.notebook .qname{font-size:15px;opacity:.85}
+.qname b{font:400 24px Gambarino,Georgia,serif;margin-right:8px}
+html body .hero.notebook .qin h2{font:400 clamp(28px,3vw,38px)/1.08 Gambarino,Georgia,serif;margin:10px 0 8px;padding:0;color:#fff;text-align:left;background:none;text-shadow:none;letter-spacing:0}
+html body .hero.notebook .qfix{list-style:none;display:grid;gap:7px;margin:6px 0 0;padding:0}
+.qfix li{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:baseline;border-bottom:1px solid #ffffff1f;padding-bottom:6px}
+.qfix s{font-size:13.5px;opacity:.75;text-decoration-color:#ff8fc4;text-decoration-thickness:2px}
+.qfix b{font-size:15px}
+html body .hero.notebook .qin p.qflags{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;font:500 13px "Shantell Sans",cursive}
+.qflags span{background:#ffc2e0;color:#14185a;padding:2px 14px 2px 9px;clip-path:polygon(0 0,100% 0,calc(100% - 7px) 50%,100% 100%,0 100%)}
+html body .hero.notebook .qin p.qgo{margin:auto 0 0;padding:14px 0 18px}
+.qgo a{display:inline-block;background:#fff;color:#14185a;font-weight:700;border-radius:30px;padding:9px 20px;text-decoration:none}
+.qgo a:hover{color:#14185a;text-decoration:none}
+.qgo a:after{content:"";position:absolute;inset:0;z-index:3}
+html body .hero.notebook .qin video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:8px;margin:4px 0 12px;flex:none}
+@media(min-width:761px){html body .hero.notebook.trail-only{padding:26px 0 40px}html body .hero.notebook h1#headline{margin-bottom:12px}html body .hero.notebook .photo .card{width:clamp(180px,26vh,250px)}html body .hero.notebook .photo .cap{font-size:20px}html body .hero.notebook h1#headline{font-size:min(4.3vw,54px)}}
+@media(max-width:760px){html body .hero.notebook .qnums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}html body .hero.notebook .qnums li{font-size:11.5px}html body .hero.notebook .qnums b{font-size:28px}
+ html body .hero.notebook .qcards{grid-template-columns:minmax(0,1fr);gap:24px}html body .hero.notebook .qin h2{font-size:26px}.qfix li{gap:10px}.qfix s{font-size:12.5px}.qfix b{font-size:13.5px}.qin{padding:18px 16px 0}
+ html body .hero.notebook .photo{order:3}html body .hero.notebook .photo .card{width:min(230px,62vw)}}
+@media(prefers-reduced-motion:reduce){.qcard{transition:none}}
+/* FitOS card: what it costs, then the fix */
+html body .hero.notebook .qin p.qhead{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px;font:500 13px "Shantell Sans",cursive;opacity:.75}
+html body .hero.notebook .qloss{list-style:none;display:grid;margin:4px 0 0;padding:0}
+.qloss li{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:center;border-top:1px solid #ffffff1f;padding:9px 0}
+.qloss b{display:block;font-size:16px;line-height:1.3;color:#ff9fce}
+.qloss small{display:block;font-size:13px;line-height:1.35;opacity:.8}
+.qloss strong{font-size:15px;line-height:1.35}
+@media(max-width:760px){.qloss li{gap:10px}.qloss b{font-size:14px}.qloss small{font-size:12px}.qloss strong{font-size:13.5px}}
+/* work list: the first project across the top, the other four two in a row */
+@media(min-width:761px){
+ html body #prints{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px;align-items:stretch}
+ html body #prints .print:nth-of-type(n+2){display:flex;flex-direction:column;align-items:stretch;gap:18px;margin-top:56px}
+ html body #prints .print:nth-of-type(n+2) .shot{order:0}
+ html body #prints .print:nth-of-type(n+2) .shot img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+ html body #prints .print:nth-of-type(n+2)>div:last-child{flex:1;display:flex;flex-direction:column;align-items:flex-start}
+ html body #prints .print:nth-of-type(n+2) .row{margin-top:auto}
+ html body #prints .print:first-of-type{grid-column:1/-1}
+}
+/* short rows: the cost and the fix only, one line each */
+.qloss li{padding:12px 0}
+.qloss b{font-size:16.5px}
+@media(max-width:760px){.qloss li{padding:10px 0}.qloss b{font-size:14.5px}}
+/* the business area each cost belongs to: a flat paper label, not a button */
+.qloss .qarea{display:table;font:500 12px/1.3 "Shantell Sans",cursive;font-style:normal;background:#ffffff1f;color:#fff;border-radius:3px;padding:2px 8px;margin-bottom:5px}
