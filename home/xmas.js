@@ -6,7 +6,7 @@
  const on=q=='1'?true:q=='0'?false:inSeason;
  window.XMAS=on;if(!on)return;
  /* frost on the work cards */
- const fr=document.createElement('script');fr.src='home/frost.js?v=6';document.head.append(fr);
+ const fr=document.createElement('script');fr.src='home/frost.js?v=8';document.head.append(fr);
  /* snow on the buttons and the bookshelf, and a little falling */
  const sn=document.createElement('script');sn.src='home/snow.js?v=4';document.head.append(sn);
  const root=document.documentElement;root.classList.add('xmas');

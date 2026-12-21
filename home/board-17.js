@@ -72,6 +72,9 @@ $$('#prints .flags').forEach(f=>seeFlags.observe(f));
  arcade.insertAdjacentHTML('beforebegin',card(deals));arcade.insertAdjacentHTML('afterend',[vivid,vernac,typing].map(card).join(''));
   $$('#prints .print.more').forEach(p=>{const s=p.querySelector('.shot');s.insertAdjacentHTML('afterbegin','<i class="washi" aria-hidden="true"></i>');tilt(s,8,'paper');const f=p.querySelector('.flags');seeFlags.observe(f)});
   $('#seemore').parentElement.hidden=true}
+/* each work card asks the question its own page opens with; it takes the place of the short note */
+{const hooks={'Designing for Deals':'Why did the price change?','Design Arcade':'Need a break without leaving Figma?','Vivid':'Can any picture become your colour palette?','Vernac':'Can one design speak many languages?','Typing Arcade':'Can typing practice feel like play?'};
+ $$('#prints .print').forEach(p=>{const h=p.querySelector('h3'),q=hooks[h.textContent];if(!q)return;h.insertAdjacentHTML('afterend',`<p class="hook">${q}</p>`);const n=p.querySelector('.note');n&&n.remove()})}
 
 /* ---------- signpost: short notes, one subject each ---------- */
 /* true: cardboard folders and the clipped paper sheet. false: the wooden signpost and pinned notes come back (markup, pictures and styles are all still here) */
@@ -82,7 +85,7 @@ const walls11=[
  {pic:photoNote(walls[0][0],'FitOS'),d:'Research, personas, flows and interfaces that hold up with <mark>real data and real users</mark>, and solve business problems.',t:'From my notebook',n:['Two-Wheeler Loans: <b>nothing to live</b>','Loan Against Mutual Funds: built <b>from zero</b>','Loan Against Property: <b>125 Cr+</b> in year one','5+ years in FinTech, eCommerce and SaaS','User problem first, then the business goal'],a:['work/fitos-quick.html','See FitOS']},
  {pic:flow,d:'I design and build AI workflows where the agent does the slow work and <mark>a person keeps the decision</mark>. What it did, why, and from where stays visible.',t:'How I design agentic products',n:['Decide what <b>AI does</b> and where a person steps in','Show what it did and what it is <b>doing now</b>','Unclear input: the agent <b>asks</b>, it does not guess','Preview the exact changes, then <b>approve</b>','Nothing risky or live without a <b>yes</b>','Trace every output back to its <b>source</b>']},
  {pic:photoNote(walls[1][0],'Hive'),d:'One source of truth that <mark>designers and developers</mark> can both trust: tokens, components and the rules around them.',t:'At work and in Hive',n:['At work: shared libraries cut training time <b>50%</b>','At work: the same libraries cut errors <b>75%</b>','Hive builds tokens and components in Figma','Hive exports to <b>CSS, SCSS, W3C JSON</b> and Style Dictionary'],a:['work/hive-quick.html','See Hive']},
- {pic:photoNote(walls[3][0],'Vernac'),d:'Finding where people get stuck, then <mark>proving the fix</mark>. Language is a usability problem too.',t:'Fixes and checks',n:['New support ticket flow: team <b>25%+ faster</b>','Dealers off calls and WhatsApp: about <b>80%</b> less manual work','Vernac shows a layout in <b>another language</b> before build','Spot text that overflows; brand names stay as they are'],a:[builds[3].url,'See Vernac']}
+ {pic:photoNote(walls[3][0],'Vernac'),d:'Finding where people get stuck, then <mark>proving the fix</mark>. Language is a usability problem too.',t:'Fixes and checks',n:['New support ticket flow: team <b>25%+ faster</b>','Dealers off calls and WhatsApp: about <b>80%</b> less manual work','Vernac shows a layout in <b>another language</b> before build','Vernac lets you keep a brand name <b>untranslated</b>, language by language'],a:[builds[3].url,'See Vernac']}
 ];
 /* the opened document: title, text, a photo held on by a paper clip, and a sticky note. Used by the desktop panel and the phone slip. */
 const PCLIP='<svg class="pclip" viewBox="0 0 26 72" aria-hidden="true"><g transform="rotate(180 13 36)" fill="none" stroke-linecap="round"><path d="M7 46V15a6 6 0 0 1 12 0v40a9 9 0 0 1-18 0V48" stroke="#555c6d" stroke-width="2.8"/><path d="M7 46V15a6 6 0 0 1 12 0v40a9 9 0 0 1-18 0V48" stroke="#9aa1b1" stroke-width="1.7"/><path d="M7 46V15a6 6 0 0 1 12 0v40a9 9 0 0 1-18 0V48" stroke="#fff" stroke-width="0.65" stroke-opacity=".85" transform="translate(-.4 -.3)"/></g></svg>';
@@ -569,7 +572,7 @@ const lean={shot:-2.2,slip:1.5,sticky:-.6};
 const pinAll=()=>$$('#postinfo>.pinned').forEach(p=>{const kind=p.classList.contains('shot')?'shot':p.classList.contains('sticky')?'sticky':'slip';tackUp(p,'w-'+kind);hang(p,lean[kind],kind=='sticky'?.6:.9)});
 {const before_=sign;sign=function(i){const same=i==signAt;before_(i);if(!same)pinAll()};pinAll()}
 /* the case notes rustle like the road cards do */
-$$('#prints .print .shot').forEach((s,i)=>{hang(s,i%2?2:0,.7);
+$$('.qcards .qcard,#prints .print .shot').forEach((s,i)=>{hang(s,s.classList.contains('qcard')?(i?1.7:.7):i%2?2:0,.7);
  new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting)return;o.disconnect();if(still)return;s.animate([{scale:.975,translate:'0 8px'},{scale:1,translate:'0 0'}],{duration:480,easing:'ease-out'});const h=hung.find(h=>h.node==s);if(h)h.v+=i%2?-.8:.8},{threshold:.4}).observe(s)});
 /* trees do not always give up birds */
 campSays.treesnowonly=['Only the snow came down','A soft thump of snow','Nobody up there today'];

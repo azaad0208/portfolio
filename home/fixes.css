@@ -78,8 +78,7 @@ html body .hero.notebook .row{margin-top:16px}
 html body .hero.notebook .qcards{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;width:100%;max-width:1072px;justify-self:center;margin:4px auto 0;text-align:left}
 .qcard{position:relative;display:flex;flex-direction:column;background:#fff;padding:10px;rotate:-.5deg;box-shadow:0 26px 40px -30px #16223aa6,0 2px 8px -4px #16223a40;transition:translate .35s cubic-bezier(.25,1.6,.4,1),rotate .35s}
 .qcard+.qcard{rotate:.5deg}
-.qcard:hover,.qcard:focus-within{translate:0 -5px;rotate:0deg}
-html body .qcard .washi{position:absolute;z-index:2;top:-13px;left:calc(50% - 52px);width:104px;height:26px;rotate:-3deg;background:linear-gradient(#ead9a8d9,#e0cb92d1)}
+
 .qin{flex:1;display:flex;flex-direction:column;overflow:hidden;padding:20px 22px 0;background:#10362b;color:#fff}
 .qcard.hive .qin{background:#171b52}
 html body .hero.notebook .qin p{margin:0;color:#fff}
@@ -95,9 +94,9 @@ html body .hero.notebook .qin p.qflags{display:flex;flex-wrap:wrap;gap:8px;align
 html body .hero.notebook .qin p.qgo{margin:auto 0 0;padding:14px 0 18px}
 .qgo a{display:inline-block;background:#fff;color:#14185a;font-weight:700;border-radius:30px;padding:9px 20px;text-decoration:none}
 .qgo a:hover{color:#14185a;text-decoration:none}
-.qgo a:after{content:"";position:absolute;inset:0;z-index:3}
+
 html body .hero.notebook .qin video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:8px;margin:4px 0 12px;flex:none}
-@media(min-width:761px){html body .hero.notebook.trail-only{padding:26px 0 40px}html body .hero.notebook h1#headline{margin-bottom:12px}html body .hero.notebook .photo .card{width:clamp(180px,26vh,250px)}html body .hero.notebook .photo .cap{font-size:20px}html body .hero.notebook h1#headline{font-size:min(4.3vw,54px)}}
+@media(min-width:761px){html body .hero.notebook.trail-only{padding:26px 0 40px}html body .hero.notebook h1#headline{margin-bottom:12px}html body .hero.notebook h1#headline{font-size:min(4.3vw,54px)}}
 @media(max-width:760px){html body .hero.notebook .qnums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}html body .hero.notebook .qnums li{font-size:11.5px}html body .hero.notebook .qnums b{font-size:28px}
  html body .hero.notebook .qcards{grid-template-columns:minmax(0,1fr);gap:24px}html body .hero.notebook .qin h2{font-size:26px}.qfix li{gap:10px}.qfix s{font-size:12.5px}.qfix b{font-size:13.5px}.qin{padding:18px 16px 0}
  html body .hero.notebook .photo{display:none} /* phones: no photo, it only sat under the two cards */}
@@ -151,3 +150,31 @@ html body .hero.notebook p.lead .nowmark{white-space:nowrap}
  html body .hero.notebook .qnums li{font-size:12.5px;line-height:1.45;max-width:none}
  html body .hero.notebook .row{margin-top:32px}
 }
+@media(min-width:761px) and (max-width:1099px){html body .hero.notebook .photo .card{width:clamp(210px,27vw,300px)}} /* tablets: old photo size would squeeze the numbers */
+@media(min-width:761px){html body .hero.notebook .photo{align-self:start;justify-self:end;margin-top:32px}} /* photo level with the headline, right edge in line with the Hive card */
+/* the two hero cards hang on the wall like the other cards: torn tape, swing from the top, tilt, frost; rounded corners */
+.qcard{cursor:pointer;transform-origin:50% 0;border-radius:18px;box-shadow:0 0 0 1px #14185a12,0 1px 2px #14185a14,0 26px 40px -30px #16223aa6,2px 8px 16px -8px #16223a40;transition:none}
+.qcard.tilt,.qcard.tilt:hover{transform:perspective(1400px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) rotate(-1.2deg)}
+.qin{border-radius:10px}
+html body .hero.notebook .qcard{border-radius:24px}html body .hero.notebook .qcard .qin{border-radius:16px}
+html body .qcard:hover>.xm-frost,html body .qcard.xm-cold>.xm-frost{opacity:.3} /* lighter on the big cards, so the name stays readable */
+/* the two tall cards are held by the same thumbtack as the section notes, and it stays still */
+html body .qcard>.tack{position:absolute;z-index:6;width:36px;left:calc(50% - 26px);top:-18px;pointer-events:none;filter:drop-shadow(2px 3px 2px #16223a40)}
+html body .hero.notebook .qcard{transform-origin:50% 6px}
+/* card colours: soft paper (mint for FitOS, honey for Hive) with dark text */
+html body .hero.notebook .qcard.fit .qin{background:#e6f2e8;color:#12372a}
+html body .hero.notebook .qcard.hive .qin{background:#fdefc8;color:#171b52}
+html body .hero.notebook .qcard .qin :is(p,h2){color:inherit}
+/* cost lines: the opposite of each card colour (brick red on mint, the page blue on honey) */
+html body .hero.notebook .qcard .qloss b{color:#9a3412}
+html body .hero.notebook .qcard.hive .qloss b{color:#2b3bd6}
+html body .hero.notebook .qcard .qloss li{border-top-color:#14185a24}
+html body .hero.notebook .qcard .qloss .qarea{background:#fff;color:inherit}
+html body .hero.notebook .qcard .qflags span{color:#14185a}
+html body .hero.notebook .qcard.fit .qgo a{background:#12372a;color:#fff}
+html body .hero.notebook .qcard.hive .qgo a{background:#171b52;color:#fff}
+/* other work cards: a question that makes you want to open them */
+html body #prints .print p.hook{margin:6px 0 2px;font:400 clamp(21px,1.9vw,25px)/1.2 Gambarino,Georgia,serif;color:var(--accent)}
+/* postcard: room between the name line and the Post it button */
+html body #postcard button[type=submit]{margin-top:18px}
+@media(max-width:760px){html body #postcard button[type=submit]{margin-bottom:20px}} /* phones: air above the To: name line */

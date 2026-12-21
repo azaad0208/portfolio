@@ -72,6 +72,9 @@ $('#prints').innerHTML=[builds[2]].map(b=>`<article class="print"><div class="sh
 /* card videos: small file on phones, big on desktop; play only while on screen; wait out slow or data-saving connections and reduced motion (the still picture stays) */
 {const vs=$$('#prints video.cardvid,.qcards video.cardvid');if(vs.length&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&!window.SLOWNET&&window.TIER!=='min'&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.src)v.src=innerWidth<=760?v.dataset.sm:v.dataset.src;v.play().catch(()=>{})}else v.pause()}),{threshold:.35});vs.forEach(v=>io.observe(v))}}
 $$('#prints .print .shot').forEach(s=>tilt(s,8,'paper'));
+/* the two tall hero cards tilt less, or their lower edge would travel too far */
+$$('.qcards .qcard').forEach(s=>tilt(s,3,'paper'));
+$$('.qcards .qcard').forEach(card=>card.addEventListener('click',e=>{const go=card.querySelector('.qgo a');if(!go||e.target.closest('a,button')||String(getSelection()))return;if(e.ctrlKey||e.metaKey)window.open(go.href,'_blank','noopener');else go.click()}));
 /* a click anywhere on a work card does what its button does */
 $('#prints').addEventListener('click',e=>{const card=e.target.closest('.print'),go=card&&card.querySelector('.row a.btn');
  if(!go||e.target.closest('a,button')||String(getSelection()))return;

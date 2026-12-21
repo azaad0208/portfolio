@@ -8,8 +8,8 @@
  const css=document.createElement('style');
  css.textContent=`
   .xm-frost{position:absolute;pointer-events:none;z-index:3;border-radius:10px;opacity:0;transition:opacity .35s ease-out}
-  @media(hover:hover){#prints .print .shot:hover>.xm-frost,#prints .print .shot:focus-within>.xm-frost{opacity:.85}}
-  .shot.xm-cold>.xm-frost{opacity:.85}
+  @media(hover:hover){#prints .print .shot:hover>.xm-frost,#prints .print .shot:focus-within>.xm-frost,.qcard:hover>.xm-frost{opacity:.85}}
+  .shot.xm-cold>.xm-frost,.qcard.xm-cold>.xm-frost{opacity:.85}
   html[data-theme="dark"] .xm-frost{display:none}
   @media print{.xm-frost{display:none}}`;
  document.head.append(css);
@@ -96,7 +96,7 @@
  /* one canvas laid exactly over the picture of each card */
  const painted=new WeakMap();
  const paintCard=shot=>{
-  const pic=shot.querySelector('video,img');if(!pic)return;
+  const pic=shot.querySelector(shot.classList.contains('qcard')?'.qin':'video,img');if(!pic)return;
   const w=pic.offsetWidth,h=pic.offsetHeight;if(!w||!h)return;
   let c=painted.get(shot);
   if(!c||!c.isConnected){c=document.createElement('canvas');c.className='xm-frost';c.setAttribute('aria-hidden','true');shot.append(c);painted.set(shot,c)}
@@ -115,11 +115,11 @@
   const close=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)later(()=>paintCard(e.target))}),{rootMargin:'200px'});
 
   const seen=new WeakSet();
-  const watch=()=>prints.querySelectorAll('.print .shot').forEach(s=>{if(seen.has(s))return;seen.add(s);
+  const watch=()=>document.querySelectorAll('.qcards .qcard,#prints .print .shot').forEach(s=>{if(seen.has(s))return;seen.add(s);
    close.observe(s);mid.observe(s);s.addEventListener('pointerenter',()=>paintCard(s))});
   watch();new MutationObserver(watch).observe(prints,{childList:true,subtree:true});
 
-  let t;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(()=>prints.querySelectorAll('.shot>.xm-frost').forEach(c=>paintCard(c.parentElement)),250)});
+  let t;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(()=>document.querySelectorAll('.qcard>.xm-frost,#prints .shot>.xm-frost').forEach(c=>paintCard(c.parentElement)),250)});
  };
  if(document.readyState==='loading')addEventListener('DOMContentLoaded',start);else start();
 })();
