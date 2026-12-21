@@ -126,3 +126,28 @@ html body .hero.notebook .qloss{list-style:none;display:grid;margin:4px 0 0;padd
 @media(max-width:760px){.qloss li{padding:10px 0}.qloss b{font-size:14.5px}}
 /* the business area each cost belongs to: a flat paper label, not a button */
 .qloss .qarea{display:table;font:500 12px/1.3 "Shantell Sans",cursive;font-style:normal;background:#ffffff1f;color:#fff;border-radius:3px;padding:2px 8px;margin-bottom:5px}
+/* breathing space: the intro gets its own room, the two cards follow it */
+html body .hero.notebook p.lead .nowmark{white-space:nowrap}
+@media(min-width:761px){
+ html body .hero.notebook.trail-only{padding:clamp(80px,12vh,140px) 0 48px}
+ html body .hero.notebook .wrap{row-gap:clamp(72px,12vh,140px)}
+ html body .hero.notebook h1#headline{font-size:min(5vw,66px);margin-bottom:28px}
+ html body .hero.notebook .qwho{margin-bottom:12px}
+ html[data-world="trail"] body .hero.notebook p.lead{line-height:1.65;max-width:32em}
+ html body .hero.notebook p.lead>span{margin-bottom:12px}
+ html body .hero.notebook .qnums{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:36px;max-width:600px;margin-top:32px}
+ html body .hero.notebook .qnums li{max-width:none;font-size:13.5px;line-height:1.45}
+ html body .hero.notebook .qnums b{font-size:34px;margin-bottom:4px}
+ html body .hero.notebook .row{margin-top:40px}
+}
+@media(max-width:760px){
+ html body .hero.notebook.trail-only{padding-top:64px}
+ html body .hero.notebook .wrap{row-gap:56px}
+ html body .hero.notebook h1#headline{margin-bottom:20px}
+ html body .hero.notebook .qwho{margin-bottom:12px}
+ html body .hero.notebook p.lead>span{margin-bottom:12px}
+ html body .hero.notebook .qnums{margin-top:28px;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 18px}
+ html body .hero.notebook .qnums li:first-child{grid-column:1/-1}
+ html body .hero.notebook .qnums li{font-size:12.5px;line-height:1.45;max-width:none}
+ html body .hero.notebook .row{margin-top:32px}
+}
