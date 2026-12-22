@@ -5,6 +5,8 @@
  const inSeason=(m==11&&day>=15)||(m==0&&day<=1);
  const on=q=='1'?true:q=='0'?false:inSeason;
  window.XMAS=on;if(!on)return;
+ /* the lights along the top and the elves who carry them in come out on 25 Dec only. To see them any day, add ?xmas=1&elves=1 */
+ const elfDay=new URLSearchParams(location.search).get('elves')=='1'||(m==11&&day==25);
  /* frost on the work cards */
  const fr=document.createElement('script');fr.src='home/frost.js?v=9';document.head.append(fr);
  /* snow on the buttons and the bookshelf, and a little falling */
@@ -15,7 +17,7 @@
  /* a string of lights along the top of the page: a cable hung on small nails, glass bulbs that glow with a bright core and a soft halo */
  const lights=()=>{
   const top=document.getElementById('top');if(!top)return;
-  const box=document.createElement('div');box.className='xm-lights';box.setAttribute('aria-hidden','true');top.append(box);
+  const box=document.createElement('div');box.className='xm-lights';box.setAttribute('aria-hidden','true');if(elfDay)top.append(box);
   const cols=[['#ff4a4a','#ffd6cf','#b81c27'],['#ffd23f','#fff7c9','#c99400'],['#3fd17f','#d8ffe8','#0f8f48'],['#4fa8ff','#d9eeff','#1766c9'],['#fff0c2','#ffffff','#d9b45a']];
   const defs=cols.map((c,i)=>`<radialGradient id="xh${i}"><stop offset="0" stop-color="${c[0]}" stop-opacity=".85"/><stop offset=".3" stop-color="${c[0]}" stop-opacity=".42"/><stop offset="1" stop-color="${c[0]}" stop-opacity="0"/></radialGradient>
    <radialGradient id="xg${i}" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".22" stop-color="${c[1]}"/><stop offset=".62" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[2]}"/></radialGradient>`).join('')+
@@ -119,11 +121,11 @@
     requestAnimationFrame(step);
    });
   });
-  draw();let w=top.clientWidth;new ResizeObserver(()=>{if(Math.abs(top.clientWidth-w)>2){w=top.clientWidth;draw()}}).observe(top);
+  if(elfDay){draw();let w=top.clientWidth;new ResizeObserver(()=>{if(Math.abs(top.clientWidth-w)>2){w=top.clientWidth;draw()}}).observe(top)}
   /* greeting: shows once Santa has gone, stays about 6 seconds, then fades out and is removed */
   const note=document.createElement('p');note.className='xm-note';note.textContent='Happy holidays from Bengaluru';note.setAttribute('role','status');top.append(note);
   const show=()=>{requestAnimationFrame(()=>note.classList.add('in'));setTimeout(()=>{note.classList.remove('in');setTimeout(()=>note.remove(),900)},6200)};
-  const begin=()=>{if(calm)setTimeout(show,900);else setTimeout(()=>fly().then(()=>setTimeout(show,500)),150)};
+  const begin=()=>{if(calm||!elfDay)setTimeout(show,900);else setTimeout(()=>fly().then(()=>setTimeout(show,500)),150)};
   if(!root.classList.contains('booting'))begin();
   else{const mo=new MutationObserver(()=>{if(!root.classList.contains('booting')){mo.disconnect();begin()}});mo.observe(root,{attributes:true,attributeFilter:['class']});setTimeout(()=>{mo.disconnect()},20000)}
  };
