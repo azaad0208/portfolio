@@ -191,3 +191,42 @@ html body .hero.notebook .qin .qflags span{margin-top:0}
 html body .hero.notebook .qloss li{align-items:baseline;row-gap:0}
 html body .hero.notebook .qloss li>div{display:contents}
 html body .hero.notebook .qloss li .qarea{grid-column:1/-1;justify-self:start}
+
+/* hero cards, one screen tall (option A, chosen 22 Dec 2026): one left edge, one right edge, heading sits on the video, one line per cost */
+html body .hero.notebook .qcards{gap:22px}
+html body .hero.notebook .qcards .qcard .qin{position:relative;padding:12px 8px}
+html body .hero.notebook .qcards .qcard p.qname{display:block;height:32px;line-height:32px;white-space:nowrap}
+html body .hero.notebook .qcards .qcard video{width:100%;margin:0 0 8px}
+html body .hero.notebook .qcards .qcard p.qhead{margin:0;font-size:12px}
+html body .hero.notebook .qcards .qcard .qloss .qarea{margin:0;font-size:11px}
+html body .hero.notebook .qcards .qcard .qflags{margin:8px 0 0;gap:6px 8px;flex-wrap:nowrap;font-size:13px}
+html body .hero.notebook .qcards .qcard .qflags span{height:28px;font-size:13px;padding:2px 14px 0 11px;white-space:nowrap}
+@media(min-width:1100px){
+ html body .hero.notebook .qcards{max-width:clamp(960px,calc((100vh - 372px)*32/9 + 94px),1072px);max-width:clamp(960px,calc((100svh - 372px)*32/9 + 94px),1072px)}
+ html body .hero.notebook .qcards .qcard h2{font-size:clamp(22px,2vw,25px);line-height:1.2;margin:8px 0 6px;white-space:nowrap}
+ html body .hero.notebook .qcards .qcard h2 br{content:" ";display:none}
+ html body .hero.notebook .qcards .qcard p.qgo{position:absolute;top:12px;right:8px;margin:0;padding:0}
+ html body .hero.notebook .qcards .qcard .qgo a{display:flex;align-items:center;height:32px;padding:0 14px;font-size:13px;border-radius:10px}
+ html body .hero.notebook .qcards .qcard p.qhead,html body .hero.notebook .qcards .qcard .qloss li{grid-template-columns:92px minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:baseline}
+ html body .hero.notebook .qcards .qcard p.qhead span:first-child{grid-column:2}
+ html body .hero.notebook .qcards .qcard .qloss li{padding:5px 0}
+ html body .hero.notebook .qcards .qcard .qloss li .qarea{grid-column:1}
+ html body .hero.notebook .qcards .qcard .qloss b{font-size:13.5px}
+ html body .hero.notebook .qcards .qcard .qloss strong{font-size:13px}
+}
+@media(max-width:1099px){
+ html body .hero.notebook .qcards .qcard h2{font-size:22px;margin:8px 0}
+ html body .hero.notebook .qcards .qcard .qloss li{padding:5px 0}
+ html body .hero.notebook .qcards .qcard .qloss b{font-size:13px}
+ html body .hero.notebook .qcards .qcard .qloss strong{font-size:12.5px}
+ html body .hero.notebook .qcards .qcard .qloss li .qarea{margin-bottom:2px}
+ html body .hero.notebook .qcards .qcard .qflags{gap:5px}
+ html body .hero.notebook .qcards .qcard .qflags span{height:26px;font-size:11.5px;padding:2px 11px 0 7px}
+ html body .hero.notebook .qcards .qcard p.qgo{padding:10px 0 0}
+ html body .hero.notebook .qcards .qcard .qgo a{padding:7px 16px;font-size:14px}
+}
+@media(min-width:761px) and (max-width:1099px){
+ html body .hero.notebook .qcards .qcard .qflags{flex-wrap:wrap}
+}
+/* the first number carries the longest line: give it more room so it stays short */
+@media(min-width:1100px){html body .hero.notebook .qnums{grid-template-columns:2.2fr 1fr 1fr;max-width:660px;gap:28px}}
