@@ -75,7 +75,7 @@ const aiWorkItems = [
     title: "FitOS: UX research case study",
     short: "How I researched and designed FitOS, a real-time operating system for multi-branch gyms. From stakeholder research to one connected product for owners, branch managers, trainers and members.",
     name: "FitOS — Multi-Branch Gym OS",
-    image: "img/projects/ai/Fitos-gym_ecosystem.webp",
+    image: "img/projects/ai/Fitos-gym_ecosystem.webp?v=chalk4",
     chips: [
       { label: "Gemini", icon: "gemini" },
       { label: "Google AI Studio", icon: "google-ai" },

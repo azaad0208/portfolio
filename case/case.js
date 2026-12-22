@@ -1,7 +1,7 @@
 /* Board 20: the case study as a walk. Words, pictures and videos come from the real pages. */
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const el=(tag,cls,...kids)=>{const n=document.createElement(tag);if(cls)n.className=cls;n.append(...kids);return n};
-const p=document.body.dataset.p=='fitos'?'fitos':'hive';
+const p=['fitos','deals'].includes(document.body.dataset.p)?document.body.dataset.p:'hive';
 document.body.dataset.case=p;
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches,flat=matchMedia('(max-width:900px)');
 const base=new URL('../case-source/',location.href);
@@ -18,7 +18,7 @@ function shorter(doc,draft){
  let at=first;d.querySelectorAll('.work-panel').forEach(s=>{at.after(s);at=s})}
 
 const net=navigator.connection||{},slowNet=!!(net.saveData||/(2g|3g)/.test(net.effectiveType||''));
-fetch(new URL(p+'.html',base)).then(r=>{if(!r.ok)throw 0;return r.text()}).then(html=>{
+fetch(new URL((document.body.dataset.src||p)+'.html',base)).then(r=>{if(!r.ok)throw 0;return r.text()}).then(html=>{
  const doc=new DOMParser().parseFromString(html,'text/html');
  return (p=='fitos'&&!old?fetch(new URL('fitos-short.html',base)).then(r=>{if(!r.ok)throw 0;return r.text()}).then(d=>shorter(doc,d)):Promise.resolve()).then(()=>{
  if(p=='hive'&&!old)hiveDraft(doc);
@@ -96,7 +96,7 @@ function hero(doc){
  document.title=copy.querySelector('h1').textContent+' case study | Abhishek Bhowmick';
  const kicker=copy.querySelector('.work-kicker'),chips=copy.querySelector('.ai-work-chips'),quote=copy.querySelector('.work-quote');
  [kicker,chips,quote].forEach(n=>n?.remove());
- const h2_=copy.querySelector('h2'),HOOK={fitos:['What happens when the owner is not at the gym?','not at the gym'],hive:['What if your design system built itself?','built itself']}[p];
+ const h2_=copy.querySelector('h2'),HOOK=document.body.dataset.hook?[document.body.dataset.hook,document.body.dataset.mark]:{fitos:['What happens when the owner is not at the gym?','not at the gym'],hive:['What if your design system built itself?','built itself'],deals:['Why did the price change?','price change']}[p];
  if(h2_&&HOOK){const hk=el('p','hook');hk.innerHTML=HOOK[0].replace(HOOK[1],`<mark class="v-hi">${HOOK[1]}</mark>`);const sub=el('p','sub');sub.textContent=h2_.textContent;h2_.replaceWith(hk);hk.after(sub);sub.after(el('i','cue'));}
  const words=el('div','words',...copy.children),out=[words];
  if(cover){cover.removeAttribute('class');out.push(el('figure','print taped',cover))}

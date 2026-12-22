@@ -1886,3 +1886,127 @@ body:not(.ready) .loader{align-content:center;justify-items:center;gap:22px}
 @media(prefers-reduced-motion:reduce){.loader .sk i,.work-figure img,.work-figure video{animation:none}}
 /* phones already have Back to work at the top */
 @media(max-width:760px){html body .thanks-nav a.home-end{display:none!important}}
+
+/* Designing for Deals: colour swatches */
+.deal-swatches{display:flex;flex-wrap:wrap;gap:18px 26px;margin:14px 0 8px}
+.deal-sw{display:grid;justify-items:center;gap:8px}
+.deal-sw i{width:64px;height:64px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(128,128,128,.35)}
+.deal-sw b{font-weight:500;font-size:.8rem;letter-spacing:.02em;color:var(--muted)}
+html body .work-mini-grid.deal-two{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:700px){html body .work-mini-grid.deal-two{grid-template-columns:1fr}}
+@media(max-width:700px){html body .deal-wide{overflow-x:auto;-webkit-overflow-scrolling:touch}html body .deal-wide img{width:880px;max-width:none}html body .deal-wide figcaption{position:sticky;left:0;max-width:calc(100vw - 56px)}}
+
+/* Designing for Deals option 2: the process chain, review marks, notes */
+.deal-chain{list-style:none;margin:22px 0 10px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px 30px;counter-reset:dc}
+.deal-chain>li{position:relative;background:var(--paper);box-shadow:var(--lift);border-radius:14px;padding:18px 18px 16px;display:grid;gap:6px;align-content:start;counter-increment:dc}
+.deal-chain>li::before{content:counter(dc);position:absolute;top:-13px;left:14px;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;font:600 .8rem/26px system-ui,sans-serif;text-align:center}
+.deal-chain>li:not(:last-child)::after{content:"";position:absolute;top:50%;right:-23px;width:14px;height:14px;border-top:2.5px solid var(--accent);border-right:2.5px solid var(--accent);transform:translateY(-50%) rotate(45deg);opacity:.7}
+.deal-chain>li:nth-child(4)::after{display:none}
+.deal-chain b{font-family:inherit;font-weight:600;color:var(--ink);font-size:1.02rem}
+.deal-chain .in,.deal-chain .out{font-size:.9rem;line-height:1.4;color:var(--soft)}
+.deal-chain .out{color:var(--ink);padding-top:6px;border-top:1px dashed var(--line)}
+.deal-chain .in::before{content:"Took in: ";font-weight:600}
+.deal-chain .out::before{content:"Gave: ";font-weight:600;color:var(--accent)}
+.deal-loop{display:flex;gap:12px;align-items:center;margin:26px 0 0;padding:14px 18px;background:var(--note);border-radius:12px;color:var(--ink);font-weight:500}
+.deal-loop svg{flex:none;width:28px;height:28px;stroke:var(--ink);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.deal-check{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:99px;background:#ffd9a8;color:#7a3d00;font:600 .68rem/1.5 system-ui,sans-serif;vertical-align:middle;white-space:nowrap}
+.deal-note{margin:16px 0;padding:14px 18px;border-radius:12px;background:#eef0ff;color:var(--ink);font-size:.95rem;line-height:1.5}
+.deal-flowline{margin:6px 0 0;color:var(--soft);font-size:.9rem}
+.deal-flowline b{color:var(--ink);font-weight:600}
+@media(max-width:1000px){.deal-chain{grid-template-columns:repeat(2,minmax(0,1fr))}.deal-chain>li:nth-child(4)::after{display:block}.deal-chain>li:nth-child(2n)::after{display:none}}
+@media(max-width:560px){.deal-chain{grid-template-columns:1fr;gap:30px}.deal-chain>li:nth-child(n)::after{display:block;top:auto;bottom:-22px;right:auto;left:50%;transform:translateX(-50%) rotate(135deg)}.deal-chain>li:last-child::after{display:none}}
+html body .work-table thead th{background:var(--ink);color:#fff;font-weight:600}
+
+/* deals option 3: numbers, phases, synthesis */
+.deal-phase{display:inline-block;margin:0 0 14px;padding:4px 12px;border-radius:99px;background:#eef0ff;color:var(--accent);font:600 .82rem/1.4 system-ui,sans-serif}
+.deal-in{margin:0 0 26px;padding:12px 16px;border-radius:12px;background:var(--paper);box-shadow:var(--lift);font-size:.95rem;line-height:1.5;color:var(--soft)}
+.deal-in b{color:var(--ink);font-weight:600}
+.deal-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:16px;margin:26px 0}
+.deal-stat{padding:20px 20px 16px;border-radius:16px;background:var(--paper);box-shadow:var(--lift)}
+.deal-stat b{display:block;font-size:clamp(30px,3.6vw,44px);line-height:1.05;font-weight:700;overflow-wrap:anywhere;letter-spacing:-.02em;color:var(--accent)}
+.deal-stat span{display:block;margin-top:10px;color:var(--ink);font-size:.98rem;line-height:1.35}
+.deal-stat small{display:block;margin-top:8px;color:var(--soft);font-size:.78rem;line-height:1.4}
+.deal-stat small a{color:inherit;text-decoration:underline}
+.deal-stat.hot b{color:#d6336c}
+.deal-bars{margin:22px 0;display:grid;gap:14px}
+.deal-bar{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr) 62px;gap:14px;align-items:center;font-size:.95rem}
+.deal-bar i{display:block;height:14px;border-radius:99px;background:#e6e8f8;overflow:hidden}
+.deal-bar i em{display:block;height:100%;border-radius:99px;background:var(--accent)}
+.deal-bar.hot i em{background:#d6336c}
+.deal-bar b{text-align:right;color:var(--ink);font-weight:700}
+.deal-synth{margin:36px 0 6px;padding:22px 22px 8px;border-radius:18px;background:#fff6b8;box-shadow:var(--lift)}
+.deal-synth>h3{margin:0 0 14px;font-size:1.15rem}
+.deal-synth-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 26px}
+.deal-synth-grid>div{min-width:0;font-size:.95rem;line-height:1.5}
+.deal-synth-grid h4{margin:0 0 4px;font-size:1rem;color:var(--ink)}
+.deal-synth-grid p{margin:0 0 12px}
+.deal-chart{margin:18px 0}
+.deal-pill-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 18px}
+.deal-pill-row span{padding:4px 12px;border-radius:99px;background:#eef0ff;color:var(--ink);font-size:.88rem}
+.deal-persona-head{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:12px;margin:14px 0 8px}
+.deal-persona-head div{padding:12px 14px;border-radius:12px;background:var(--paper);box-shadow:var(--lift);font-size:.92rem;line-height:1.35}
+.deal-persona-head small{display:block;color:var(--soft);font-size:.76rem;margin-bottom:2px}
+.deal-story{margin:14px 0;padding:14px 18px;border-radius:12px;background:#fff6b8;font-size:1rem;line-height:1.5}
+.deal-q{counter-reset:q;list-style:none;margin:12px 0 22px;padding:0;display:grid;gap:10px}
+.deal-q li{counter-increment:q;display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;align-items:start;line-height:1.45}
+.deal-q li:before{content:counter(q);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--note);font:600 .85rem system-ui,sans-serif;color:var(--ink)}
+@media(max-width:760px){
+ .deal-bar{grid-template-columns:minmax(0,1fr) 54px;gap:6px 10px}.deal-bar span{grid-column:1/2}.deal-bar b{grid-column:2/3;grid-row:1}.deal-bar i{grid-column:1/3}
+ .deal-synth-grid{grid-template-columns:minmax(0,1fr)}
+}
+.deal-persona-head{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:560px){.deal-persona-head{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* deals option 4: user-to-business links, design system specimens */
+.deal-links{display:grid;gap:18px;margin:24px 0}
+.deal-link{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:12px;border-radius:18px;background:var(--paper);box-shadow:var(--lift)}
+.deal-link-box{min-width:0;padding:14px;border-radius:12px;font-size:.93rem;line-height:1.4}
+.deal-link-box small{display:block;margin-bottom:6px;font-size:.76rem;color:var(--soft)}
+.deal-link-box b{display:block;color:var(--ink);font-weight:600}
+.deal-link-box>span{display:block;margin-top:8px;color:var(--soft);font-size:.85rem}
+.deal-link-box.u{background:#ffe8f4}.deal-link-box.bz{background:#fff6b8}.deal-link-box.d{background:#eef0ff}.deal-link-box.m{background:#e6f6ea}
+@media(max-width:900px){.deal-link{grid-template-columns:minmax(0,1fr)}}
+.deal-type p{margin:0 0 12px;color:var(--ink)}
+.deal-type p small{display:block;font:400 .76rem/1.4 system-ui,sans-serif;color:var(--soft)}
+.deal-sw small{display:block;font-size:.76rem;color:var(--soft)}
+.deal-ui{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:14px 0 22px;font-family:Poppins,system-ui,sans-serif}
+.deal-ui>div{min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:18px;border-radius:16px;background:var(--paper);box-shadow:var(--lift)}
+.deal-ui small{width:100%;color:var(--soft);font-size:.76rem}
+.ui-btn{padding:11px 18px;border-radius:8px;background:#2563eb;color:#fff;font-size:.9rem;font-weight:500}
+.ui-btn.alt{background:#4f46e4;font-family:Inter,system-ui,sans-serif}
+.ui-btn.line{background:#fff;color:#1f2937;box-shadow:inset 0 0 0 1px #9ba2ae}
+.ui-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;color:#171717}
+.ui-price b{font-size:1.4rem}.ui-price s{color:#71717a}.ui-price em{width:100%;font-style:normal;color:#127a39;font-size:.85rem;font-weight:500}
+.ui-tag{padding:4px 12px;border-radius:99px;font-size:.82rem;font-weight:500;font-family:Inter,system-ui,sans-serif}
+.ui-tag.on{background:#dcf5e4;color:#127a39}.ui-tag.off{background:#eceef2;color:#4b5563}
+.ui-input{flex:1 1 140px;padding:11px 14px;border-radius:8px;box-shadow:inset 0 0 0 1px #9ba2ae;color:#6b7280;font-size:.9rem}
+.ui-input.bad{box-shadow:inset 0 0 0 2px #db2626;color:#171717}
+.ui-err{width:100%;color:#c01f1f;font-size:.8rem}
+@media(max-width:760px){.deal-ui{grid-template-columns:minmax(0,1fr)}}
+
+@media(max-width:760px){
+ html body .deal-stack{overflow:visible}
+ html body .deal-stack table,html body .deal-stack tbody,html body .deal-stack tr,html body .deal-stack td{display:block;width:auto;min-width:0;max-width:none}
+ html body .deal-stack thead{display:none}
+ html body .deal-stack tr{padding:12px 14px;border-bottom:1px solid var(--line)}
+ html body .deal-stack td{padding:3px 0;border:0}
+ html body .deal-stack td::before{content:attr(data-label);display:block;font-size:.72rem;color:var(--soft);opacity:.8}
+ html body .deal-stack td[data-label=""]::before{content:none}
+}
+
+/* Deals option 5: ease of use, screenshot in the middle with numbered areas */
+.deal-ease{display:grid;gap:14px;margin:14px 0 28px}
+.deal-ease-notes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:12px}
+html body .deal-ease-notes li{display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:12px;align-content:start;margin:0;padding:14px 16px;border-radius:12px;background:var(--paper);box-shadow:var(--lift)}
+.deal-ease-notes li::before{content:attr(value);grid-row:span 2;width:28px;height:28px;border-radius:50%;background:#d6336c;color:#fff;font:600 .85rem/28px system-ui,sans-serif;text-align:center}
+.deal-ease-notes b{color:var(--ink);font-weight:600;line-height:1.35}
+.deal-ease-notes span{color:var(--soft);font-size:.92rem;line-height:1.45}
+.deal-ease-shot{position:relative;border-radius:12px;background:#fff;box-shadow:var(--lift)}
+html body .deal-ease-shot img{display:block;width:100%;height:auto;margin:0;border-radius:12px}
+.deal-ease-shot i{position:absolute;box-sizing:border-box;border:2px solid #d6336c;border-radius:6px;background:rgba(214,51,108,.05)}
+.deal-ease-shot i b{position:absolute;top:-11px;left:-11px;width:22px;height:22px;border-radius:50%;background:#d6336c;color:#fff;font:600 .74rem/22px system-ui,sans-serif;text-align:center}
+@media(max-width:700px){.deal-ease-shot i{border-width:1.5px;border-radius:3px}.deal-ease-shot i b{top:-7px;left:-7px;width:14px;height:14px;font-size:.58rem;line-height:14px}}
+
+/* proximity, 22 Dec 2026 (FitOS pages): a sub-heading sits close to the video it names and far from the block before it */
+html body main h3+figure.work-video{margin-top:14px}
+html body main figure.work-video+h3{margin-top:60px}

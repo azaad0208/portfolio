@@ -5,7 +5,7 @@ const root=document.documentElement;
 const P='img/projects/ai/';
 const builds=[
  {n:'Hive',img:P+'hive.webp',d:'Figma plugin that builds, documents and audits design systems.',t:'Figma, Gemini, Claude Code',url:'work/hive-quick.html',vid:'img/projects/hive/hive-card-lg.mp4?v=2',vidSm:'img/projects/hive/hive-card-sm.mp4?v=2',poster:'img/projects/hive/hive-card-poster.webp?v=2',c:'#e0b66a'},
- {n:'FitOS',img:P+'Fitos-gym_ecosystem.webp',d:'One system for multi-branch gyms.',vid:'img/projects/fitos/product/fitos-card-lg.mp4?v=2',vidSm:'img/projects/fitos/product/fitos-card-sm.mp4?v=2',poster:'img/projects/fitos/product/fitos-card-poster.webp?v=2',t:'Gemini, AI Studio, Cursor, ChatGPT',url:'work/fitos-quick.html',c:'#8fd6b5'},
+ {n:'FitOS',img:P+'Fitos-gym_ecosystem.webp?v=chalk4',d:'One system for multi-branch gyms.',vid:'img/projects/fitos/product/fitos-card-lg.mp4?v=chalk4',vidSm:'img/projects/fitos/product/fitos-card-sm.mp4?v=chalk4',poster:'img/projects/fitos/product/fitos-card-poster.webp?v=chalk4',t:'Gemini, AI Studio, Cursor, ChatGPT',url:'work/fitos-story-2.html',c:'#8fd6b5'},
  {n:'Design Arcade',img:P+'design-arcade.webp',d:'Playable arcade games inside Figma.',page:'work/design-arcade.html',t:'Figma, ChatGPT, Gemini, VS Code',url:'https://www.figma.com/community/plugin/1630586678262398992/design-arcade',c:'#a99bff'},
  {n:'Vernac',img:P+'vernac.webp',d:'Translates Figma text layers into Indic and other languages.',t:'Figma, Gemini, VS Code',url:'https://www.figma.com/community/plugin/1665010377089179726/vernac-instant-multi-language-text-translator',c:'#f0a3a3'},
  {n:'Vivid',img:P+'vivid.webp',d:'Palettes from any image, with export.',t:'Figma, Gemini, VS Code',url:'https://www.figma.com/community/plugin/1573288416469934658/vivid-color-palette-generator',c:'#8cc4f0'},
@@ -83,7 +83,7 @@ $('#prints').addEventListener('click',e=>{const card=e.target.closest('.print'),
 const seen=['Seen in FitOS.','Seen in Hive.','Seen in Hive.','Part of how I check every flow.'];
 $('#post').innerHTML='<img loading="lazy" class="pole" src="assets/pole.webp" alt=""><img loading="lazy" class="base" src="assets/base.webp" alt="">'+skills.map((s,i)=>`<button aria-pressed="false"><img loading="lazy" src="assets/plank${i+1}.webp" alt=""><span>${s[0]}</span></button>`).join('');
 let signAt=-1;
-const walls=[[P+'Fitos-gym_ecosystem.webp','FitOS','work/fitos-quick.html'],[P+'hive.webp','Hive','work/hive-quick.html'],[P+'vivid.webp','Vivid',builds[4].url],[P+'vernac.webp','Vernac',builds[3].url]];
+const walls=[[P+'Fitos-gym_ecosystem.webp?v=chalk4','FitOS','work/fitos-story-2.html'],[P+'hive.webp','Hive','work/hive-quick.html'],[P+'vivid.webp','Vivid',builds[4].url],[P+'vernac.webp','Vernac',builds[3].url]];
 function sign(i){if(i==signAt)return;signAt=i;$$('#post button').forEach((b,k)=>b.setAttribute('aria-pressed',k==i));const x=walls[i];
  $('#postinfo').innerHTML=`<figure class="pinned shot"><img src="${x[0]}" alt="${x[1]}"><figcaption>${x[1]}</figcaption></figure><div class="pinned slip"><h3>${skills[i][0]}</h3><p>${skills[i][1]}</p></div><div class="pinned sticky"><p>${answers[i]}</p><a href="${x[2]}"${x[2].startsWith('http')?' target="_blank" rel="noopener"':''}>See ${x[1]}</a></div>`;
  $$('#postinfo .pinned').forEach(p=>tilt(p,10,'paper'));tone(330+i*70,.12,.05)}

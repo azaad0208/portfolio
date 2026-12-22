@@ -15,7 +15,7 @@ const DATA={
   note:'Built and tested in real Figma files. You use your own AI key; there is no server in the middle.',
   link:['View on GitHub','https://github.com/abcreativeux-a11y/Hive-Figma-Plugin']},
  fitos:{title:'FitOS in one minute',
-  photo:['../img/projects/ai/Fitos-gym_ecosystem.webp','FitOS, one gym ecosystem'],
+  photo:['../img/projects/ai/Fitos-gym_ecosystem.webp?v=chalk4','FitOS, one gym ecosystem'],
   facts:[['4','kinds of user, one system'],['3','gyms: where it started'],['5','fitness platforms studied']],
   learned:['Useful does not automatically mean adopted. Trainers and members need time and onboarding.','The strongest outcome is not the number of features. It is how they work together.'],
   lead:'One real-time operating system for multi-branch gyms, connecting owners, branches, trainers and members.',
